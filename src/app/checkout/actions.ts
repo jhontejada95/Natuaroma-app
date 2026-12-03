@@ -1,13 +1,12 @@
 'use server'
 
 import { createAdminClient } from '@/lib/supabase/admin'
-import { generateCode } from '@/lib/utils/generateCode'
 import { isRateLimited } from '@/lib/ratelimit'
 import { redirect } from 'next/navigation'
 import { headers } from 'next/headers'
 import { MercadoPagoConfig, Preference } from 'mercadopago'
-import { sendOrderConfirmation, sendWellnessCode } from '@/lib/email'
 import { DEPARTMENTS, getShippingCost } from '@/lib/shipping'
+import { randomBytes } from 'crypto'
 
 const MP_ACCESS_TOKEN = process.env.MERCADO_PAGO_ACCESS_TOKEN ?? ''
 
@@ -93,11 +92,18 @@ export async function createOrder(formData: FormData) {
 
   const total = subtotal + shipping_cost
   const order_number = 'NAT-' + Math.floor(10000 + Math.random() * 90000)
+  const return_token = randomBytes(32).toString('hex')
+
+  // Nunca crear una orden que pueda aparentar pago sin pasarela configurada.
+  if (!MP_ACCESS_TOKEN) {
+    redirect('/checkout?error=El pago no está disponible en este momento')
+  }
 
   const { data: order, error: orderError } = await db
     .from('orders')
     .insert({
       order_number,
+      return_token,
       customer_email: email,
       shipping_address: { nombre_completo, cedula, telefono, direccion, ciudad, departamento },
       subtotal,
@@ -110,7 +116,11 @@ export async function createOrder(formData: FormData) {
     .single()
 
   if (orderError || !order) {
-    console.error('[checkout] Error al crear la orden:', orderError)
+    if (orderError?.code === 'PGRST204' || orderError?.code === '42703') {
+      console.error('[checkout] Falta la migración de return_token; checkout bloqueado')
+    } else {
+      console.error('[checkout] Error al crear la orden:', orderError?.code)
+    }
     redirect('/checkout?error=No se pudo generar la orden')
   }
 
@@ -130,53 +140,6 @@ export async function createOrder(formData: FormData) {
     console.error('[checkout] Error insertando order_items:', itemsError)
     await db.from('orders').update({ notes: 'ERROR:order_items_failed' }).eq('id', order.id)
     redirect('/checkout?error=Error al registrar los productos. Contáctanos con tu número de orden: ' + order_number)
-  }
-
-  // ── Flujo sin MercadoPago (desarrollo / MP_ACCESS_TOKEN vacío) ───────
-  if (!MP_ACCESS_TOKEN) {
-    const wellnessCode = generateCode()
-
-    const { data: existingAccess } = await db
-      .from('wellness_access')
-      .select('id')
-      .eq('user_email', email)
-      .limit(1)
-      .maybeSingle()
-
-    if (!existingAccess) {
-      try {
-        await db.from('wellness_access').insert({
-          order_id: order.id,
-          code: wellnessCode,
-          user_email: email,
-          source: 'purchase',
-          status: 'active',
-        })
-      } catch { /* no bloquear si falla */ }
-    }
-
-    const customerName = nombre_completo.split(' ')[0]
-    const items = cartItems.map((item) => {
-      const p = productMap.get(item.id)!
-      return { name: p.name, quantity: item.quantity, price: p.price }
-    })
-
-    const emailPromises: Promise<unknown>[] = [
-      sendOrderConfirmation({
-        to: email,
-        orderNumber: order_number,
-        customerName,
-        items,
-        total,
-        address: nombre_completo + ' - ' + direccion + ', ' + ciudad + ', ' + departamento,
-      }),
-    ]
-    if (!existingAccess) {
-      emailPromises.push(sendWellnessCode({ to: email, customerName, code: wellnessCode }))
-    }
-    await Promise.allSettled(emailPromises)
-
-    redirect('/checkout/success?order=' + order_number + '&status=approved')
   }
 
   // ── Flujo con MercadoPago ────────────────────────────────────────────
@@ -211,9 +174,9 @@ export async function createOrder(formData: FormData) {
       payer: { email },
       external_reference: order.id,
       back_urls: {
-        success: baseUrl + '/checkout/success?order=' + order_number,
-        failure: baseUrl + '/checkout/failure?order=' + order_number,
-        pending: baseUrl + '/checkout/pending?order=' + order_number,
+        success: baseUrl + '/checkout/success?token=' + return_token,
+        failure: baseUrl + '/checkout/failure?order=' + order_number + '&token=' + return_token,
+        pending: baseUrl + '/checkout/pending?order=' + order_number + '&token=' + return_token,
       },
       auto_return: 'approved',
       notification_url: baseUrl + '/api/webhooks/mercadopago',
