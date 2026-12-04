@@ -28,7 +28,7 @@ export default async function HabitosPage() {
     .eq('user_id', user!.id)
     .gte('completed_at', today.toISOString())
 
-  const todaySet = new Set((todayHabits ?? []).map((h: any) => h.habit_name))
+  const todaySet = new Set((todayHabits ?? []).map((h) => h.habit_name))
 
   const sevenDaysAgo = new Date(today)
   sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 6)
@@ -40,7 +40,7 @@ export default async function HabitosPage() {
     .gte('completed_at', sevenDaysAgo.toISOString())
 
   const activeDays = new Set(
-    (weekHabits ?? []).map((h: any) => new Date(h.completed_at).toDateString())
+    (weekHabits ?? []).map((h) => new Date(h.completed_at).toDateString())
   )
 
   const weekDays = Array.from({ length: 7 }, (_, i) => {

@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { APP_NAME } from '@/lib/brand'
+import { CONTACT_EMAIL } from '@/lib/legal'
 
 const channels = [
   { href: '/tienda', name: 'Tienda Natuaroma', description: 'Productos para tus rituales cotidianos.' },
@@ -19,9 +20,11 @@ export function SiteFooter() {
         </div>
         <div className="mt-16 flex flex-wrap gap-x-7 gap-y-3 border-t border-white/20 pt-7 text-sm text-[#d9e1d5]">
           <Link href="/nosotros" className="hover:underline">Nosotros</Link>
-          <a href="mailto:hola@natuaroma.co" className="hover:underline">Contacto</a>
+          <a href={`mailto:${CONTACT_EMAIL}`} className="hover:underline">Contacto</a>
           <a href="https://instagram.com/natuaroma" target="_blank" rel="noopener noreferrer" className="hover:underline">Instagram</a>
           <Link href="/politica-de-datos" className="hover:underline">Política de datos</Link>
+          <Link href="/terminos" className="hover:underline">Términos de compra</Link>
+          <Link href="/envios-y-devoluciones" className="hover:underline">Envíos y devoluciones</Link>
         </div>
         <p className="mt-8 text-xs text-[#afbfac]">© {new Date().getFullYear()} Natuaroma. Hecho en Colombia.</p>
       </div>

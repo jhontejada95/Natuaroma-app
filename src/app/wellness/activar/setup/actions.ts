@@ -17,7 +17,8 @@ async function findUserByEmail(email: string): Promise<string | null> {
     })
     if (!res.ok) return null
     const json = await res.json()
-    return json.users?.[0]?.id ?? null
+    const users = Array.isArray(json.users) ? json.users as Array<{ id?: string; email?: string }> : []
+    return users.find((user) => user.email?.toLowerCase() === email)?.id ?? null
   } catch {
     return null
   }
@@ -74,7 +75,7 @@ export async function setupWellnessAccount(formData: FormData) {
     // Usuario ya existe — buscarlo por email via REST (rapido, sin traer todos los usuarios)
     const existingId = await findUserByEmail(email)
     if (existingId) {
-      await adminDb.auth.admin.updateUserById(existingId, { password })
+      // El código concede acceso a Balaria, nunca autoriza cambiar una contraseña existente.
       userId = existingId
     } else {
       console.error('[setup] Error creando usuario:', createError)
@@ -96,5 +97,5 @@ export async function setupWellnessAccount(formData: FormData) {
     .eq('code', code)
     .is('activated_at', null)  // guard extra: solo actualiza si aun no esta activado
 
-  redirect('/wellness/login?email=' + encodeURIComponent(email) + '&welcome=1')
+  redirect('/wellness/login?email=' + encodeURIComponent(email) + (createError ? '&message=Acceso activado. Ingresa con tu contraseña actual.' : '&welcome=1'))
 }

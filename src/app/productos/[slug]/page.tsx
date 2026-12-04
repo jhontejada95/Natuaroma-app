@@ -2,8 +2,9 @@ import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { AddToCartButton } from '@/components/AddToCartButton'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, Leaf, HandHeart, MapPin } from 'lucide-react'
 import type { Metadata } from 'next'
+import { getProductImage } from '@/lib/productImages'
 
 export const revalidate = 3600
 
@@ -18,12 +19,6 @@ export async function generateStaticParams() {
   return (data ?? []).map((p: { slug: string }) => ({ slug: p.slug }))
 }
 
-const FALLBACK_IMAGES: Record<string, string> = {
-  aceites: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=900&q=80',
-  aromas: 'https://images.unsplash.com/photo-1589998059171-988d887df646?w=900&q=80',
-  velas: 'https://images.unsplash.com/photo-1602523961358-f9f03dd557db?w=900&q=80',
-  default: 'https://images.unsplash.com/photo-1612198188060-c7c2a3b66eae?w=900&q=80',
-}
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
@@ -37,8 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   if (!product) return { title: 'Producto no encontrado — Natuaroma' }
 
-  const catName = (product.categories as any)?.name?.toLowerCase() ?? 'default'
-  const image = product.images?.[0] ?? FALLBACK_IMAGES[catName] ?? FALLBACK_IMAGES.default
+  const image = getProductImage(product.images)
 
   return {
     title: product.name + ' — Natuaroma',
@@ -69,14 +63,29 @@ export default async function ProductPage({
 
   if (!product) notFound()
 
-  const categoryName = (product.categories as any)?.name?.toLowerCase() ?? 'default'
-  const imageUrl =
-    product.images && product.images.length > 0 && product.images[0].startsWith('http')
-      ? product.images[0]
-      : FALLBACK_IMAGES[categoryName] ?? FALLBACK_IMAGES.default
+  const category = product.categories as { name?: string } | null
+  const imageUrl = getProductImage(product.images)
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.natuaroma.shop'
+  const productJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.name,
+    description: product.short_description ?? product.name,
+    image: product.images?.filter((url: string) => url.startsWith('https://')) ?? [],
+    sku: product.id,
+    brand: { '@type': 'Brand', name: 'Natuaroma' },
+    offers: {
+      '@type': 'Offer',
+      url: `${siteUrl}/productos/${encodeURIComponent(slug)}`,
+      priceCurrency: 'COP',
+      price: product.price,
+      availability: product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+    },
+  }
 
   return (
     <div className="min-h-screen bg-background relative overflow-x-hidden">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd).replace(/</g, '\\u003c') }} />
       <div className="fixed top-10 right-0 w-[35vw] h-[35vw] bg-primary-fixed-dim/15 rounded-full blur-3xl pointer-events-none -z-10" />
 
       <div className="max-w-7xl mx-auto px-6 md:px-16 pt-10 pb-2">
@@ -102,10 +111,10 @@ export default async function ProductPage({
                 className="object-cover"
                 priority
               />
-              {(product.categories as any)?.name && (
+              {category?.name && (
                 <div className="absolute top-5 left-5">
                   <span className="font-body text-[10px] uppercase tracking-widest bg-surface/90 backdrop-blur-sm text-primary px-3 py-1.5 rounded-full">
-                    {(product.categories as any).name}
+                    {category.name}
                   </span>
                 </div>
               )}
@@ -115,9 +124,9 @@ export default async function ProductPage({
 
           {/* Right: info */}
           <div className="space-y-8 lg:pt-6">
-            {(product.categories as any)?.name && (
+            {category?.name && (
               <p className="font-body text-xs uppercase tracking-[0.2em] text-outline">
-                {(product.categories as any).name}
+                {category.name}
               </p>
             )}
 
@@ -164,7 +173,7 @@ export default async function ProductPage({
 
             {/* Story box */}
             <div className="bg-surface-container-low organic-card-2 p-6 space-y-2">
-              <p className="font-display text-sm italic text-primary">Alma Botanica</p>
+              <p className="font-display text-sm italic text-primary">Alma botánica</p>
               {product.long_description ? (
                 <p className="font-body text-sm text-on-surface-variant leading-relaxed">
                   {product.long_description}
@@ -172,8 +181,7 @@ export default async function ProductPage({
               ) : (
                 <p className="font-body text-sm text-on-surface-variant leading-relaxed">
                   Elaborado con ingredientes seleccionados de la naturaleza colombiana.
-                  Cada elemento de este producto ha sido cultivado y procesado con intencion,
-                  preservando su energia vital y propiedades naturales.
+                  Una propuesta aromática para acompañar tus momentos cotidianos.
                 </p>
               )}
             </div>
@@ -181,15 +189,15 @@ export default async function ProductPage({
             {/* Trust badges */}
             <div className="grid grid-cols-3 gap-4">
               {[
-                { icon: '🌿', label: '100% Natural' },
-                { icon: '🤲', label: 'Artesanal' },
-                { icon: '🇨🇴', label: 'Hecho en Colombia' },
-              ].map(({ icon, label }) => (
+                { icon: Leaf, label: 'Botánico' },
+                { icon: HandHeart, label: 'Artesanal' },
+                { icon: MapPin, label: 'Hecho en Colombia' },
+              ].map(({ icon: Icon, label }) => (
                 <div
                   key={label}
                   className="bg-surface-container rounded-xl p-3 text-center space-y-1"
                 >
-                  <span className="text-2xl block">{icon}</span>
+                  <Icon size={24} className="mx-auto text-primary" aria-hidden="true" />
                   <p className="font-body text-[10px] uppercase tracking-wider text-on-surface-variant">{label}</p>
                 </div>
               ))}

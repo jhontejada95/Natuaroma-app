@@ -76,58 +76,44 @@ export async function POST(req: NextRequest) {
     const db = createAdminClient()
 
     if (status === 'approved') {
+      const { data: amountOrder, error: amountError } = await db
+        .from('orders')
+        .select('total')
+        .eq('id', orderId)
+        .maybeSingle()
+      if (amountError) return NextResponse.json({ error: 'Retry later' }, { status: 500 })
+      if (!amountOrder) return NextResponse.json({ ok: true })
+      if (payment.currency_id !== 'COP' || Number(payment.transaction_amount) !== Number(amountOrder.total)) {
+        console.error('[webhook] Monto o moneda no coincide con la orden')
+        return NextResponse.json({ error: 'Payment mismatch' }, { status: 400 })
+      }
+
+      // La RPC bloquea la orden y une el cambio de estado con el stock.
+      const { data: outcome, error: paymentError } = await db.rpc('confirm_paid_order', {
+        p_order_id: orderId,
+        p_payment_id: paymentId,
+      })
+      if (paymentError) {
+        console.error('[webhook] No se pudo confirmar el pago:', paymentError.code)
+        return NextResponse.json({ error: 'Retry later' }, { status: 500 })
+      }
+      if (outcome !== 'processed' && outcome !== 'already_paid') return NextResponse.json({ ok: true })
+
       const { data: order } = await db
         .from('orders')
-        .select('customer_email, order_number, shipping_address, subtotal, payment_status')
+        .select('customer_email, order_number, shipping_address, total, order_status')
         .eq('id', orderId)
         .single()
 
-      if (!order) return NextResponse.json({ ok: true })
-
-      // MercadoPago may retry webhooks. Do not decrement stock or resend emails twice.
-      if (order.payment_status === 'paid') {
-        return NextResponse.json({ ok: true })
-      }
+      if (!order) return NextResponse.json({ error: 'Retry later' }, { status: 500 })
+      if (order.order_status === 'cancelled') return NextResponse.json({ ok: true })
 
       const { data: orderItems } = await db
         .from('order_items')
         .select('product_id, product_name, quantity, price')
         .eq('order_id', orderId)
 
-      if (!orderItems || orderItems.length === 0) {
-        await db
-          .from('orders')
-          .update({
-            payment_status: 'paid',
-            order_status: 'cancelled',
-            notes: 'STOCK_ERROR:no_items:mp_payment:' + paymentId,
-          })
-          .eq('id', orderId)
-        return NextResponse.json({ ok: true })
-      }
-
-      const { error: stockError } = await db.rpc('decrement_order_stock', { p_order_id: orderId })
-      if (stockError) {
-        console.error('[webhook] Stock insuficiente o RPC faltante:', stockError)
-        await db
-          .from('orders')
-          .update({
-            payment_status: 'paid',
-            order_status: 'cancelled',
-            notes: 'STOCK_ERROR:mp_payment:' + paymentId,
-          })
-          .eq('id', orderId)
-        return NextResponse.json({ ok: true })
-      }
-
-      await db
-        .from('orders')
-        .update({
-          payment_status: 'paid',
-          order_status: 'processing',
-          notes: 'mp_payment:' + paymentId,
-        })
-        .eq('id', orderId)
+      if (!orderItems || orderItems.length === 0) return NextResponse.json({ error: 'Retry later' }, { status: 500 })
 
       const addr = order.shipping_address as Record<string, string> | null
       const addressStr = addr
@@ -163,29 +149,27 @@ export async function POST(req: NextRequest) {
         }
 
         await Promise.allSettled([
-          sendOrderConfirmation({
-            to: order.customer_email,
-            orderNumber: order.order_number,
-            customerName,
-            items,
-            total: order.subtotal,
-            address: addressStr,
-          }),
+          outcome === 'processed'
+            ? sendOrderConfirmation({
+                to: order.customer_email,
+                orderNumber: order.order_number,
+                customerName,
+                items,
+                total: order.total,
+                address: addressStr,
+              })
+            : Promise.resolve(),
           accessError
             ? Promise.resolve()
-            : sendWellnessCode({
-                to: order.customer_email,
-                customerName,
-                code,
-              }),
+            : sendWellnessCode({ to: order.customer_email, customerName, code }),
         ])
-      } else {
+      } else if (outcome === 'processed') {
         await sendOrderConfirmation({
           to: order.customer_email,
           orderNumber: order.order_number,
           customerName,
           items,
-          total: order.subtotal,
+          total: order.total,
           address: addressStr,
         })
       }
@@ -194,6 +178,7 @@ export async function POST(req: NextRequest) {
         .from('orders')
         .update({ payment_status: 'failed', order_status: 'cancelled' })
         .eq('id', orderId)
+        .neq('payment_status', 'paid')
     }
 
     return NextResponse.json({ ok: true })

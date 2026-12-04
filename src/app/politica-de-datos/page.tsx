@@ -1,4 +1,6 @@
 import { Leaf } from 'lucide-react'
+import Link from 'next/link'
+import { CONTACT_EMAIL } from '@/lib/legal'
 
 export const metadata = {
   title: 'Política de Tratamiento de Datos Personales — Natuaroma',
@@ -12,17 +14,17 @@ export default function PoliticaDatosPage() {
 
         {/* Header */}
         <div className="flex items-center gap-2 mb-10">
-          <a href="/" className="flex items-center gap-2 text-primary hover:opacity-80 transition-opacity">
+          <Link href="/" className="flex items-center gap-2 text-primary hover:opacity-80 transition-opacity">
             <Leaf size={18} className="text-primary" />
             <span className="font-display font-bold italic text-primary">Natuaroma</span>
-          </a>
+          </Link>
         </div>
 
         <h1 className="font-display text-3xl font-bold text-primary mb-2">
           Política de Tratamiento de Datos Personales
         </h1>
         <p className="text-on-surface-variant text-sm mb-10">
-          Última actualización: mayo de 2026
+          Última actualización: 4 de diciembre de 2026
         </p>
 
         <div className="space-y-8 text-on-surface leading-relaxed">
@@ -31,10 +33,10 @@ export default function PoliticaDatosPage() {
             <h2 className="font-display text-lg font-semibold text-primary mb-3">1. Responsable del tratamiento</h2>
             <p className="text-sm text-on-surface-variant">
               El responsable del tratamiento de los datos personales recolectados a través de la plataforma
-              <strong className="text-on-surface"> natuaroma.shop</strong> y el portal Natuaroma Wellness es el
+              <strong className="text-on-surface"> natuaroma.shop</strong> y Balaria es el
               equipo operador de la plataforma, con correo de contacto:{' '}
-              <a href="mailto:Natuaroma-wellness@proton.me" className="text-primary underline underline-offset-2">
-                Natuaroma-wellness@proton.me
+              <a href={`mailto:${CONTACT_EMAIL}`} className="text-primary underline underline-offset-2">
+                {CONTACT_EMAIL}
               </a>
             </p>
           </section>
@@ -60,9 +62,9 @@ export default function PoliticaDatosPage() {
               Los datos recolectados se usan exclusivamente para:
             </p>
             <ul className="list-disc list-inside space-y-1 text-sm text-on-surface-variant pl-2">
-              <li>Gestionar el acceso al portal Natuaroma Wellness</li>
+              <li>Gestionar el acceso a Balaria</li>
               <li>Procesar y enviar pedidos realizados en la tienda online</li>
-              <li>Enviar comunicaciones transaccionales (confirmación de compra, código de acceso Wellness)</li>
+              <li>Enviar comunicaciones transaccionales (confirmación de compra, código de acceso a Balaria)</li>
               <li>Personalizar el contenido de bienestar según los productos adquiridos</li>
               <li>Mejorar la experiencia de uso de la plataforma</li>
             </ul>
@@ -75,7 +77,7 @@ export default function PoliticaDatosPage() {
             <h2 className="font-display text-lg font-semibold text-primary mb-3">4. Base legal</h2>
             <p className="text-sm text-on-surface-variant">
               El tratamiento de datos se realiza con base en el consentimiento expreso del titular,
-              otorgado al momento del registro, conforme a la{' '}
+              otorgado al momento del registro o de finalizar una compra, conforme a la{' '}
               <strong className="text-on-surface">Ley Estatutaria 1581 de 2012</strong> y el
               Decreto Reglamentario 1377 de 2013 de la República de Colombia.
             </p>
@@ -95,8 +97,8 @@ export default function PoliticaDatosPage() {
             </ul>
             <p className="text-sm text-on-surface-variant mt-3">
               Para ejercer cualquiera de estos derechos, escríbanos a:{' '}
-              <a href="mailto:Natuaroma-wellness@proton.me" className="text-primary underline underline-offset-2">
-                Natuaroma-wellness@proton.me
+              <a href={`mailto:${CONTACT_EMAIL}`} className="text-primary underline underline-offset-2">
+                {CONTACT_EMAIL}
               </a>
               . Atenderemos su solicitud en un plazo máximo de 15 días hábiles.
             </p>
@@ -114,7 +116,7 @@ export default function PoliticaDatosPage() {
             <h2 className="font-display text-lg font-semibold text-primary mb-3">7. Cookies</h2>
             <p className="text-sm text-on-surface-variant">
               Esta plataforma utiliza cookies de sesión estrictamente necesarias para el funcionamiento del
-              portal Wellness y la tienda. No utilizamos cookies de seguimiento ni publicidad de terceros.
+              Balaria y la tienda. No utilizamos cookies de seguimiento ni publicidad de terceros.
             </p>
           </section>
 
@@ -128,7 +130,7 @@ export default function PoliticaDatosPage() {
 
           <div className="border-t border-outline-variant pt-6">
             <p className="text-xs text-outline text-center">
-              Natuaroma · natuaroma.shop · Natuaroma-wellness@proton.me
+              Natuaroma · natuaroma.shop · {CONTACT_EMAIL}
             </p>
           </div>
 

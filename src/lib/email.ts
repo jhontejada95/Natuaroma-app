@@ -1,12 +1,12 @@
 import { Resend } from 'resend'
 import { log, logError } from '@/lib/logger'
 
-const FROM_EMAIL = process.env.RESEND_FROM_EMAIL ?? 'Natuaroma <hola@natuaroma.shop>'
+const FROM_EMAIL = process.env.RESEND_FROM_EMAIL
 let resend: Resend | null = null
 
 function getResendClient() {
   const apiKey = process.env.RESEND_API_KEY
-  if (!apiKey) return null
+  if (!apiKey || !FROM_EMAIL) return null
   resend ??= new Resend(apiKey)
   return resend
 }
@@ -87,7 +87,7 @@ function orderConfirmationHtml(params: {
     <!-- Footer -->
     <div style="background:#f0ede9;padding:32px 40px;text-align:center;">
       <p style="color:#223426;font-family:'Georgia',serif;font-size:18px;font-style:italic;margin:0 0 8px;">Natuaroma</p>
-      <p style="color:#737872;font-size:12px;margin:0;">Bienestar artesanal · Hecho en Colombia con amor 🌿</p>
+      <p style="color:#737872;font-size:12px;margin:0;">Bienestar artesanal · Hecho en Colombia</p>
     </div>
   </div>
 </body>
@@ -107,15 +107,14 @@ function wellnessCodeHtml(params: { customerName: string; code: string; activati
 
     <!-- Header -->
     <div style="padding:56px 40px 40px;text-align:center;">
-      <div style="width:72px;height:72px;background:rgba(225,195,133,0.15);border-radius:50%;margin:0 auto 24px;line-height:72px;font-size:32px;">🌿</div>
-      <p style="color:#e1c385;font-size:11px;letter-spacing:4px;text-transform:uppercase;margin:0 0 12px;">Natuaroma Wellness</p>
+      <p style="color:#e1c385;font-size:11px;letter-spacing:4px;text-transform:uppercase;margin:0 0 12px;">Balaria</p>
       <h1 style="color:#ffffff;font-family:'Georgia',serif;font-size:34px;font-weight:400;margin:0;font-style:italic;line-height:1.2;">Tu Santuario<br>Digital te espera</h1>
     </div>
 
     <!-- Body -->
     <div style="background:#fcf9f4;margin:0 24px 24px;border-radius:20px;padding:36px;">
       <p style="color:#1c1c19;font-size:16px;line-height:1.6;margin:0 0 16px;">Hola <strong>${customerName}</strong>,</p>
-      <p style="color:#434842;font-size:15px;line-height:1.6;margin:0 0 28px;">Como cliente Natuaroma tienes acceso <em>anticipado</em> a nuestra app de bienestar. Meditaciones, tracker de hábitos y contenido exclusivo de aromaterapia te esperan.</p>
+      <p style="color:#434842;font-size:15px;line-height:1.6;margin:0 0 28px;">Como cliente Natuaroma tienes acceso a Balaria. Explora pausas guiadas, hábitos cotidianos y guías de aromas.</p>
 
       <!-- Code -->
       <div style="background:#223426;border-radius:16px;padding:28px;text-align:center;margin-bottom:28px;">
@@ -130,7 +129,7 @@ function wellnessCodeHtml(params: { customerName: string; code: string; activati
 
       <div style="background:#f0ede9;border-radius:12px;padding:16px;margin-bottom:0;">
         <p style="color:#434842;font-size:13px;line-height:1.6;margin:0;">
-          📌 <strong>Cómo activar:</strong> Haz clic en el botón o ingresa a <a href="${activationUrl}" style="color:#223426;">${activationUrl.split('?')[0]}</a>, ingresa tu código y correo. El acceso dura 1 año.
+          <strong>Cómo activar:</strong> Haz clic en el botón o ingresa a <a href="${activationUrl}" style="color:#223426;">${activationUrl.split('?')[0]}</a>, ingresa tu código y correo. El acceso dura 1 año.
         </p>
       </div>
     </div>
@@ -138,7 +137,7 @@ function wellnessCodeHtml(params: { customerName: string; code: string; activati
     <!-- Footer -->
     <div style="padding:24px 40px 36px;text-align:center;">
       <p style="color:#b6ccb7;font-family:'Georgia',serif;font-size:16px;font-style:italic;margin:0 0 6px;">Natuaroma</p>
-      <p style="color:#506352;font-size:12px;margin:0;">Bienestar artesanal · Hecho en Colombia 🇨🇴</p>
+      <p style="color:#506352;font-size:12px;margin:0;">Bienestar artesanal · Hecho en Colombia</p>
     </div>
   </div>
 </body>
@@ -158,7 +157,7 @@ export async function sendOrderConfirmation(params: {
   address: string
 }) {
   const resendClient = getResendClient()
-  if (!resendClient) {
+  if (!resendClient || !FROM_EMAIL) {
     log('[email] RESEND_API_KEY no configurado, omitiendo email de confirmación')
     return
   }
@@ -166,7 +165,7 @@ export async function sendOrderConfirmation(params: {
     await resendClient.emails.send({
       from: FROM_EMAIL,
       to: params.to,
-      subject: `✅ Orden ${params.orderNumber} confirmada — Natuaroma`,
+      subject: `Orden ${params.orderNumber} confirmada — Natuaroma`,
       html: orderConfirmationHtml(params),
     })
     log('[email] Confirmación de orden enviada')
@@ -181,7 +180,7 @@ export async function sendWellnessCode(params: {
   code: string
 }) {
   const resendClient = getResendClient()
-  if (!resendClient) {
+  if (!resendClient || !FROM_EMAIL) {
     log('[email] RESEND_API_KEY no configurado, omitiendo email wellness')
     return
   }
@@ -191,7 +190,7 @@ export async function sendWellnessCode(params: {
     await resendClient.emails.send({
       from: FROM_EMAIL,
       to: params.to,
-      subject: `🌿 Tu acceso Wellness Natuaroma está listo — ${params.code}`,
+      subject: `Tu acceso a Balaria está listo — ${params.code}`,
       html: wellnessCodeHtml({ ...params, activationUrl }),
     })
     log('[email] Código wellness enviado')

@@ -1,39 +1,40 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
+import { Leaf, HandHeart, MapPin, Recycle } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Nosotros — Natuaroma',
-  description: 'Conoce la historia de Natuaroma, marca colombiana de bienestar artesanal. 100% natural, hecho con amor.',
+  description: 'Conoce Natuaroma, marca colombiana de aromas y productos artesanales.',
 }
 
 const VALUES = [
   {
-    icon: '🌿',
-    title: '100% Natural',
-    desc: 'Cada ingrediente es cuidadosamente seleccionado de la naturaleza colombiana, sin químicos ni atajos.',
+    icon: Leaf,
+    title: 'Inspiración botánica',
+    desc: 'Exploramos aromas inspirados en la naturaleza colombiana.',
   },
   {
-    icon: '🤲',
+    icon: HandHeart,
     title: 'Artesanal',
     desc: 'Elaboramos cada producto a mano, en pequeños lotes, para garantizar la máxima calidad e intención.',
   },
   {
-    icon: '🇨🇴',
+    icon: MapPin,
     title: 'Hecho en Colombia',
     desc: 'Nos enorgullece ser una marca colombiana que rescata saberes ancestrales de nuestras montañas.',
   },
   {
-    icon: '♻️',
+    icon: Recycle,
     title: 'Sostenible',
     desc: 'Empaque biodegradable, procesos de bajo impacto y apoyo a comunidades locales de recolectores.',
   },
 ]
 
 const STATS = [
-  { value: '100%', label: 'Natural' },
-  { value: '500+', label: 'Clientes felices' },
-  { value: '3+', label: 'Años de historia' },
-  { value: '20+', label: 'Productos únicos' },
+  { value: 'Aromas', label: 'Para descubrir' },
+  { value: 'Oficio', label: 'Artesanal' },
+  { value: 'Pausas', label: 'Cotidianas' },
+  { value: 'Colombia', label: 'Nuestro origen' },
 ]
 
 export default function NosotrosPage() {
@@ -102,14 +103,11 @@ export default function NosotrosPage() {
             de nuestras montañas y el conocimiento ancestral de las comunidades que las habitan.
           </p>
           <p className="font-body text-on-surface-variant leading-relaxed">
-            Comenzamos elaborando aceites esenciales puros en una pequeña cocina, con la convicción
-            de que cada persona merece acceder a remedios naturales auténticos. Hoy, años después,
-            seguimos fieles a ese principio: nada de químicos, nada de atajos, solo naturaleza
-            en su forma más pura.
+            Nos inspira el encuentro entre aromas botánicos y momentos cotidianos de pausa.
           </p>
           <p className="font-body text-on-surface-variant leading-relaxed">
             Cada producto es resultado de un proceso artesanal que preserva la integridad de la planta,
-            su energía vital y su conexión con la tierra que le dio vida.
+            y su carácter aromático.
           </p>
         </div>
       </section>
@@ -130,12 +128,12 @@ export default function NosotrosPage() {
             <h2 className="font-display text-4xl md:text-5xl italic text-surface">Nuestros Valores</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {VALUES.map(({ icon, title, desc }) => (
+            {VALUES.map(({ icon: Icon, title, desc }) => (
               <div
                 key={title}
                 className="bg-surface-container-lowest/10 backdrop-blur-sm border border-surface/10 rounded-2xl p-7 space-y-3"
               >
-                <span className="text-4xl block">{icon}</span>
+                <Icon className="size-8 text-surface" aria-hidden="true" />
                 <h3 className="font-display text-xl text-surface">{title}</h3>
                 <p className="font-body text-sm text-surface/60 leading-relaxed">{desc}</p>
               </div>

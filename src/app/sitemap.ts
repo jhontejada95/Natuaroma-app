@@ -9,6 +9,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: BASE_URL + '/tienda', lastModified: new Date(), changeFrequency: 'daily', priority: 0.9 },
     { url: BASE_URL + '/app', lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
     { url: BASE_URL + '/nosotros', lastModified: new Date(), changeFrequency: 'monthly', priority: 0.5 },
+    { url: BASE_URL + '/envios-y-devoluciones', lastModified: new Date(), changeFrequency: 'monthly', priority: 0.5 },
+    { url: BASE_URL + '/terminos', lastModified: new Date(), changeFrequency: 'monthly', priority: 0.4 },
   ]
 
   let products: Array<{ slug: string; updated_at?: string | null }> = []

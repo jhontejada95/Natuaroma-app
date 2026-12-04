@@ -1,32 +1,25 @@
 'use client'
 
 import Image from 'next/image'
+import Link from 'next/link'
 import { useCartStore } from '@/lib/store/cartStore'
 import { createOrder } from './actions'
-import { ArrowLeft, ShieldCheck, Leaf, Package, MapPin, AlertTriangle } from 'lucide-react'
-import { useEffect, useState } from 'react'
-import { DEPARTMENTS, SHIPPING_COSTS, getShippingCost, type ShippingZone } from '@/lib/shipping'
+import { ArrowLeft, ShieldCheck, Leaf, Package, MapPin, AlertTriangle, Recycle, MapPinned, LockKeyhole } from 'lucide-react'
+import { useState, useSyncExternalStore } from 'react'
+import { DEPARTMENTS, getShippingCost } from '@/lib/shipping'
+import { PRODUCT_PLACEHOLDER } from '@/lib/productImages'
 
-const FALLBACK_IMG = 'https://images.unsplash.com/photo-1612198188060-c7c2a3b66eae?w=200&q=80'
 
 const inputClass = "w-full bg-transparent border-b-2 border-outline-variant focus:border-primary outline-none py-3 font-body text-on-surface placeholder:text-outline transition-colors duration-300"
 const labelClass = "block font-body text-xs uppercase tracking-widest text-on-surface-variant mb-2"
 
 export default function CheckoutPage() {
   const { items, cartTotal, clearCart } = useCartStore()
-  const [mounted, setMounted] = useState(false)
+  const mounted = useSyncExternalStore(() => () => {}, () => true, () => false)
+  const search = useSyncExternalStore(() => () => {}, () => window.location.search, () => '')
+  const errorMessage = new URLSearchParams(search).get('error')
   const [departamento, setDepartamento] = useState('')
-  const [shippingZone, setShippingZone] = useState<ShippingZone | null>(null)
-  const [shippingCost, setShippingCost] = useState(0)
-
-  useEffect(() => { setMounted(true) }, [])
-
-  useEffect(() => {
-    if (!departamento) { setShippingZone(null); setShippingCost(0); return }
-    const { zone, cost } = getShippingCost(departamento)
-    setShippingZone(zone)
-    setShippingCost(cost)
-  }, [departamento])
+  const { zone: shippingZone, cost: shippingCost } = departamento ? getShippingCost(departamento) : { zone: null, cost: 0 }
 
   if (!mounted) {
     return (
@@ -83,6 +76,8 @@ export default function CheckoutPage() {
                 Finalizar<br />tu Ritual
               </h1>
             </div>
+
+            {errorMessage && <p role="alert" className="rounded-xl border border-error/30 bg-error-container p-4 text-sm text-on-error-container">{errorMessage}</p>}
 
             <form action={handleSubmit} className="space-y-8">
               {/* Datos de contacto */}
@@ -167,6 +162,13 @@ export default function CheckoutPage() {
                 )}
               </div>
 
+              <div className="rounded-xl border border-outline-variant p-5">
+                <label htmlFor="legal_consent" className="flex cursor-pointer items-start gap-3 text-sm leading-6 text-on-surface-variant">
+                  <input id="legal_consent" name="legal_consent" type="checkbox" required className="mt-1.5 size-4 shrink-0 accent-primary" />
+                  <span>Autorizo el tratamiento de mis datos personales para gestionar este pedido, conforme a la Ley 1581 de 2012, y acepto la <Link href="/politica-de-datos" className="underline text-primary">política de datos</Link>, los <Link href="/terminos" className="underline text-primary">términos de compra</Link> y las <Link href="/envios-y-devoluciones" className="underline text-primary">condiciones de envíos y devoluciones</Link>. Esta autorización es necesaria para tramitar la compra.</span>
+                </label>
+              </div>
+
               {/* Botón */}
               <div className="pt-4 space-y-4">
                 <button
@@ -194,7 +196,7 @@ export default function CheckoutPage() {
                   <div key={item.id} className="flex items-center gap-4">
                     <div className="relative w-16 h-16 rounded-xl overflow-hidden flex-shrink-0 bg-surface-dim">
                       <Image
-                        src={item.image_url && item.image_url.startsWith('http') ? item.image_url : FALLBACK_IMG}
+                        src={item.image_url && item.image_url.startsWith('https://') ? item.image_url : PRODUCT_PLACEHOLDER}
                         alt={item.name} fill className="object-cover" unoptimized
                       />
                       <span className="absolute -top-1.5 -right-1.5 bg-primary text-surface text-[10px] w-5 h-5 flex items-center justify-center rounded-full font-semibold">
@@ -235,13 +237,13 @@ export default function CheckoutPage() {
 
             <div className="organic-card-3 bg-primary-fixed/30 p-6 space-y-3">
               {[
-                { icon: '🌿', text: 'Productos 100% naturales y artesanales' },
-                { icon: '📦', text: 'Empaque ecológico y biodegradable' },
-                { icon: '🇨🇴', text: 'Hecho en Colombia con amor' },
-                { icon: '🔐', text: 'Pago seguro via Mercado Pago' },
-              ].map(({ icon, text }) => (
+                { icon: Leaf, text: 'Productos artesanales' },
+                { icon: Recycle, text: 'Empaque preparado con cuidado' },
+                { icon: MapPinned, text: 'Hecho en Colombia' },
+                { icon: LockKeyhole, text: 'Pago seguro vía Mercado Pago' },
+              ].map(({ icon: Icon, text }) => (
                 <div key={text} className="flex items-center gap-3">
-                  <span className="text-base">{icon}</span>
+                  <span className="text-primary"><Icon size={17} aria-hidden="true" /></span>
                   <p className="font-body text-xs text-on-surface-variant">{text}</p>
                 </div>
               ))}

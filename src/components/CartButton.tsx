@@ -2,17 +2,14 @@
 
 import { useCartStore } from '@/lib/store/cartStore'
 import { ShoppingBag } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
 
 export function CartButton() {
   const toggleCart = useCartStore((state) => state.toggleCart)
   const cartCount = useCartStore((state) => state.cartCount())
   
   // Para evitar hydration mismatch en Next.js con Zustand persist
-  const [mounted, setMounted] = useState(false)
-  useEffect(() => {
-    setMounted(true)
-  }, [])
+  const mounted = useSyncExternalStore(() => () => {}, () => true, () => false)
 
   return (
     <button 

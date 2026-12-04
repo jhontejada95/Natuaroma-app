@@ -47,7 +47,7 @@ export default async function AdminProductsPage() {
                   <div className="text-foreground/40 text-xs mt-0.5 font-mono">{product.slug}</div>
                 </td>
                 <td className="px-6 py-4 text-foreground/70">
-                  {(product.categories as any)?.name ?? (
+                      {(product.categories as { name?: string } | null)?.name ?? (
                     <span className="text-foreground/30 italic">Sin categoria</span>
                   )}
                 </td>

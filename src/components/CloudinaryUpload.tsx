@@ -3,9 +3,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { Upload, X, ImageIcon } from 'lucide-react'
 
+type CloudinaryResult = { event?: string; info?: { secure_url?: string } }
+type CloudinaryWidget = { open: () => void }
 declare global {
   interface Window {
-    cloudinary: any
+    cloudinary?: { createUploadWidget: (options: Record<string, unknown>, callback: (error: unknown, result: CloudinaryResult) => void) => CloudinaryWidget }
   }
 }
 
@@ -17,7 +19,7 @@ interface CloudinaryUploadProps {
 export function CloudinaryUpload({ defaultValue = '', name = 'image_url' }: CloudinaryUploadProps) {
   const [imageUrl, setImageUrl] = useState(defaultValue)
   const [loading, setLoading] = useState(false)
-  const widgetRef = useRef<any>(null)
+  const widgetRef = useRef<CloudinaryWidget | null>(null)
 
   useEffect(() => {
     // Load Cloudinary Upload Widget script
@@ -61,8 +63,8 @@ export function CloudinaryUpload({ defaultValue = '', name = 'image_url' }: Clou
             },
           },
         },
-        (error: any, result: any) => {
-          if (!error && result && result.event === 'success') {
+        (error: unknown, result: CloudinaryResult) => {
+          if (!error && result?.event === 'success' && result.info?.secure_url) {
             setImageUrl(result.info.secure_url)
             setLoading(false)
           }
@@ -74,7 +76,7 @@ export function CloudinaryUpload({ defaultValue = '', name = 'image_url' }: Clou
       )
     }
     setLoading(true)
-    widgetRef.current.open()
+    widgetRef.current?.open()
   }
 
   function clearImage() {

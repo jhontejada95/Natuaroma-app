@@ -2,7 +2,7 @@ export const revalidate = 3600
 
 import Image from 'next/image'
 import { createClient } from '@/lib/supabase/server'
-import { ProductCard } from '@/components/ProductCard'
+import { getProductImage } from '@/lib/productImages'
 
 export default async function HomePage() {
   const supabase = await createClient()
@@ -52,13 +52,13 @@ export default async function HomePage() {
               href="/tienda"
               className="bg-secondary-fixed text-on-secondary-fixed rounded-full px-8 py-4 text-xs font-body font-semibold uppercase tracking-widest hover:bg-secondary-fixed-dim hover:scale-105 transition-all duration-300 ambient-shadow"
             >
-              Explorar Botanicos
+              Explorar botánicos
             </a>
             <a
-              href="/wellness"
+              href="/app"
               className="border border-surface-container-lowest/40 text-surface-container-lowest rounded-full px-8 py-4 text-xs font-body font-semibold uppercase tracking-widest hover:bg-surface-container-lowest/10 transition-all duration-300"
             >
-              Wellness App
+              Conoce Balaria
             </a>
           </div>
         </div>
@@ -68,10 +68,10 @@ export default async function HomePage() {
       <section className="py-24 px-6 md:px-16 max-w-7xl mx-auto relative -mt-12">
         <div className="mb-16 md:ml-10">
           <h2 className="font-display text-4xl md:text-5xl text-primary mb-4 italic">
-            Botanicos Curados
+            Botánicos curados
           </h2>
           <p className="font-body text-on-surface-variant max-w-md leading-relaxed">
-            Ingredientes recolectados a mano, transformados en rituales puros y potentes para tu vida diaria.
+            Aromas y objetos artesanales para acompañar tus pausas cotidianas.
           </p>
         </div>
 
@@ -83,25 +83,16 @@ export default async function HomePage() {
                 href={'/productos/' + products[0].slug}
                 className="md:col-span-7 organic-card-1 relative overflow-hidden group flex flex-col justify-end min-h-[420px] ambient-shadow"
               >
-                {products[0].images?.[0] ? (
-                  <Image
-                    src={products[0].images[0]}
-                    alt={products[0].name}
-                    fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                ) : (
-                  <Image
-                    src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=900&q=80"
-                    alt={products[0].name}
-                    fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                )}
+                <Image
+                  src={getProductImage(products[0].images)}
+                  alt={products[0].name}
+                  fill
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/30 to-transparent" />
                 <div className="relative z-10 p-8 text-surface-container-lowest">
                   <span className="font-body text-xs uppercase tracking-widest text-secondary-fixed mb-2 block">
-                    {(products[0].categories as any)?.name ?? 'Esencia'}
+                    {(products[0].categories as { name?: string } | null)?.name ?? 'Esencia'}
                   </span>
                   <h3 className="font-display text-3xl mb-2">{products[0].name}</h3>
                   {products[0].short_description && (
@@ -124,7 +115,7 @@ export default async function HomePage() {
                 >
                   <div className="w-20 h-20 rounded-full overflow-hidden flex-shrink-0">
                     <Image
-                      src={product.images?.[0] ?? 'https://images.unsplash.com/photo-1612198188060-c7c2a3b66eae?w=200&q=80'}
+                      src={getProductImage(product.images)}
                       alt={product.name}
                       width={80}
                       height={80}
@@ -143,7 +134,7 @@ export default async function HomePage() {
           </div>
         ) : (
           <div className="text-center py-16 text-on-surface-variant">
-            <p className="font-display text-2xl italic">Proximos botanicos llegando...</p>
+            <p className="font-display text-2xl italic">Próximos botánicos llegando...</p>
           </div>
         )}
 
@@ -201,11 +192,10 @@ export default async function HomePage() {
               <span className="italic text-inverse-primary">Digital</span>
             </h2>
             <p className="font-body text-lg text-surface-container-lowest/75 mb-8 max-w-md leading-relaxed">
-              Extiende tu experiencia sensorial. Nuestra app complementaria guia tus rituales,
-              hace seguimiento de tu viaje de bienestar y te conecta con los ritmos naturales.
+              Balaria acompaña tus momentos de pausa con guías, aromas y hábitos cotidianos.
             </p>
             <div className="flex flex-wrap gap-4 mb-10">
-              {['Meditaciones guiadas', 'Rastreador de habitos', 'Guias de aromaterapia', 'Contenido exclusivo'].map((f) => (
+              {['Pausas guiadas', 'Hábitos cotidianos', 'Guías de aromas', 'Contenido exclusivo'].map((f) => (
                 <span key={f} className="font-body text-xs bg-surface-container-lowest/10 border border-surface-container-lowest/20 rounded-full px-4 py-2 text-surface-container-lowest/80">
                   {f}
                 </span>
@@ -219,10 +209,10 @@ export default async function HomePage() {
                 Comprar para obtener acceso
               </a>
               <a
-                href="/wellness"
+                href="/app"
                 className="border border-surface-container-lowest/30 text-surface-container-lowest rounded-full px-7 py-3 font-body text-xs uppercase tracking-widest hover:bg-surface-container-lowest/10 transition-colors"
               >
-                Ya tengo acceso
+                Conoce Balaria
               </a>
             </div>
           </div>
@@ -240,28 +230,20 @@ export default async function HomePage() {
               className="object-cover"
             />
           </div>
-          {/* Stats floating card */}
-          <div className="absolute -bottom-6 -right-6 bg-secondary-fixed rounded-2xl p-5 ambient-shadow hidden md:block">
-            <p className="font-display text-3xl text-primary font-semibold">500+</p>
-            <p className="font-body text-xs text-on-secondary-container uppercase tracking-wider mt-1">Clientes</p>
-          </div>
         </div>
         <div>
           <p className="font-body text-xs uppercase tracking-[0.2em] text-outline mb-4">Nuestra Historia</p>
           <h2 className="font-display text-4xl md:text-5xl text-primary italic mb-6 leading-tight">
-            Alma Botanica
+            Alma botánica
           </h2>
           <p className="font-body text-on-surface-variant leading-relaxed mb-6 text-lg">
-            Nacimos de la conviccion de que la naturaleza tiene todo lo que necesitamos.
-            Recolectamos ingredientes de las montanas colombianas y los transformamos en
-            rituales de bienestar que conectan cuerpo, mente y tierra.
+            Creamos aromas y objetos para acompañar momentos de pausa en la vida cotidiana.
           </p>
           <p className="font-body text-on-surface-variant leading-relaxed mb-10">
-            Cada producto es resultado de un proceso artesanal que preserva la integridad
-            de la planta y su energia vital. Sin quimicos, sin atajos — solo naturaleza en su forma mas pura.
+            Cada producto invita a explorar notas botánicas y a crear un espacio propio.
           </p>
           <div className="flex gap-10">
-            {[['100%', 'Natural'], ['Artesanal', 'Hecho a mano'], ['Colombia', 'De origen']].map(([val, label]) => (
+            {[['Aromas', 'Para descubrir'], ['Artesanal', 'Hecho a mano'], ['Colombia', 'Nuestro origen']].map(([val, label]) => (
               <div key={label}>
                 <p className="font-display text-2xl text-primary font-semibold">{val}</p>
                 <p className="font-body text-xs text-on-surface-variant uppercase tracking-wider mt-1">{label}</p>

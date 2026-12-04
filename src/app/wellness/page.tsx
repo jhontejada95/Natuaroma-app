@@ -1,6 +1,8 @@
 import { createAdminClient } from '@/lib/supabase/admin'
 import { createClient } from '@/lib/supabase/server'
 import { BookOpen, Sparkles, Flame, Play, CheckCircle, ArrowRight, Leaf } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
+import Link from 'next/link'
 import { WellnessPWABanner } from '@/components/wellness/WellnessPWABanner'
 
 export default async function WellnessDashboardPage() {
@@ -12,7 +14,7 @@ export default async function WellnessDashboardPage() {
   const db = createAdminClient()
 
   // Obtener acceso
-  const { data: access } = await db
+  await db
     .from('wellness_access')
     .select('id, activated_at, expires_at')
     .eq('user_id', user!.id)
@@ -38,7 +40,7 @@ export default async function WellnessDashboardPage() {
     .eq('user_id', user!.id)
     .gte('completed_at', today.toISOString())
 
-  const todayHabitNames = new Set((todayHabits ?? []).map((h: any) => h.habit_name))
+  const todayHabitNames = new Set((todayHabits ?? []).map((h) => h.habit_name))
 
   // Racha total
   const { data: allHabits } = await db
@@ -49,10 +51,10 @@ export default async function WellnessDashboardPage() {
     .limit(30)
 
   const diasActivos = new Set(
-    (allHabits ?? []).map((h: any) => new Date(h.completed_at).toDateString())
+    (allHabits ?? []).map((h) => new Date(h.completed_at).toDateString())
   ).size
 
-  const typeIcons: Record<string, any> = {
+  const typeIcons: Record<string, LucideIcon> = {
     meditation: Play,
     guide: BookOpen,
     habit: Sparkles,
@@ -132,12 +134,12 @@ export default async function WellnessDashboardPage() {
       <div className="space-y-5">
         <div className="flex items-center justify-between">
           <h2 className="text-xl font-display font-bold text-primary">Biblioteca</h2>
-          <a href="/wellness/biblioteca" className="text-sm text-primary font-medium hover:underline flex items-center gap-1">
+          <Link href="/wellness/biblioteca" className="text-sm text-primary font-medium hover:underline flex items-center gap-1">
             Ver todo <ArrowRight size={14} />
-          </a>
+          </Link>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {(featured ?? []).map((item: any) => {
+          {(featured ?? []).map((item) => {
             const Icon = typeIcons[item.type] ?? BookOpen
             return (
               <a

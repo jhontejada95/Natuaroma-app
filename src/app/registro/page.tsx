@@ -1,6 +1,7 @@
 import { createClient } from '@/lib/supabase/server'
 import { submitPhysicalRegistration } from './actions'
-import { Leaf, CheckCircle } from 'lucide-react'
+import { Leaf, CheckCircle, MapPin } from 'lucide-react'
+import { APP_NAME } from '@/lib/brand'
 
 const LOCATION_LABELS: Record<string, string> = {
   salento:    'Tienda Salento',
@@ -33,12 +34,12 @@ export default async function RegistroPage({
           <div>
             <h1 className="font-display text-3xl italic text-primary mb-3">¡Solicitud enviada!</h1>
             <p className="font-body text-on-surface-variant leading-relaxed">
-              Recibimos tu registro. En breve nuestro equipo lo revisará y recibirás un correo con tu acceso al portal Natuaroma Wellness.
+              Recibimos tu registro. Nuestro equipo revisará la solicitud y te escribirá si se aprueba el acceso a {APP_NAME}.
             </p>
           </div>
           <div className="bg-primary-fixed/30 rounded-2xl p-5">
             <p className="font-body text-sm text-on-surface-variant">
-              🌿 Mientras tanto, explora nuestros productos en <a href="/tienda" className="text-primary font-semibold underline-offset-2 hover:underline">la tienda</a>.
+              Mientras tanto, explora nuestros productos en <a href="/tienda" className="text-primary font-semibold underline-offset-2 hover:underline">la tienda</a>.
             </p>
           </div>
         </div>
@@ -58,10 +59,10 @@ export default async function RegistroPage({
             <span className="font-display font-bold text-xl italic text-primary">Natuaroma</span>
           </div>
           <h1 className="font-display text-4xl italic text-primary leading-tight mb-3">
-            Activa tu acceso<br />Wellness
+            Solicita acceso a<br />{APP_NAME}
           </h1>
           <p className="font-body text-on-surface-variant text-sm leading-relaxed">
-            Compraste en una de nuestras tiendas físicas. Regístrate para recibir tu acceso exclusivo al portal de bienestar.
+            Si compraste en una tienda física, envía tu solicitud. El acceso se habilita después de la aprobación del equipo.
           </p>
         </div>
 
@@ -78,7 +79,7 @@ export default async function RegistroPage({
           {/* Mostrar ubicación si viene de un QR conocido */}
           {locationLabel && (
             <div className="flex items-center gap-2 bg-primary-fixed/20 border border-primary/20 rounded-xl px-4 py-3">
-              <span className="text-primary text-sm">📍</span>
+              <MapPin size={16} className="text-primary" aria-hidden="true" />
               <p className="text-sm text-on-surface-variant">
                 Registrándote desde: <span className="font-semibold text-primary">{locationLabel}</span>
               </p>

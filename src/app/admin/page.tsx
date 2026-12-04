@@ -1,9 +1,10 @@
 import { createAdminClient } from "@/lib/supabase/admin"
 import { ShoppingCart, Package, Leaf, TrendingUp, Clock, CheckCircle, AlertCircle } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
+import Link from 'next/link'
 
 export default async function AdminDashboard() {
   const supabase = createAdminClient()
-  const db = supabase as any
 
   // Datos en paralelo
   const [
@@ -14,19 +15,19 @@ export default async function AdminDashboard() {
   ] = await Promise.all([
     supabase.from('orders').select('id, total, payment_status, order_status, created_at'),
     supabase.from('products').select('id, status'),
-    db.from('wellness_access').select('id, activated_at'),
+    supabase.from('wellness_access').select('id, activated_at'),
     supabase.from('orders').select('id, order_number, customer_email, total, payment_status, order_status, created_at').order('created_at', { ascending: false }).limit(8),
   ])
 
-  const paid = (allOrders ?? []).filter((o: any) => o.payment_status === 'paid')
-  const pending = (allOrders ?? []).filter((o: any) => o.payment_status === 'pending')
-  const totalRevenue = paid.reduce((s: number, o: any) => s + (o.total ?? 0), 0)
-  const activeProducts = (products ?? []).filter((p: any) => p.status === 'active').length
-  const wellnessActivated = (wellnessAccess ?? []).filter((w: any) => w.activated_at).length
+  const paid = (allOrders ?? []).filter((o) => o.payment_status === 'paid')
+  const pending = (allOrders ?? []).filter((o) => o.payment_status === 'pending')
+  const totalRevenue = paid.reduce((s, o) => s + (o.total ?? 0), 0)
+  const activeProducts = (products ?? []).filter((p) => p.status === 'active').length
+  const wellnessActivated = (wellnessAccess ?? []).filter((w) => w.activated_at).length
 
   const today = new Date()
   today.setHours(0, 0, 0, 0)
-  const ordersToday = (allOrders ?? []).filter((o: any) => new Date(o.created_at) >= today).length
+  const ordersToday = (allOrders ?? []).filter((o) => new Date(o.created_at) >= today).length
 
   const STATS = [
     {
@@ -79,7 +80,7 @@ export default async function AdminDashboard() {
     cancelled: { label: 'Cancelado', color: 'bg-error-container text-on-error-container' },
   }
 
-  const PAY_MAP: Record<string, { label: string; icon: any }> = {
+  const PAY_MAP: Record<string, { label: string; icon: LucideIcon }> = {
     paid: { label: 'Pagado', icon: CheckCircle },
     pending: { label: 'Pendiente', icon: Clock },
     failed: { label: 'Fallido', icon: AlertCircle },
@@ -112,9 +113,9 @@ export default async function AdminDashboard() {
       <div className="bg-surface rounded-2xl border border-outline-variant overflow-hidden">
         <div className="flex items-center justify-between px-6 py-4 border-b border-outline-variant">
           <h2 className="font-display font-semibold text-primary text-lg">Ultimas Ordenes</h2>
-          <a href="/admin/orders" className="text-sm text-primary hover:underline font-medium">
+          <Link href="/admin/orders" className="text-sm text-primary hover:underline font-medium">
             Ver todas
-          </a>
+          </Link>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full">
@@ -128,7 +129,7 @@ export default async function AdminDashboard() {
               </tr>
             </thead>
             <tbody>
-              {(recentOrders ?? []).map((order: any) => {
+              {(recentOrders ?? []).map((order) => {
                 const pay = PAY_MAP[order.payment_status] ?? { label: order.payment_status, icon: Clock }
                 const PayIcon = pay.icon
                 const status = STATUS_MAP[order.order_status] ?? { label: order.order_status, color: 'bg-surface-dim text-outline' }
@@ -160,9 +161,9 @@ export default async function AdminDashboard() {
                       </span>
                     </td>
                     <td className="px-6 py-4">
-                      <a href={`/admin/orders/${order.id}`} className="text-xs text-primary hover:underline font-medium">
+                      <Link href={`/admin/orders/${order.id}`} className="text-xs text-primary hover:underline font-medium">
                         Ver
-                      </a>
+                      </Link>
                     </td>
                   </tr>
                 )
@@ -199,7 +200,7 @@ export default async function AdminDashboard() {
             <p className="text-xs text-on-surface-variant">Ver codigos y accesos</p>
           </div>
         </a>
-        <a href="/admin/orders?status=pending" className="flex items-center gap-4 p-5 bg-surface rounded-2xl border border-outline-variant hover:border-primary/30 hover:shadow-md transition-all group">
+        <Link href="/admin/orders?status=pending" className="flex items-center gap-4 p-5 bg-surface rounded-2xl border border-outline-variant hover:border-primary/30 hover:shadow-md transition-all group">
           <div className="w-10 h-10 bg-error-container rounded-xl flex items-center justify-center">
             <Clock size={18} className="text-error" />
           </div>
@@ -207,7 +208,7 @@ export default async function AdminDashboard() {
             <p className="font-semibold text-sm text-primary group-hover:underline">Pedidos Pendientes</p>
             <p className="text-xs text-on-surface-variant">{pending.length} por confirmar</p>
           </div>
-        </a>
+        </Link>
       </div>
     </div>
   )

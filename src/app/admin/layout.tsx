@@ -1,5 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
 import { LayoutDashboard, Package, ShoppingCart, Leaf, LogOut } from 'lucide-react'
+import Link from 'next/link'
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const supabase = await createClient()
@@ -27,9 +28,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <a href="/admin/products" className="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors font-medium text-sm">
             <Package size={18} /> Catálogo
           </a>
-          <a href="/admin/orders" className="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors font-medium text-sm">
+          <Link href="/admin/orders" className="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors font-medium text-sm">
             <ShoppingCart size={18} /> Pedidos
-          </a>
+          </Link>
           <a href="/admin/wellness" className="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors font-medium text-sm">
             <Leaf size={18} /> Wellness
           </a>

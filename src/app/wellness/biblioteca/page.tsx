@@ -1,7 +1,9 @@
 import { createAdminClient } from '@/lib/supabase/admin'
 import { BookOpen, Play, Sparkles, Leaf, Clock } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
+import Link from 'next/link'
 
-const TYPE_CONFIG: Record<string, { label: string; icon: any; color: string }> = {
+const TYPE_CONFIG: Record<string, { label: string; icon: LucideIcon; color: string }> = {
   meditation: { label: 'Meditaciones', icon: Play, color: 'bg-indigo-50 text-indigo-600' },
   guide: { label: 'Guias', icon: BookOpen, color: 'bg-green-50 text-green-700' },
   habit: { label: 'Habitos', icon: Sparkles, color: 'bg-amber-50 text-amber-700' },
@@ -35,7 +37,7 @@ export default async function BibliotecaPage({
     .eq('is_published', true)
 
   const counts: Record<string, number> = {}
-  ;(allContent ?? []).forEach((c: any) => {
+  ;(allContent ?? []).forEach((c) => {
     counts[c.type] = (counts[c.type] ?? 0) + 1
   })
 
@@ -48,7 +50,7 @@ export default async function BibliotecaPage({
 
       {/* Filtros */}
       <div className="flex flex-wrap gap-3">
-        <a
+        <Link
           href="/wellness/biblioteca"
           className={'px-4 py-2 rounded-full text-sm font-medium border transition-colors ' +
             (!params?.tipo
@@ -56,7 +58,7 @@ export default async function BibliotecaPage({
               : 'border-outline-variant text-foreground/70 hover:border-primary hover:text-primary')}
         >
           Todo ({(allContent ?? []).length})
-        </a>
+        </Link>
         {Object.entries(TYPE_CONFIG).map(([type, { label, icon: Icon }]) => (
           counts[type] ? (
             <a
@@ -83,7 +85,7 @@ export default async function BibliotecaPage({
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {content.map((item: any) => {
+          {content.map((item) => {
             const cfg = TYPE_CONFIG[item.type] ?? { label: item.type, icon: BookOpen, color: 'bg-surface-dim text-foreground' }
             const Icon = cfg.icon
             return (

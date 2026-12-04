@@ -1,4 +1,5 @@
 import { Clock, Mail } from 'lucide-react'
+import Link from 'next/link'
 
 export default async function CheckoutPendingPage({
   searchParams,
@@ -34,12 +35,12 @@ export default async function CheckoutPendingPage({
           </p>
         </div>
 
-        <a
+        <Link
           href="/"
           className="inline-block py-3 px-8 bg-primary text-surface rounded-xl font-semibold hover:bg-primary-container transition-colors"
         >
           Volver al Inicio
-        </a>
+        </Link>
       </div>
     </div>
   )

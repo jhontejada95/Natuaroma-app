@@ -3,8 +3,8 @@
 import Image from 'next/image'
 import { useCartStore } from '@/lib/store/cartStore'
 import { X, Plus, Minus, ShoppingBag, Leaf, ArrowRight } from 'lucide-react'
+import { PRODUCT_PLACEHOLDER } from '@/lib/productImages'
 
-const FALLBACK_IMG = 'https://images.unsplash.com/photo-1612198188060-c7c2a3b66eae?w=200&q=80'
 
 export function CartDrawer() {
   const { items, isOpen, toggleCart, updateQuantity, removeItem, cartTotal } = useCartStore()
@@ -70,7 +70,7 @@ export function CartDrawer() {
                 <li key={item.id} className="flex gap-4 p-5 hover:bg-surface-dim/50 transition-colors">
                   <div className="relative w-20 h-20 rounded-xl overflow-hidden bg-surface-dim flex-shrink-0 border border-outline-variant">
                     <Image
-                      src={item.image_url && item.image_url.startsWith('http') ? item.image_url : FALLBACK_IMG}
+                      src={item.image_url && item.image_url.startsWith('https://') ? item.image_url : PRODUCT_PLACEHOLDER}
                       alt={item.name}
                       fill
                       className="object-cover"

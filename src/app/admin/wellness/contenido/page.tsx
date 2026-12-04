@@ -12,9 +12,8 @@ const TYPE_LABELS: Record<string, string> = {
 
 export default async function WellnessContenidoPage() {
   const supabase = createAdminClient()
-  const db = supabase as any
 
-  const { data: content } = await db
+  const { data: content } = await supabase
     .from('wellness_content')
     .select('id, title, type, slug, is_published, duration_minutes, sort_order, created_at')
     .order('sort_order', { ascending: true })
@@ -105,7 +104,7 @@ export default async function WellnessContenidoPage() {
               </tr>
             </thead>
             <tbody>
-              {(content ?? []).map((c: any) => (
+              {(content ?? []).map((c) => (
                 <tr key={c.id} className="border-b border-outline-variant/50 hover:bg-surface-dim/30 transition-colors">
                   <td className="px-6 py-4 text-sm text-outline">{c.sort_order}</td>
                   <td className="px-6 py-4">

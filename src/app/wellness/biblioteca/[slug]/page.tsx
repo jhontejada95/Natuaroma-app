@@ -1,8 +1,10 @@
 import { createAdminClient } from '@/lib/supabase/admin'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, Clock, BookOpen, Play, Sparkles, Leaf } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
+import Link from 'next/link'
 
-const TYPE_CONFIG: Record<string, { label: string; icon: any }> = {
+const TYPE_CONFIG: Record<string, { label: string; icon: LucideIcon }> = {
   meditation: { label: 'Meditacion', icon: Play },
   guide: { label: 'Guia', icon: BookOpen },
   habit: { label: 'Habito', icon: Sparkles },
@@ -33,13 +35,13 @@ export default async function ContenidoDetailPage({
 
   return (
     <div className="max-w-3xl mx-auto px-6 py-10 space-y-8">
-      <a
+      <Link
         href="/wellness/biblioteca"
         className="inline-flex items-center gap-2 text-foreground/50 hover:text-primary transition-colors text-sm"
       >
         <ArrowLeft size={16} />
         Volver a la biblioteca
-      </a>
+      </Link>
 
       {/* Header */}
       <div className="space-y-4">

@@ -2,6 +2,7 @@ import { createAdminClient } from "@/lib/supabase/admin"
 import { notFound } from 'next/navigation'
 import { ArrowLeft, Package, MapPin, Mail, Phone, CreditCard } from 'lucide-react'
 import { updateOrderStatus } from '../actions'
+import Link from 'next/link'
 
 const ORDER_STATUSES = ['pending', 'processing', 'shipped', 'delivered', 'cancelled']
 const STATUS_LABELS: Record<string, string> = {
@@ -16,7 +17,6 @@ export default async function AdminOrderDetailPage({
 }) {
   const { id } = await params
   const supabase = createAdminClient()
-  const db = supabase as any
 
   const [{ data: order }, { data: items }] = await Promise.all([
     supabase.from('orders').select('*').eq('id', id).single(),
@@ -25,18 +25,18 @@ export default async function AdminOrderDetailPage({
 
   if (!order) notFound()
 
-  const addr = order.shipping_address as any
-  const orderNotes = (order as any).notes as string | null
+  const addr = order.shipping_address as { nombre_completo?: string; telefono?: string; cedula?: string; direccion?: string; ciudad?: string } | null
+  const orderNotes = (order as { notes?: string | null }).notes ?? null
 
   return (
     <div className="p-8 max-w-5xl mx-auto space-y-8">
       <div className="flex items-center gap-4">
-        <a
+        <Link
           href="/admin/orders"
           className="w-9 h-9 flex items-center justify-center rounded-lg border border-outline-variant text-foreground/50 hover:text-primary hover:border-primary transition-colors"
         >
           <ArrowLeft size={18} />
-        </a>
+        </Link>
         <div>
           <h1 className="text-2xl font-display font-bold text-primary font-mono">{order.order_number}</h1>
           <p className="text-foreground/50 text-sm">

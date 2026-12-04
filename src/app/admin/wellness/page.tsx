@@ -13,12 +13,12 @@ export default async function AdminWellnessPage({
 
   const { data: codes } = await db
     .from('wellness_access')
-    .select('id, code, user_email, requester_name, activated_at, expires_at, created_at, order_id, source, status, products_claimed, notes')
+    .select('id, code, user_email, requester_name, activated_at, expires_at, created_at, order_id, source, status, products_claimed, location, notes')
     .order('created_at', { ascending: false })
 
   const all = codes ?? []
-  const activated = all.filter((c: any) => c.activated_at).length
-  const pendingPhysical = all.filter((c: any) => c.source === 'physical' && c.status === 'pending')
+  const activated = all.filter((c) => c.activated_at).length
+  const pendingPhysical = all.filter((c) => c.source === 'physical' && c.status === 'pending')
   const pendingCount = pendingPhysical.length
   const total = all.length
 
@@ -53,7 +53,7 @@ export default async function AdminWellnessPage({
           { label: 'Total accesos', value: total, icon: Key, bg: 'bg-surface-container', color: 'text-primary' },
           { label: 'Activados', value: activated, icon: CheckCircle, bg: 'bg-primary-fixed', color: 'text-primary' },
           { label: 'Pendientes fisicos', value: pendingCount, icon: Store, bg: pendingCount > 0 ? 'bg-secondary-fixed' : 'bg-surface-container', color: pendingCount > 0 ? 'text-secondary' : 'text-outline' },
-          { label: 'Invitaciones', value: all.filter((c: any) => c.source === 'invitation').length, icon: UserPlus, bg: 'bg-surface-container', color: 'text-primary' },
+          { label: 'Invitaciones', value: all.filter((c) => c.source === 'invitation').length, icon: UserPlus, bg: 'bg-surface-container', color: 'text-primary' },
         ].map(({ label, value, icon: Icon, bg, color }) => (
           <div key={label} className="bg-surface rounded-2xl border border-outline-variant p-5">
             <div className={`w-9 h-9 rounded-lg flex items-center justify-center mb-3 ${bg}`}>
@@ -74,7 +74,7 @@ export default async function AdminWellnessPage({
             <span className="ml-auto bg-primary text-surface text-xs font-bold px-2.5 py-1 rounded-full">{pendingPhysical.length}</span>
           </div>
           <div className="divide-y divide-outline-variant/50">
-            {pendingPhysical.map((c: any) => (
+            {pendingPhysical.map((c) => (
               <div key={c.id} className="px-6 py-4 flex flex-col md:flex-row md:items-center gap-4">
                 <div className="flex-1 space-y-1">
                   <p className="font-semibold text-sm text-on-surface">{c.requester_name ?? '-'}</p>
@@ -84,7 +84,7 @@ export default async function AdminWellnessPage({
                   )}
                   {c.location && (
                     <p className="text-xs text-outline">
-                      📍 {locationLabel[c.location] ?? c.location}
+                      {locationLabel[c.location] ?? c.location}
                     </p>
                   )}
                   <p className="text-xs text-outline">
@@ -160,7 +160,7 @@ export default async function AdminWellnessPage({
               </tr>
             </thead>
             <tbody>
-              {all.map((c: any) => {
+              {all.map((c) => {
                 const isActivated = !!c.activated_at
                 const isExpired = c.expires_at && new Date(c.expires_at) < new Date()
                 const isPending = c.status === 'pending'

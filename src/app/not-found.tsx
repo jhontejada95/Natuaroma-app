@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import Image from 'next/image'
+import { Leaf } from 'lucide-react'
 
 export default function NotFound() {
   return (
@@ -11,7 +11,7 @@ export default function NotFound() {
       <div className="relative z-10 text-center max-w-lg space-y-8">
         {/* Botanical illustration placeholder */}
         <div className="w-40 h-40 mx-auto organic-blob bg-primary-fixed/30 flex items-center justify-center">
-          <span className="text-6xl">🌿</span>
+          <Leaf size={56} className="text-primary" aria-hidden="true" />
         </div>
 
         <div>

@@ -11,7 +11,6 @@ type Product = {
   images: string[] | null
   short_description: string | null
   categories: { name: string } | null
-  [key: string]: any
 }
 
 type Category = { id: string; name: string; slug: string }
@@ -27,7 +26,7 @@ export function TiendaClient({
   const categoria = searchParams.get('categoria')
 
   const filtered = categoria
-    ? products.filter((p) => (p.categories as any)?.name?.toLowerCase() === categoria.toLowerCase())
+    ? products.filter((p) => p.categories?.name?.toLowerCase() === categoria.toLowerCase())
     : products
 
   return (

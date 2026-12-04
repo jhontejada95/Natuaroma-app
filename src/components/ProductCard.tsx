@@ -3,19 +3,8 @@
 import Image from 'next/image'
 import { useCartStore } from '@/lib/store/cartStore'
 import { useState } from 'react'
+import { getProductImage } from '@/lib/productImages'
 
-const FALLBACK_IMAGES: Record<string, string> = {
-  aceites: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=600&q=80',
-  aromas: 'https://images.unsplash.com/photo-1589998059171-988d887df646?w=600&q=80',
-  velas: 'https://images.unsplash.com/photo-1602523961358-f9f03dd557db?w=600&q=80',
-  default: 'https://images.unsplash.com/photo-1612198188060-c7c2a3b66eae?w=600&q=80',
-}
-
-function getImageUrl(images: string[] | null, categoryName?: string | null): string {
-  if (images && images.length > 0 && images[0].startsWith('http')) return images[0]
-  const key = categoryName?.toLowerCase() ?? 'default'
-  return FALLBACK_IMAGES[key] ?? FALLBACK_IMAGES.default
-}
 
 const CARD_SHAPES = ['organic-pebble', 'organic-pebble-alt', 'organic-card-1']
 const CARD_BG = [
@@ -41,7 +30,7 @@ type ProductCardProps = {
 export function ProductCard({ product, index = 0 }: ProductCardProps) {
   const addItem = useCartStore((state) => state.addItem)
   const [added, setAdded] = useState(false)
-  const imageUrl = getImageUrl(product.images, (product.categories as any)?.name)
+  const imageUrl = getProductImage(product.images)
   const shape = CARD_SHAPES[index % CARD_SHAPES.length]
   const bg = CARD_BG[index % CARD_BG.length]
 
@@ -82,9 +71,9 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
         </p>
       )}
 
-      {(product.categories as any)?.name && (
+      {product.categories?.name && (
         <p className="font-body text-[10px] uppercase tracking-widest text-outline mb-4">
-          {(product.categories as any).name}
+          {product.categories.name}
         </p>
       )}
 

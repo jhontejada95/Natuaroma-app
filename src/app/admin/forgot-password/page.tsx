@@ -18,7 +18,7 @@ export default async function AdminForgotPasswordPage({
         {params?.sent ? (
           <div className="space-y-6">
             <div className="p-4 bg-primary/10 border border-primary/20 rounded-lg text-center space-y-2">
-              <p className="text-primary font-semibold text-sm">📧 Correo enviado</p>
+              <p className="text-primary font-semibold text-sm">Correo enviado</p>
               <p className="text-foreground/70 text-sm">
                 Si el correo está registrado como administrador, recibirás un enlace para
                 restablecer tu contraseña en los próximos minutos.

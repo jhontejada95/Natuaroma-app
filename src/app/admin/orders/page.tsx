@@ -1,8 +1,9 @@
 import { createAdminClient } from "@/lib/supabase/admin"
 import { Package, Clock, CheckCircle, XCircle, TruckIcon } from 'lucide-react'
-import { updateOrderStatus } from './actions'
+import type { LucideIcon } from 'lucide-react'
+import Link from 'next/link'
 
-const STATUS_MAP: Record<string, { label: string; color: string; icon: any }> = {
+const STATUS_MAP: Record<string, { label: string; color: string; icon: LucideIcon }> = {
   pending: { label: 'Pendiente', color: 'bg-yellow-100 text-yellow-800', icon: Clock },
   processing: { label: 'Procesando', color: 'bg-blue-100 text-blue-800', icon: Package },
   shipped: { label: 'Enviado', color: 'bg-indigo-100 text-indigo-800', icon: TruckIcon },
@@ -91,9 +92,9 @@ export default async function AdminOrdersPage({
           </a>
         ))}
         {(params?.status || params?.payment) && (
-          <a href="/admin/orders" className="px-3 py-1.5 rounded-full text-sm text-error border border-error/30 hover:bg-error-container transition-colors">
+          <Link href="/admin/orders" className="px-3 py-1.5 rounded-full text-sm text-error border border-error/30 hover:bg-error-container transition-colors">
             Limpiar filtros
-          </a>
+          </Link>
         )}
       </div>
 
@@ -122,7 +123,7 @@ export default async function AdminOrdersPage({
                 {orders.map((order) => {
                   const orderStatus = STATUS_MAP[order.order_status ?? 'pending']
                   const paymentStatus = PAYMENT_MAP[order.payment_status ?? 'pending']
-                  const addr = order.shipping_address as any
+                  const addr = order.shipping_address as { ciudad?: string } | null
                   const StatusIcon = orderStatus?.icon ?? Clock
 
                   return (
@@ -148,12 +149,12 @@ export default async function AdminOrdersPage({
                         {new Date(order.created_at ?? '').toLocaleDateString('es-CO', { day: '2-digit', month: 'short', year: 'numeric' })}
                       </td>
                       <td className="px-6 py-4">
-                        <a
+                        <Link
                           href={'/admin/orders/' + order.id}
                           className="text-xs font-medium text-primary hover:underline"
                         >
                           Ver detalle
-                        </a>
+                        </Link>
                       </td>
                     </tr>
                   )
