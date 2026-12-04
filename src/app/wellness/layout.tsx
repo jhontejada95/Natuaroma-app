@@ -1,21 +1,59 @@
+import type { Metadata, Viewport } from 'next'
+import Image from 'next/image'
 import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { redirect } from 'next/navigation'
 import { headers } from 'next/headers'
-import { Leaf, BookOpen, Sparkles, LayoutDashboard, LogOut } from 'lucide-react'
+import { LogOut } from 'lucide-react'
+import { APP_NAME } from '@/lib/brand'
+import { balariaFontClasses } from '@/lib/balaria-fonts'
+import { BalariaIcon, type BalariaIconName } from '@/components/balaria/BalariaIcon'
 
-const PUBLIC_WELLNESS = ['/wellness/login', '/wellness/activar', '/wellness/forgot-password', '/wellness/reset-password']
+const PUBLIC_WELLNESS = [
+  '/wellness/login',
+  '/wellness/activar',
+  '/wellness/forgot-password',
+  '/wellness/reset-password',
+]
+
+export const viewport: Viewport = {
+  themeColor: '#0F2D23',
+  width: 'device-width',
+  initialScale: 1,
+}
+
+export const metadata: Metadata = {
+  title: `${APP_NAME} — Tu espacio personal`,
+  description: `${APP_NAME}: tu espacio personal para cultivar equilibrio y vitalidad a tu ritmo.`,
+  icons: {
+    icon: '/balaria/logos/isotipo-principal.svg',
+    apple: '/balaria/pwa/icon-192-any.png',
+  },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'black-translucent',
+    title: APP_NAME,
+  },
+}
+
+const NAV_ITEMS: Array<{ href: string; icon: BalariaIconName; label: string }> = [
+  { href: '/wellness', icon: 'inicio', label: 'Inicio' },
+  { href: '/wellness/biblioteca', icon: 'diario', label: 'Biblioteca' },
+  { href: '/wellness/habitos', icon: 'habito', label: 'Hábitos' },
+]
 
 export default async function WellnessLayout({ children }: { children: React.ReactNode }) {
   const headersList = await headers()
   const pathname = headersList.get('x-pathname') ?? ''
 
-  if (PUBLIC_WELLNESS.some(p => pathname.startsWith(p))) {
-    return <>{children}</>
+  if (PUBLIC_WELLNESS.some((p) => pathname.startsWith(p))) {
+    return <div className={`${balariaFontClasses} balaria-theme min-h-screen`}>{children}</div>
   }
 
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
   if (!user) redirect('/wellness/login')
 
   // Usar admin client para verificar acceso sin restricciones de RLS
@@ -34,29 +72,35 @@ export default async function WellnessLayout({ children }: { children: React.Rea
   }
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
-      <header className="bg-primary text-surface sticky top-0 z-50">
+    <div className={`${balariaFontClasses} balaria-theme min-h-screen bg-[#F6F3EA] text-[#0F2D23] flex flex-col`}>
+      <header className="balaria-dark bg-[#0F2D23] text-[#F6F3EA] sticky top-0 z-50">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-          <a href="/wellness" className="flex items-center gap-2.5 font-display font-bold text-lg">
-            <Leaf size={20} className="text-accent" />
-            Natuaroma Wellness
+          <a href="/wellness" className="flex items-center gap-2.5">
+            <Image
+              src="/balaria/logos/horizontal-negativo.svg"
+              alt={APP_NAME}
+              width={150}
+              height={26}
+              className="h-6 w-auto"
+            />
           </a>
-          <nav className="hidden md:flex items-center gap-1">
-            <a href="/wellness" className="flex items-center gap-2 px-4 py-2 rounded-lg text-surface/80 hover:text-surface hover:bg-white/10 transition-colors text-sm font-medium">
-              <LayoutDashboard size={16} />
-              Inicio
-            </a>
-            <a href="/wellness/biblioteca" className="flex items-center gap-2 px-4 py-2 rounded-lg text-surface/80 hover:text-surface hover:bg-white/10 transition-colors text-sm font-medium">
-              <BookOpen size={16} />
-              Biblioteca
-            </a>
-            <a href="/wellness/habitos" className="flex items-center gap-2 px-4 py-2 rounded-lg text-surface/80 hover:text-surface hover:bg-white/10 transition-colors text-sm font-medium">
-              <Sparkles size={16} />
-              Habitos
-            </a>
+          <nav className="hidden md:flex items-center gap-1" aria-label={`Navegación de ${APP_NAME}`}>
+            {NAV_ITEMS.map(({ href, icon, label }) => (
+              <a
+                key={href}
+                href={href}
+                className="flex items-center gap-2 px-4 py-2 rounded-2xl text-[#DDE8DE] hover:text-[#F6F3EA] hover:bg-white/10 transition-colors text-sm font-medium"
+              >
+                <BalariaIcon name={icon} size={16} />
+                {label}
+              </a>
+            ))}
           </nav>
           <form action="/auth/signout" method="POST">
-            <button type="submit" className="flex items-center gap-2 px-3 py-2 rounded-lg text-surface/70 hover:text-surface hover:bg-white/10 transition-colors text-sm">
+            <button
+              type="submit"
+              className="flex items-center gap-2 px-3 py-2 rounded-2xl text-[#DDE8DE]/85 hover:text-[#F6F3EA] hover:bg-white/10 transition-colors text-sm"
+            >
               <LogOut size={15} />
               <span className="hidden sm:inline">Salir</span>
             </button>
@@ -64,26 +108,23 @@ export default async function WellnessLayout({ children }: { children: React.Rea
         </div>
       </header>
 
-      <nav className="md:hidden fixed bottom-0 inset-x-0 bg-primary border-t border-white/10 z-50 flex">
-        {[
-          { href: '/wellness', icon: LayoutDashboard, label: 'Inicio' },
-          { href: '/wellness/biblioteca', icon: BookOpen, label: 'Biblioteca' },
-          { href: '/wellness/habitos', icon: Sparkles, label: 'Habitos' },
-        ].map(({ href, icon: Icon, label }) => (
+      <nav
+        className="balaria-dark md:hidden fixed bottom-0 inset-x-0 bg-[#0F2D23] border-t border-white/10 z-50 flex"
+        aria-label={`Navegación móvil de ${APP_NAME}`}
+      >
+        {NAV_ITEMS.map(({ href, icon, label }) => (
           <a
             key={href}
             href={href}
-            className="flex-1 flex flex-col items-center justify-center py-3 text-surface/70 hover:text-surface transition-colors"
+            className="flex-1 flex flex-col items-center justify-center py-3 text-[#DDE8DE]/80 hover:text-[#F6F3EA] transition-colors"
           >
-            <Icon size={20} />
-            <span className="text-[10px] mt-1">{label}</span>
+            <BalariaIcon name={icon} size={20} />
+            <span className="text-[11px] mt-1">{label}</span>
           </a>
         ))}
       </nav>
 
-      <main className="flex-1 pb-20 md:pb-0">
-        {children}
-      </main>
+      <main className="flex-1 pb-20 md:pb-0">{children}</main>
     </div>
   )
 }

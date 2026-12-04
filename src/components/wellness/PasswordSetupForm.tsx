@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { Eye, EyeOff } from 'lucide-react'
+import { APP_NAME } from '@/lib/brand'
 
 function PasswordInput({ name, placeholder }: { name: string; placeholder: string }) {
   const [show, setShow] = useState(false)
@@ -68,10 +69,10 @@ export function PasswordSetupForm({
             type="checkbox"
             name="marketing_consent"
             value="true"
-            className="mt-1 w-4 h-4 rounded accent-[#e1c385] cursor-pointer"
+            className="mt-1 w-4 h-4 rounded accent-[#E7D7C6] cursor-pointer"
           />
-          <span className="text-surface/60 text-sm leading-relaxed">
-            Acepto recibir contenido de bienestar, promociones y novedades de Natuaroma.
+          <span className="text-[#DDE8DE]/85 text-sm leading-relaxed">
+            Acepto recibir novedades, invitaciones y rituales de {APP_NAME}.
             Puedes cancelar en cualquier momento.
           </span>
         </label>
@@ -80,9 +81,9 @@ export function PasswordSetupForm({
       <button
         type="submit"
         disabled={loading}
-        className="w-full bg-accent text-primary font-semibold py-3 px-6 rounded-xl hover:bg-accent/90 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+        className="w-full bg-[#E7D7C6] text-[#0F2D23] font-semibold py-3 px-6 rounded-2xl hover:bg-[#F6F3EA] transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
       >
-        {loading ? 'Creando tu cuenta...' : 'Guardar y entrar al portal'}
+        {loading ? 'Creando tu cuenta...' : `Guardar y entrar a ${APP_NAME}`}
       </button>
     </form>
   )

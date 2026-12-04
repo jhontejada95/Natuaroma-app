@@ -1,7 +1,9 @@
 'use client'
 
 import { useState } from 'react'
-import { Leaf, Eye, EyeOff } from 'lucide-react'
+import Image from 'next/image'
+import { Eye, EyeOff } from 'lucide-react'
+import { APP_NAME } from '@/lib/brand'
 import { updateWellnessPassword } from './actions'
 
 export default function WellnessResetPasswordPage({
@@ -13,18 +15,25 @@ export default function WellnessResetPasswordPage({
   const [showConfirm, setShowConfirm] = useState(false)
 
   return (
-    <div className="min-h-screen bg-primary flex items-center justify-center px-6 py-12">
+    <div className="balaria-dark min-h-screen bg-[#0F2D23] text-[#F6F3EA] flex items-center justify-center px-6 py-12">
       <div className="max-w-md w-full space-y-8">
 
         <div className="text-center space-y-3">
           <div className="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mx-auto">
-            <Leaf size={32} className="text-accent" />
+            <Image
+              src="/balaria/logos/isotipo-negativo.svg"
+              alt=""
+              aria-hidden="true"
+              width={36}
+              height={30}
+              className="h-8 w-auto"
+            />
           </div>
-          <h1 className="text-3xl font-display font-bold text-surface">Natuaroma Wellness</h1>
-          <p className="text-surface/60">Crear nueva contraseña</p>
+          <h1 className="text-4xl font-display font-medium text-[#F6F3EA]">{APP_NAME}</h1>
+          <p className="text-[#DDE8DE]">Crear nueva contraseña</p>
         </div>
 
-        <div className="bg-white/5 rounded-2xl border border-white/10 p-8 space-y-5">
+        <div className="bg-white/5 rounded-3xl border border-white/15 p-8 space-y-5">
           <div className="space-y-1">
             <h2 className="text-surface font-semibold text-base">Nueva contraseña</h2>
             <p className="text-surface/50 text-sm">Elige una contraseña segura de al menos 8 caracteres.</p>

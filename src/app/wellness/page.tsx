@@ -75,22 +75,22 @@ export default async function WellnessDashboardPage() {
       <WellnessPWABanner />
       {/* Saludo */}
       <div className="space-y-2">
-        <h1 className="text-3xl font-display font-bold text-primary">Bienvenido a tu espacio</h1>
-        <p className="text-foreground/60">Que el bienestar natural guie tu dia de hoy.</p>
+        <h1 className="text-4xl font-display font-medium text-[#0F2D23]">Qué bueno tenerte aquí.</h1>
+        <p className="text-[#2E473D]">Tu pausa empieza aquí. Cada pequeño momento cuenta.</p>
       </div>
 
       {/* Stats strip */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         {[
-          { label: 'Dias activo', value: diasActivos, icon: Flame, color: 'text-accent' },
-          { label: 'Habitos hoy', value: todayHabits?.length ?? 0, icon: CheckCircle, color: 'text-green-600' },
-          { label: 'Contenido', value: featured?.length ?? 0, icon: BookOpen, color: 'text-primary' },
-          { label: 'Racha', value: diasActivos + ' dias', icon: Sparkles, color: 'text-accent' },
+          { label: 'Días activo', value: diasActivos, icon: Flame, color: 'text-[#C58A6B]' },
+          { label: 'Hábitos hoy', value: todayHabits?.length ?? 0, icon: CheckCircle, color: 'text-[#0F2D23]' },
+          { label: 'Contenido', value: featured?.length ?? 0, icon: BookOpen, color: 'text-[#0F2D23]' },
+          { label: 'Racha', value: diasActivos + ' días', icon: Sparkles, color: 'text-[#7EA681]' },
         ].map(({ label, value, icon: Icon, color }) => (
-          <div key={label} className="bg-surface rounded-2xl border border-outline-variant p-5 space-y-2">
+          <div key={label} className="bg-white/80 rounded-3xl border border-[#CBD8CC] p-5 space-y-2">
             <Icon size={20} className={color} />
-            <p className={'text-2xl font-display font-bold text-primary'}>{value}</p>
-            <p className="text-xs text-foreground/50 uppercase tracking-wider">{label}</p>
+            <p className={'text-2xl font-display font-medium text-[#0F2D23]'}>{value}</p>
+            <p className="text-xs text-[#2E473D] tracking-wide">{label}</p>
           </div>
         ))}
       </div>

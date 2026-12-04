@@ -51,9 +51,9 @@ export function WellnessPasswordLogin({ next, email = '', welcome = false }: Pro
       )}
 
       <div className="space-y-1">
-        <h2 className="text-surface font-semibold text-base">Ingresa al portal</h2>
-        <p className="text-surface/50 text-sm">
-          Usa el correo y la contrasena que configuraste.
+        <h2 className="text-[#F6F3EA] font-semibold text-base">Ingresa a tu espacio</h2>
+        <p className="text-[#DDE8DE]/80 text-sm">
+          Usa el correo y la contraseña que configuraste.
         </p>
       </div>
 
@@ -65,8 +65,8 @@ export function WellnessPasswordLogin({ next, email = '', welcome = false }: Pro
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-surface/70 mb-2">
-            Correo electronico
+          <label className="block text-sm font-medium text-[#DDE8DE] mb-2">
+            Correo electrónico
           </label>
           <input
             type="email"
@@ -74,25 +74,26 @@ export function WellnessPasswordLogin({ next, email = '', welcome = false }: Pro
             required
             defaultValue={email}
             placeholder="tu@correo.com"
-            className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-surface placeholder:text-surface/30 focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20 transition-colors"
+            className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-2xl text-[#F6F3EA] placeholder:text-[#DDE8DE]/40 focus:outline-none focus:border-[#E7D7C6] focus:ring-2 focus:ring-[#E7D7C6]/25 transition-colors"
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-surface/70 mb-2">
-            Contrasena
+          <label className="block text-sm font-medium text-[#DDE8DE] mb-2">
+            Contraseña
           </label>
           <div className="relative">
             <input
               type={showPassword ? 'text' : 'password'}
               name="password"
               required
-              placeholder="Tu contrasena"
-              className="w-full px-4 py-3 pr-12 bg-white/10 border border-white/20 rounded-xl text-surface placeholder:text-surface/30 focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20 transition-colors"
+              placeholder="Tu contraseña"
+              className="w-full px-4 py-3 pr-12 bg-white/10 border border-white/20 rounded-2xl text-[#F6F3EA] placeholder:text-[#DDE8DE]/40 focus:outline-none focus:border-[#E7D7C6] focus:ring-2 focus:ring-[#E7D7C6]/25 transition-colors"
             />
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-surface/40 hover:text-surface/70 transition-colors p-1"
+              aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#DDE8DE]/55 hover:text-[#F6F3EA] transition-colors p-1"
               tabIndex={-1}
             >
               {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -102,17 +103,17 @@ export function WellnessPasswordLogin({ next, email = '', welcome = false }: Pro
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-accent text-primary font-semibold py-3 px-6 rounded-xl hover:bg-accent/90 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+          className="w-full bg-[#E7D7C6] text-[#0F2D23] font-semibold py-3 px-6 rounded-2xl hover:bg-[#F6F3EA] transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
         >
-          {loading ? 'Ingresando...' : 'Ingresar al portal'}
+          {loading ? 'Ingresando...' : 'Ingresar'}
         </button>
       </form>
 
       <div className="text-center pt-1">
-        <p className="text-surface/40 text-xs">
-          Olvidaste tu contrasena?{' '}
-          <a href="/wellness/activar" className="text-accent hover:underline">
-            Reactiva tu codigo
+        <p className="text-[#DDE8DE]/65 text-xs">
+          ¿Olvidaste tu contraseña?{' '}
+          <a href="/wellness/activar" className="text-[#E7D7C6] hover:underline">
+            Reactiva tu código
           </a>
         </p>
       </div>

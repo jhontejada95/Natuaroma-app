@@ -1,6 +1,7 @@
-import { Leaf } from 'lucide-react'
+import Image from 'next/image'
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
+import { APP_NAME } from '@/lib/brand'
 import { WellnessPasswordLogin } from '@/components/wellness/WellnessPasswordLogin'
 
 export default async function WellnessLoginPage({
@@ -14,25 +15,32 @@ export default async function WellnessLoginPage({
   if (user) redirect(params?.next ?? '/wellness')
 
   return (
-    <div className="min-h-screen bg-primary flex items-center justify-center px-6 py-12">
+    <div className="balaria-dark min-h-screen bg-[#0F2D23] text-[#F6F3EA] flex items-center justify-center px-6 py-12">
       <div className="max-w-md w-full space-y-8">
 
         <div className="text-center space-y-3">
           <div className="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mx-auto">
-            <Leaf size={32} className="text-accent" />
+            <Image
+              src="/balaria/logos/isotipo-negativo.svg"
+              alt=""
+              aria-hidden="true"
+              width={36}
+              height={30}
+              className="h-8 w-auto"
+            />
           </div>
-          <h1 className="text-3xl font-display font-bold text-surface">Natuaroma Wellness</h1>
-          <p className="text-surface/60">Tu espacio de bienestar natural</p>
+          <h1 className="text-4xl font-display font-medium text-[#F6F3EA]">{APP_NAME}</h1>
+          <p className="text-[#DDE8DE]">Tu pausa empieza aquí.</p>
         </div>
 
         {params?.error && (
-          <div className="bg-error/20 text-surface border border-error/30 rounded-xl p-4 text-sm text-center">
+          <div className="bg-error/20 text-[#F6F3EA] border border-error/30 rounded-2xl p-4 text-sm text-center">
             {params.error}
           </div>
         )}
 
         {params?.message && (
-          <div className="bg-accent/15 text-surface border border-accent/30 rounded-xl p-4 text-sm text-center">
+          <div className="bg-[#E7D7C6]/15 text-[#F6F3EA] border border-[#E7D7C6]/30 rounded-2xl p-4 text-sm text-center">
             {params.message}
           </div>
         )}
@@ -44,17 +52,17 @@ export default async function WellnessLoginPage({
         />
 
         <div className="text-center space-y-2">
-          <p className="text-surface/40 text-sm">No tienes acceso aun?</p>
-          <a href="/wellness/activar" className="text-accent text-sm font-medium hover:underline">
-            Activar con codigo Early Access &rarr;
+          <p className="text-[#DDE8DE]/75 text-sm">¿Aún no has activado tu acceso?</p>
+          <a href="/wellness/activar" className="text-[#E7D7C6] text-sm font-medium hover:underline">
+            Activar con mi código &rarr;
           </a>
           <br />
-          <a href="/wellness/forgot-password" className="text-surface/40 text-xs hover:text-surface/60 transition-colors">
+          <a href="/wellness/forgot-password" className="text-[#DDE8DE]/70 text-xs hover:text-[#F6F3EA] transition-colors">
             Olvidé mi contraseña
           </a>
           <br />
-          <a href="/tienda" className="text-surface/40 text-xs hover:text-surface/60 transition-colors">
-            Volver a la tienda
+          <a href="/app" className="text-[#DDE8DE]/70 text-xs hover:text-[#F6F3EA] transition-colors">
+            Conocer {APP_NAME}
           </a>
         </div>
       </div>

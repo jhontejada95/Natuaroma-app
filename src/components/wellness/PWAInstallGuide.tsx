@@ -1,14 +1,24 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { X, Share, Plus, Smartphone } from 'lucide-react'
+import Image from 'next/image'
+import { X, Plus, Smartphone } from 'lucide-react'
+import { APP_NAME } from '@/lib/brand'
 
 type Platform = 'ios' | 'android' | 'other'
+
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>
+}
+
+type NavigatorWithStandalone = Navigator & { standalone?: boolean }
+type WindowWithMSStream = Window & { MSStream?: unknown }
 
 function detectPlatform(): Platform {
   if (typeof navigator === 'undefined') return 'other'
   const ua = navigator.userAgent
-  const isIOS = /iPad|iPhone|iPod/.test(ua) && !(window as any).MSStream
+  const isIOS = /iPad|iPhone|iPod/.test(ua) && !(window as WindowWithMSStream).MSStream
   const isAndroid = /Android/.test(ua)
   if (isIOS) return 'ios'
   if (isAndroid) return 'android'
@@ -19,7 +29,7 @@ function isInStandaloneMode(): boolean {
   if (typeof window === 'undefined') return false
   return (
     window.matchMedia('(display-mode: standalone)').matches ||
-    (window.navigator as any).standalone === true
+    (window.navigator as NavigatorWithStandalone).standalone === true
   )
 }
 
@@ -28,25 +38,26 @@ interface PWAInstallGuideProps {
 }
 
 export function PWAInstallGuide({ onClose }: PWAInstallGuideProps) {
-  const [platform, setPlatform] = useState<Platform>('other')
-  const [deferredPrompt, setDeferredPrompt] = useState<any>(null)
+  const [platform] = useState<Platform>(() => detectPlatform())
+  const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null)
   const [installed, setInstalled] = useState(false)
 
   useEffect(() => {
-    setPlatform(detectPlatform())
-
     const handler = (e: Event) => {
       e.preventDefault()
-      setDeferredPrompt(e)
+      setDeferredPrompt(e as BeforeInstallPromptEvent)
     }
-    window.addEventListener('beforeinstallprompt', handler)
-
-    window.addEventListener('appinstalled', () => {
+    const handleInstalled = () => {
       setInstalled(true)
       setTimeout(onClose, 2000)
-    })
+    }
+    window.addEventListener('beforeinstallprompt', handler)
+    window.addEventListener('appinstalled', handleInstalled)
 
-    return () => window.removeEventListener('beforeinstallprompt', handler)
+    return () => {
+      window.removeEventListener('beforeinstallprompt', handler)
+      window.removeEventListener('appinstalled', handleInstalled)
+    }
   }, [onClose])
 
   const handleAndroidInstall = async () => {
@@ -69,30 +80,41 @@ export function PWAInstallGuide({ onClose }: PWAInstallGuideProps) {
       />
 
       {/* Modal */}
-      <div className="relative w-full max-w-sm bg-[#1a2b1d] border border-white/10 rounded-3xl p-6 space-y-5 shadow-2xl">
+      <div className="balaria-dark relative w-full max-w-sm bg-[#0F2D23] border border-white/15 rounded-3xl p-6 space-y-5 shadow-2xl">
         {/* Close */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors"
+          aria-label="Cerrar guía de instalación"
+          className="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors"
         >
-          <X size={14} className="text-white/70" />
+          <X size={14} className="text-[#F6F3EA]/80" />
         </button>
 
         {/* Header */}
         <div className="space-y-2 pr-8">
-          <div className="text-2xl">Natuaroma</div>
-          <h2 className="text-white font-semibold text-lg leading-tight">
-            Instala tu app de bienestar
+          <div className="flex items-center gap-2.5">
+            <Image
+              src="/balaria/logos/isotipo-negativo.svg"
+              alt=""
+              aria-hidden="true"
+              width={28}
+              height={24}
+              className="h-6 w-auto"
+            />
+            <span className="font-display text-2xl font-medium text-[#F6F3EA]">{APP_NAME}</span>
+          </div>
+          <h2 className="text-[#F6F3EA] font-semibold text-lg leading-tight">
+            Lleva {APP_NAME} en tu pantalla de inicio
           </h2>
-          <p className="text-white/50 text-sm">
-            Accede a tu portal Wellness desde la pantalla de inicio, sin abrir el navegador.
+          <p className="text-[#DDE8DE]/80 text-sm">
+            Abre tu pausa en un toque, sin pasar por el navegador.
           </p>
         </div>
 
         {installed ? (
-          <div className="bg-green-500/20 border border-green-500/30 rounded-2xl p-4 text-center space-y-1">
-            <div className="text-2xl">Instalado</div>
-            <p className="text-white text-sm font-medium">Natuaroma esta en tu pantalla de inicio</p>
+          <div className="bg-[#7EA681]/20 border border-[#7EA681]/40 rounded-2xl p-4 text-center space-y-1">
+            <div className="text-lg font-semibold text-[#F6F3EA]">Instalado</div>
+            <p className="text-[#DDE8DE] text-sm font-medium">{APP_NAME} ya está en tu pantalla de inicio</p>
           </div>
         ) : platform === 'ios' ? (
           <IOSSteps />
@@ -163,17 +185,17 @@ function AndroidInstall({ onInstall }: { onInstall: () => void }) {
   return (
     <div className="space-y-4">
       <div className="bg-white/5 rounded-2xl p-4 flex items-center gap-3">
-        <div className="w-10 h-10 rounded-full bg-[#e1c385]/20 flex items-center justify-center flex-shrink-0">
-          <Smartphone size={20} className="text-[#e1c385]" />
+        <div className="w-10 h-10 rounded-full bg-[#E7D7C6]/20 flex items-center justify-center flex-shrink-0">
+          <Smartphone size={20} className="text-[#E7D7C6]" />
         </div>
         <div>
-          <p className="text-white text-sm font-medium">Instalar Natuaroma</p>
-          <p className="text-white/40 text-xs">Se agregara a tu pantalla de inicio</p>
+          <p className="text-[#F6F3EA] text-sm font-medium">Instalar {APP_NAME}</p>
+          <p className="text-[#DDE8DE]/70 text-xs">Se añadirá a tu pantalla de inicio</p>
         </div>
       </div>
       <button
         onClick={onInstall}
-        className="w-full bg-[#e1c385] text-[#223426] font-semibold py-3 rounded-xl hover:bg-[#d4b574] transition-colors"
+        className="w-full bg-[#E7D7C6] text-[#0F2D23] font-semibold py-3 rounded-2xl hover:bg-[#F6F3EA] transition-colors"
       >
         Instalar ahora
       </button>
@@ -184,8 +206,8 @@ function AndroidInstall({ onInstall }: { onInstall: () => void }) {
 function DesktopInstructions() {
   return (
     <div className="bg-white/5 rounded-2xl p-4 space-y-2">
-      <p className="text-white/70 text-sm">En Chrome, busca el icono de instalacion en la barra de direcciones, o abre el menu y selecciona</p>
-      <p className="text-white font-medium text-sm">"Instalar Natuaroma Wellness"</p>
+      <p className="text-[#DDE8DE]/85 text-sm">En Chrome, busca el ícono de instalación en la barra de direcciones, o abre el menú y selecciona</p>
+      <p className="text-[#F6F3EA] font-medium text-sm">&ldquo;Instalar {APP_NAME}&rdquo;</p>
     </div>
   )
 }

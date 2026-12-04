@@ -1,15 +1,16 @@
 import { createAdminClient } from '@/lib/supabase/admin'
 import { createClient } from '@/lib/supabase/server'
 import { Flame, CheckCircle, Plus } from 'lucide-react'
+import { BalariaIcon, type BalariaIconName } from '@/components/balaria/BalariaIcon'
 import { toggleHabit } from './actions'
 
-const HABITS = [
-  { name: 'Respiracion consciente', desc: '5 min de respiracion profunda con aceite esencial', emoji: '\U0001f32c' },
-  { name: 'Aromaterapia manana', desc: 'Difusor encendido al despertar', emoji: '\U0001f33f' },
-  { name: 'Hidratacion', desc: '8 vasos de agua al dia', emoji: '\U0001f4a7' },
-  { name: 'Momento de calma', desc: '10 min sin pantallas con vela aromatica', emoji: '\U0001f56f' },
-  { name: 'Gratitud', desc: 'Escribe 3 cosas por las que eres agradecido', emoji: '\u2728' },
-  { name: 'Movimiento', desc: '20 min de actividad fisica suave', emoji: '\U0001f343' },
+const HABITS: Array<{ name: string; desc: string; icon: BalariaIconName }> = [
+  { name: 'Respiracion consciente', desc: 'Respira a tu ritmo durante 5 minutos', icon: 'respirar' },
+  { name: 'Aromaterapia manana', desc: 'Un aroma, un instante para ti al despertar', icon: 'difusor' },
+  { name: 'Hidratacion', desc: 'Agua a lo largo del día', icon: 'agua' },
+  { name: 'Momento de calma', desc: 'Dale al día una pausa sin pantallas', icon: 'ritual' },
+  { name: 'Gratitud', desc: 'Anota 3 pequeños momentos que valoras hoy', icon: 'gratitud' },
+  { name: 'Movimiento', desc: '20 min de movimiento suave a tu ritmo', icon: 'movimiento' },
 ]
 
 export default async function HabitosPage() {
@@ -54,23 +55,23 @@ export default async function HabitosPage() {
   return (
     <div className="max-w-3xl mx-auto px-6 py-10 space-y-10">
       <div className="space-y-1">
-        <h1 className="text-3xl font-display font-bold text-primary">Habitos Diarios</h1>
-        <p className="text-foreground/60">Construye tu rutina de bienestar un dia a la vez</p>
+        <h1 className="text-4xl font-display font-medium text-[#0F2D23]">Hábitos diarios</h1>
+        <p className="text-[#2E473D]">Cada pequeño momento cuenta.</p>
       </div>
 
       {/* Progreso de hoy */}
-      <div className="bg-primary rounded-2xl p-6 text-surface space-y-4">
+      <div className="bg-[#0F2D23] rounded-3xl p-6 text-[#F6F3EA] space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-surface/60 text-sm uppercase tracking-wider">Progreso de hoy</p>
-            <p className="text-4xl font-display font-bold mt-1">{completedToday}/{totalHabits}</p>
+            <p className="text-[#DDE8DE]/80 text-sm tracking-wide">Hoy elegiste cuidarte</p>
+            <p className="text-4xl font-display font-medium mt-1">{completedToday}/{totalHabits}</p>
           </div>
           <div className="w-16 h-16">
             <svg viewBox="0 0 36 36" className="w-full h-full -rotate-90">
-              <circle cx="18" cy="18" r="15.9" fill="none" stroke="rgba(255,255,255,0.15)" strokeWidth="3" />
+              <circle cx="18" cy="18" r="15.9" fill="none" stroke="rgba(246,243,234,0.16)" strokeWidth="3" />
               <circle
                 cx="18" cy="18" r="15.9" fill="none"
-                stroke="#c5a96d" strokeWidth="3" strokeLinecap="round"
+                stroke="#C58A6B" strokeWidth="3" strokeLinecap="round"
                 strokeDasharray={`${(completedToday / totalHabits) * 100} 100`}
               />
             </svg>
@@ -114,9 +115,9 @@ export default async function HabitosPage() {
                     ? 'bg-primary-fixed border-primary/20'
                     : 'bg-surface border-outline-variant hover:border-primary/30 hover:shadow-sm')}
               >
-                <div className={'w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 text-lg ' +
-                  (done ? 'bg-primary text-surface' : 'bg-surface-dim')}>
-                  {done ? <CheckCircle size={20} /> : habit.emoji}
+                <div className={'w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 ' +
+                  (done ? 'bg-[#0F2D23] text-[#F6F3EA]' : 'bg-[#DDE8DE] text-[#0F2D23]')}>
+                  {done ? <CheckCircle size={20} /> : <BalariaIcon name={habit.icon} size={18} />}
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className={'font-semibold text-sm ' + (done ? 'text-primary' : 'text-foreground')}>

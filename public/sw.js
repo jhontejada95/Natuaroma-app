@@ -1,72 +1,27 @@
-// Natuaroma Service Worker v1
-const CACHE_NAME = 'natuaroma-v1'
-const OFFLINE_URL = '/offline'
-
+﻿// Solo guarda recursos públicos estáticos. Nunca conserva HTML de sesiones.
+const CACHE_NAME = 'balaria-public-v3'
+const OFFLINE_URL = '/offline.html'
 const PRECACHE_URLS = [
-  '/',
-  '/tienda',
-  '/wellness',
-  '/wellness/activar',
-  '/wellness/login',
-  '/offline',
-  '/icons/icon-192.png',
-  '/icons/icon-512.png',
+  OFFLINE_URL,
+  '/balaria/pwa/icon-192-any.png',
+  '/balaria/pwa/icon-512-any.png',
+  '/balaria/logos/isotipo-principal.svg',
 ]
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(PRECACHE_URLS).catch(() => {
-        // Ignore errors for individual URLs
-        return Promise.resolve()
-      })
-    })
-  )
+  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS)))
   self.skipWaiting()
 })
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((cacheNames) =>
-      Promise.all(
-        cacheNames
-          .filter((name) => name !== CACHE_NAME)
-          .map((name) => caches.delete(name))
-      )
-    )
-  )
+  event.waitUntil(caches.keys().then((names) => Promise.all(names.filter((name) => name !== CACHE_NAME).map((name) => caches.delete(name)))))
   self.clients.claim()
 })
 
 self.addEventListener('fetch', (event) => {
-  // Only handle GET requests
-  if (event.request.method !== 'GET') return
-  // Skip API, auth, admin routes
+  if (event.request.method !== 'GET' || event.request.mode !== 'navigate') return
   const url = new URL(event.request.url)
-  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/auth/') || url.pathname.startsWith('/admin/')) return
-  // Skip non-same-origin
   if (url.origin !== self.location.origin) return
-
-  event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached
-      return fetch(event.request)
-        .then((response) => {
-          if (!response || response.status !== 200 || response.type !== 'basic') {
-            return response
-          }
-          const clone = response.clone()
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, clone)
-          })
-          return response
-        })
-        .catch(() => {
-          // Offline fallback for navigation requests
-          if (event.request.mode === 'navigate') {
-            return caches.match(OFFLINE_URL) || caches.match('/')
-          }
-        })
-    })
-  )
+  // La red decide siempre el estado de sesión; offline muestra una página neutra.
+  event.respondWith(fetch(event.request).catch(() => caches.match(OFFLINE_URL)))
 })

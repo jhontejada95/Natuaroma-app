@@ -6,8 +6,9 @@ import { Menu, X, Leaf } from 'lucide-react'
 const NAV_LINKS = [
   { href: '/tienda', label: 'Tienda' },
   { href: '/nosotros', label: 'Nosotros' },
-  { href: '/wellness', label: 'Wellness' },
-  { href: '/wellness/activar', label: 'Activar acceso' },
+  { href: '/app', label: 'App' },
+  { href: '/wellness/activar', label: 'Activar con mi código' },
+  { href: '/wellness/login', label: 'Ingresar' },
 ]
 
 export function MobileNav() {

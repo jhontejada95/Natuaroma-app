@@ -1,0 +1,49 @@
+import type { SVGProps } from 'react'
+
+const BALARIA_ICON_PATHS = {
+  agua: 'M12 3C9 8 5 12 5 16a7 7 0 0 0 14 0c0-4-4-8-7-13z',
+  amanecer: 'M3 18h18 M6 15a6 6 0 0 1 12 0 M12 3v4 M3 7l3 3 M21 7l-3 3',
+  aroma: 'M6 21h12V10l-3-3H9l-3 3z M9 7V3h6v4 M9 15h6',
+  confirmar: 'M4 12l5 5L20 6',
+  diario: 'M5 3h12a2 2 0 0 1 2 2v16H5z M8 8h8 M8 12h8 M8 16h5',
+  difusor: 'M5 21h14l-2-8H7z M8 9c-3-3 3-3 0-6 M15 9c-3-3 3-3 0-6',
+  explorar: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M9 9l8-2-2 8-8 2z',
+  gratitud: 'M4 12h16 M12 4v16 M6 6l12 12 M18 6L6 18',
+  habito: 'M5 5h14v15H5z M8 3v4 M16 3v4 M8 13l3 3 5-6',
+  inicio: 'M3 11L12 3l9 8v9H3z M9 20v-7h6v7',
+  movimiento: 'M4 13l5-3 4 3 7-6 M15 7h5v5 M6 18h12',
+  pausa: 'M8 5v14 M16 5v14',
+  racha: 'M12 3c2 5 7 7 7 12a7 7 0 0 1-14 0c0-3 2-5 4-7l1 5z',
+  recordatorio: 'M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16 M12 8v5l3 2 M3 4l3-2 M21 4l-3-2',
+  respirar: 'M3 12c3-8 6-8 9 0s6 8 9 0',
+  ritual: 'M7 10h10v11H7z M12 3c-4 4-3 7 0 7s4-3 0-7z',
+  sueno: 'M20 15A9 9 0 0 1 9 4 9 9 0 1 0 20 15z',
+} as const
+
+export type BalariaIconName = keyof typeof BALARIA_ICON_PATHS
+
+interface BalariaIconProps extends Omit<SVGProps<SVGSVGElement>, 'children'> {
+  name: BalariaIconName
+  size?: number
+}
+
+export function BalariaIcon({ name, size = 20, className, ...props }: BalariaIconProps) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+      {...props}
+    >
+      <path d={BALARIA_ICON_PATHS[name]} />
+    </svg>
+  )
+}

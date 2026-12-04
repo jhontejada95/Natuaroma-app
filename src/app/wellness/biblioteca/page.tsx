@@ -42,8 +42,8 @@ export default async function BibliotecaPage({
   return (
     <div className="max-w-6xl mx-auto px-6 py-10 space-y-10">
       <div>
-        <h1 className="text-3xl font-display font-bold text-primary">Biblioteca de Bienestar</h1>
-        <p className="text-foreground/60 mt-1">Todo tu contenido de aromaterapia, meditacion y habitos saludables</p>
+        <h1 className="text-4xl font-display font-medium text-[#0F2D23]">Biblioteca</h1>
+        <p className="text-[#2E473D] mt-1">Respiración, aromas y rituales para acompañarte a tu ritmo.</p>
       </div>
 
       {/* Filtros */}

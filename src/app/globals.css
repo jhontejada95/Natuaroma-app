@@ -176,3 +176,170 @@
   pointer-events: none;
   z-index: 0;
 }
+
+/* ===================================================
+   BALARIA — Vitalidad (scoped exclusivamente a /app y /wellness*)
+   =================================================== */
+.balaria-theme {
+  --bosque: #0F2D23;
+  --salvia: #7EA681;
+  --menta: #DDE8DE;
+  --arena: #E7D7C6;
+  --terracota: #C58A6B;
+  --marfil: #F6F3EA;
+  --balaria-radius-card: 24px;
+  --balaria-radius-control: 16px;
+  --balaria-glass-blur: 12px;
+  --balaria-glass-opacity: 0.92;
+
+  /* Mapeo semántico encapsulado para componentes de /wellness* */
+  --background: #F6F3EA;
+  --foreground: #0F2D23;
+  --primary: #0F2D23;
+  --primary-container: #1B4235;
+  --primary-light: #DDE8DE;
+  --primary-fixed: #DDE8DE;
+  --primary-fixed-dim: #7EA681;
+  --primary-fixed-variant: #1B4235;
+  --secondary: #C58A6B;
+  --secondary-container: #E7D7C6;
+  --secondary-fixed: #E7D7C6;
+  --secondary-fixed-dim: #C58A6B;
+  --surface: #F6F3EA;
+  --surface-dim: #E7D7C6;
+  --surface-bright: #F6F3EA;
+  --surface-container-low: #F6F3EA;
+  --surface-container: #EDE7DA;
+  --on-surface: #0F2D23;
+  --on-surface-variant: #2E473D;
+  --outline: #556D62;
+  --outline-variant: #CBD8CC;
+  --accent: #E7D7C6;
+  --accent-light: #F6F3EA;
+
+  --color-background: #F6F3EA;
+  --color-foreground: #0F2D23;
+  --color-primary: #0F2D23;
+  --color-primary-container: #1B4235;
+  --color-primary-light: #DDE8DE;
+  --color-primary-fixed: #DDE8DE;
+  --color-primary-fixed-dim: #7EA681;
+  --color-primary-fixed-variant: #1B4235;
+  --color-secondary: #C58A6B;
+  --color-secondary-container: #E7D7C6;
+  --color-surface: #F6F3EA;
+  --color-surface-dim: #E7D7C6;
+  --color-surface-bright: #F6F3EA;
+  --color-surface-container: #EDE7DA;
+  --color-on-surface: #0F2D23;
+  --color-on-surface-variant: #2E473D;
+  --color-outline: #556D62;
+  --color-outline-variant: #CBD8CC;
+  --color-accent: #E7D7C6;
+  --color-accent-light: #F6F3EA;
+
+  background-color: var(--marfil);
+  color: var(--bosque);
+  font-family: var(--font-balaria-body), "Inter", system-ui, sans-serif;
+}
+
+.balaria-theme .font-display,
+.balaria-theme .balaria-editorial {
+  font-family: var(--font-balaria-editorial), "Cormorant Garamond", Georgia, serif;
+}
+
+.balaria-theme .font-body {
+  font-family: var(--font-balaria-body), "Inter", system-ui, sans-serif;
+}
+
+.balaria-theme .balaria-glass {
+  background: rgba(246, 243, 234, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 24px;
+  box-shadow: 0 8px 24px rgba(15, 45, 35, 0.08);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .balaria-theme .balaria-glass {
+    background: var(--marfil);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .balaria-theme .balaria-glass {
+    background: var(--marfil);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .balaria-theme *,
+  .balaria-theme *::before,
+  .balaria-theme *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.balaria-theme :is(a, button, summary, input, textarea, select):focus-visible {
+  outline: 3px solid var(--bosque);
+  outline-offset: 3px;
+}
+
+.balaria-theme .balaria-dark :is(a, button, summary, input):focus-visible {
+  outline: 3px solid var(--arena);
+  outline-offset: 3px;
+}
+
+.balaria-theme button,
+.balaria-theme .balaria-btn {
+  min-height: 44px;
+}
+
+/* Landing pública de Balaria (/app) */
+.app-landing .app-eyebrow {
+  color: #2E473D;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+.app-landing .app-heading {
+  margin-top: 0.75rem;
+  font-family: var(--font-balaria-editorial), "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2.35rem, 4.8vw, 3.85rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--bosque);
+}
+.app-landing .app-heading em {
+  font-weight: 400;
+  font-style: italic;
+}
+.app-landing .app-lead {
+  margin-top: 1rem;
+  max-width: 36rem;
+  color: #2E473D;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.app-landing .app-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 48px;
+  border-radius: 24px;
+  padding: 0.85rem 1.6rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-align: center;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.site-footer a:focus-visible {
+  outline: 3px solid #adbd82;
+  outline-offset: 4px;
+}

@@ -1,45 +1,42 @@
 import type { MetadataRoute } from 'next'
+import { APP_NAME } from '@/lib/brand'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Natuaroma Wellness',
-    short_name: 'Natuaroma',
-    description: 'Tu portal de bienestar natural. Meditaciones, habitos y rituales artesanales.',
+    name: APP_NAME,
+    short_name: APP_NAME,
+    description: 'Tu pausa empieza aquí. Respiración, hábitos, aromas y descanso a tu ritmo.',
     start_url: '/wellness',
     scope: '/',
     display: 'standalone',
-    background_color: '#223426',
-    theme_color: '#223426',
+    background_color: '#F6F3EA',
+    theme_color: '#0F2D23',
     orientation: 'portrait',
-    categories: ['health', 'lifestyle', 'wellness'],
+    categories: ['lifestyle'],
     icons: [
       {
-        src: '/icons/icon-192.png',
-        sizes: '192x192',
-        type: 'image/png',
-        purpose: 'maskable',
-      },
-      {
-        src: '/icons/icon-512.png',
-        sizes: '512x512',
-        type: 'image/png',
-        purpose: 'maskable',
-      },
-      {
-        src: '/icons/icon-192.png',
+        src: '/balaria/pwa/icon-192-any.png',
         sizes: '192x192',
         type: 'image/png',
         purpose: 'any',
       },
-    ],
-    screenshots: [
       {
-        src: 'https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=390&q=80',
-        sizes: '390x844',
-        type: 'image/jpeg',
-        // @ts-ignore — form_factor is valid in modern browsers
-        form_factor: 'narrow',
-        label: 'Natuaroma Wellness Dashboard',
+        src: '/balaria/pwa/icon-192-maskable.png',
+        sizes: '192x192',
+        type: 'image/png',
+        purpose: 'maskable',
+      },
+      {
+        src: '/balaria/pwa/icon-512-any.png',
+        sizes: '512x512',
+        type: 'image/png',
+        purpose: 'any',
+      },
+      {
+        src: '/balaria/pwa/icon-512-maskable.png',
+        sizes: '512x512',
+        type: 'image/png',
+        purpose: 'maskable',
       },
     ],
   }
