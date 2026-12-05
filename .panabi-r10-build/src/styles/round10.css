@@ -1,0 +1,14 @@
+/* El cierre conserva la escala editorial sin cortar la A final. */
+.footer-wordmark{
+  display:block;
+  max-width:100%;
+  overflow:visible;
+  white-space:nowrap;
+  font-family:var(--font-display);
+  font-size:clamp(2.6rem,11vw,11rem);
+  font-weight:300;
+  line-height:.92;
+  letter-spacing:-.045em;
+  padding-inline:.025em;
+}
+@media(max-width:800px){.footer-wordmark{font-size:clamp(2.6rem,11vw,6rem)}}

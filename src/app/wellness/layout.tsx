@@ -8,6 +8,8 @@ import { LogOut } from 'lucide-react'
 import { APP_NAME } from '@/lib/brand'
 import { balariaFontClasses } from '@/lib/balaria-fonts'
 import { BalariaIcon, type BalariaIconName } from '@/components/balaria/BalariaIcon'
+import { BalariaHeader } from '@/components/balaria/BalariaHeader'
+import { BalariaFooter } from '@/components/balaria/BalariaFooter'
 
 const PUBLIC_WELLNESS = [
   '/wellness/login',
@@ -46,8 +48,14 @@ export default async function WellnessLayout({ children }: { children: React.Rea
   const headersList = await headers()
   const pathname = headersList.get('x-pathname') ?? ''
 
-  if (PUBLIC_WELLNESS.some((p) => pathname.startsWith(p))) {
-    return <div className={`${balariaFontClasses} balaria-theme min-h-screen`}>{children}</div>
+  if (pathname === '/wellness/demo' || PUBLIC_WELLNESS.some((p) => pathname.startsWith(p))) {
+    return (
+      <div className={`${balariaFontClasses} balaria-theme balaria-shell-dark min-h-screen flex flex-col`}>
+        <BalariaHeader variant="auth" />
+        <main className="flex-1">{children}</main>
+        <BalariaFooter compact />
+      </div>
+    )
   }
 
   const supabase = await createClient()
@@ -99,9 +107,9 @@ export default async function WellnessLayout({ children }: { children: React.Rea
           <form action="/auth/signout" method="POST">
             <button
               type="submit"
-              className="flex items-center gap-2 px-3 py-2 rounded-2xl text-[#DDE8DE]/85 hover:text-[#F6F3EA] hover:bg-white/10 transition-colors text-sm"
+              className="flex items-center gap-2 px-3 py-2 rounded-2xl text-[#DDE8DE] hover:text-[#F6F3EA] hover:bg-white/10 transition-colors text-sm"
             >
-              <LogOut size={15} />
+              <LogOut size={15} aria-hidden="true" />
               <span className="hidden sm:inline">Salir</span>
             </button>
           </form>
@@ -109,14 +117,14 @@ export default async function WellnessLayout({ children }: { children: React.Rea
       </header>
 
       <nav
-        className="balaria-dark md:hidden fixed bottom-0 inset-x-0 bg-[#0F2D23] border-t border-white/10 z-50 flex"
+        className="balaria-dark md:hidden fixed bottom-0 inset-x-0 bg-[#0F2D23] border-t border-[#DDE8DE]/15 z-50 flex"
         aria-label={`Navegación móvil de ${APP_NAME}`}
       >
         {NAV_ITEMS.map(({ href, icon, label }) => (
           <a
             key={href}
             href={href}
-            className="flex-1 flex flex-col items-center justify-center py-3 text-[#DDE8DE]/80 hover:text-[#F6F3EA] transition-colors"
+            className="flex-1 flex flex-col items-center justify-center py-3 text-[#DDE8DE] hover:text-[#F6F3EA] transition-colors"
           >
             <BalariaIcon name={icon} size={20} />
             <span className="text-[11px] mt-1">{label}</span>
@@ -124,7 +132,10 @@ export default async function WellnessLayout({ children }: { children: React.Rea
         ))}
       </nav>
 
-      <main className="flex-1 pb-20 md:pb-0">{children}</main>
+      <main className="flex-1">{children}</main>
+      <div className="pb-16 md:pb-0">
+        <BalariaFooter compact />
+      </div>
     </div>
   )
 }

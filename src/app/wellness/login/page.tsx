@@ -15,11 +15,11 @@ export default async function WellnessLoginPage({
   if (user) redirect(params?.next ?? '/wellness')
 
   return (
-    <div className="balaria-dark min-h-screen bg-[#0F2D23] text-[#F6F3EA] flex items-center justify-center px-6 py-12">
-      <div className="max-w-md w-full space-y-8">
+    <div className="balaria-dark flex min-h-[calc(100svh-8rem)] items-center justify-center bg-[#0F2D23] px-6 py-12 text-[#F6F3EA]">
+      <div className="w-full max-w-md space-y-8">
 
-        <div className="text-center space-y-3">
-          <div className="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mx-auto">
+        <div className="space-y-3 text-center">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white/10">
             <Image
               src="/balaria/logos/isotipo-negativo.svg"
               alt=""
@@ -29,18 +29,18 @@ export default async function WellnessLoginPage({
               className="h-8 w-auto"
             />
           </div>
-          <h1 className="text-4xl font-display font-medium text-[#F6F3EA]">{APP_NAME}</h1>
+          <h1 className="font-display text-4xl font-medium text-[#F6F3EA]">{APP_NAME}</h1>
           <p className="text-[#DDE8DE]">Tu pausa empieza aquí.</p>
         </div>
 
         {params?.error && (
-          <div className="bg-error/20 text-[#F6F3EA] border border-error/30 rounded-2xl p-4 text-sm text-center">
+          <div className="rounded-2xl border border-[#F2B8B5]/40 bg-[#601410]/70 p-4 text-center text-sm text-[#F6F3EA]">
             {params.error}
           </div>
         )}
 
         {params?.message && (
-          <div className="bg-[#E7D7C6]/15 text-[#F6F3EA] border border-[#E7D7C6]/30 rounded-2xl p-4 text-sm text-center">
+          <div className="rounded-2xl border border-[#E7D7C6]/35 bg-[#E7D7C6]/15 p-4 text-center text-sm text-[#F6F3EA]">
             {params.message}
           </div>
         )}
@@ -51,19 +51,20 @@ export default async function WellnessLoginPage({
           welcome={params?.welcome === '1'}
         />
 
-        <div className="text-center space-y-2">
-          <p className="text-[#DDE8DE]/75 text-sm">¿Aún no has activado tu acceso?</p>
-          <a href="/wellness/activar" className="text-[#E7D7C6] text-sm font-medium hover:underline">
+        <div className="space-y-2.5 text-center">
+          <p className="text-sm text-[#DDE8DE]">¿Aún no has activado tu acceso?</p>
+          <a href="/wellness/activar" className="inline-block text-sm font-medium text-[#E7D7C6] hover:underline underline-offset-4">
             Activar con mi código &rarr;
           </a>
-          <br />
-          <a href="/wellness/forgot-password" className="text-[#DDE8DE]/70 text-xs hover:text-[#F6F3EA] transition-colors">
-            Olvidé mi contraseña
-          </a>
-          <br />
-          <a href="/app" className="text-[#DDE8DE]/70 text-xs hover:text-[#F6F3EA] transition-colors">
-            Conocer {APP_NAME}
-          </a>
+          <div className="flex items-center justify-center gap-5 pt-2 text-xs text-[#C8D8CA]">
+            <a href="/wellness/forgot-password" className="transition-colors hover:text-[#F6F3EA] hover:underline underline-offset-4">
+              Olvidé mi contraseña
+            </a>
+            <span aria-hidden="true">·</span>
+            <a href="/app" className="transition-colors hover:text-[#F6F3EA] hover:underline underline-offset-4">
+              Conocer {APP_NAME}
+            </a>
+          </div>
         </div>
       </div>
     </div>

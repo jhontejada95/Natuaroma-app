@@ -1,0 +1,69 @@
+/* Ronda 6: un mismo lenguaje de trazo y una fotografía que responde al recorrido. */
+html{-webkit-tap-highlight-color:transparent}
+button,a,[role="button"]{touch-action:manipulation}
+button,[role="button"]{-webkit-user-select:none;user-select:none}
+.opening,.light-fixed{height:100svh}
+.descend{align-items:center}.descend svg{flex:none;overflow:visible}
+.descend-line{display:none}
+.ambient-loop video,.ambient-loop__poster{filter:none!important}
+.ambient-loop:hover video{filter:none!important}
+.ambient-loop:before{opacity:.055}
+.drawn-nature{color:inherit;overflow:visible}
+.drawn-nature__body{stroke:currentColor;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.drawn-nature__nerve{stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.86}
+.drawn-nature__echo{stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;opacity:.55}
+.map-panel{overflow:hidden;background:#e9e4d4;box-shadow:0 24px 55px #253a2d24}
+.map-panel:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 30% 25%,#fff8e35c,transparent 48%),linear-gradient(155deg,#f6f0db1a,#172f2514)}
+.land-map{filter:none}.land-map .park-fill{filter:drop-shadow(0 10px 12px #213d2960)}
+.land-map .map-contour{fill:none;stroke:#f1ebd0;stroke-width:1.4;opacity:.83;stroke-linecap:round}
+.land-map .river-foam{stroke-dasharray:18 24;animation:river-drift 16s linear infinite}
+.land-map .road-grain{stroke-dasharray:2 11;stroke-linecap:round}
+@keyframes river-drift{to{stroke-dashoffset:-240}}
+.map-step{min-height:29vh}.map-step.active{opacity:1}
+.land-profile{position:relative;align-items:start;min-height:360px;margin-top:3rem;padding-top:2.4rem}
+.profile-visual{position:relative;height:285px}.profile-visual svg{width:100%;height:100%}
+.profile-shade{fill:#78907026}.profile-path{filter:drop-shadow(0 4px 5px #31554155)}
+.profile-alt{position:absolute;z-index:2;font:.7rem var(--font-mono);letter-spacing:.09em}.profile-alt--top{top:0;left:0}.profile-alt--bottom{bottom:0;right:0}
+.profile-flora{position:absolute;inset:0;pointer-events:none;color:#426744}
+.profile-flora .drawn-nature{position:absolute;width:58px;height:38px}.profile-flora .drawn-nature:nth-child(1){left:10%;top:8%}.profile-flora .drawn-nature:nth-child(2){left:48%;top:47%}.profile-flora .drawn-nature:nth-child(3){right:5%;bottom:8%}
+.light-fixed{transition:none}.light-art:after{transition:none;background:var(--light-shade,linear-gradient(90deg,#e9e5dbe8 0%,#e8e3d6c9 36%,#e6e1d46b 65%,#25342629 100%))!important}
+.light-art video{filter:var(--light-filter,none)!important}.light-art img{filter:var(--light-filter,none)!important}
+.light-rail{background:var(--rail-bg,#f2eee0d9)!important;backdrop-filter:none;color:var(--light-ink,#242d27)}
+.light-rail button{color:inherit!important}
+.lineage-visual{isolation:isolate}.lineage-photo{position:absolute;inset:0;opacity:0;transition:opacity .85s cubic-bezier(.22,1,.36,1)}.lineage-photo.active{opacity:1}
+.lineage-photo img{filter:saturate(.88) contrast(1.06);object-fit:cover}
+.lineage-drawing{position:absolute;inset:0;z-index:2;pointer-events:none;color:#f3ecd3;opacity:.8}
+.lineage-drawing .drawn-nature{position:absolute;width:31%;height:auto;filter:drop-shadow(0 2px 4px #1b2c20a6)}
+.lineage-drawing .drawn-nature:nth-child(1){left:3%;bottom:7%}.lineage-drawing .drawn-nature:nth-child(2){right:0;bottom:2%;width:14%}.lineage-drawing .drawn-nature:nth-child(3){left:34%;bottom:3%;width:19%}.lineage-drawing .drawn-nature:nth-child(4){right:14%;top:8%;width:11%}
+.lineage-list article:before{width:2.4rem;height:15px;border-top:2px solid var(--guadua-honey);border-radius:50%;background:none}
+.experience-plaque>div[data-plate="3"] .photo-slot img{object-position:58% 60%;filter:saturate(.55) sepia(.22) contrast(1.13)}
+.ecosystem-connections{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.ecosystem-path{fill:none;stroke:#557359;stroke-width:4;stroke-linecap:round;opacity:.8}
+.ecosystem-path--fine{stroke:#8fa78b;stroke-width:1.4;opacity:.9}
+.ring-node .drawn-nature{width:70px;height:40px;color:#557359;margin-top:.2rem}
+.ring-circles{border-width:2px}.ring-circles span{border-width:1.5px}
+.compare-frame .photo-slot img{object-fit:cover;object-position:center 45%;filter:none}
+.compare-overlay{overflow:hidden}.compare-overlay .photo-slot{position:absolute;inset:0;width:100%;height:100%}
+.compare-overlay .photo-slot img{filter:saturate(.8) sepia(.12) brightness(.94)}
+.compare-composition{position:absolute;inset:0;background:linear-gradient(0deg,#d2d2b92e,transparent 54%);pointer-events:none}
+.compare-pavilion{position:absolute;bottom:26%;width:19%;height:17%;background:linear-gradient(145deg,#c6b895,#706e56);box-shadow:0 12px 20px #192b2277;clip-path:polygon(0 32%,48% 0,100% 30%,100% 100%,0 100%)}
+.compare-pavilion:after{content:"";position:absolute;left:10%;right:10%;bottom:0;height:40%;background:repeating-linear-gradient(90deg,#263d33 0 9%,#8a8269 9% 13%)}
+.compare-pavilion--one{left:39%}.compare-pavilion--two{left:61%;bottom:30%;width:16%;height:14%}
+.compare-water{position:absolute;left:33%;right:10%;bottom:13%;height:13%;border-radius:50%;background:linear-gradient(#8fa9a2aa,#c9d6bd44);transform:skewX(-15deg)}
+.compare-composition .drawn-nature{position:absolute;right:1%;bottom:12%;width:19%;color:#244631}
+.compare-frame b{z-index:2}.compare-overlay{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.proposal-legal{margin:5rem auto 0;text-align:center;max-width:620px;font-size:.68rem;line-height:1.55;color:#536155}
+.close .proposal-legal{max-width:640px;margin:5rem auto 3rem;color:#d0d5c5;font-size:.68rem;line-height:1.6}
+.vision-image img{object-position:70% 50%;transform:scale(1.07)}
+.vision-now{position:relative;overflow:hidden}.vision-now:after{content:"";display:block;width:110px;height:55px;margin-top:2rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 55'%3E%3Cpath d='M2 49 Q19 38 30 41 Q44 9 59 30 Q73 7 89 34 Q98 26 108 41' fill='none' stroke='%23d7cba4' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M3 53 Q20 44 31 46 Q48 19 59 37 Q76 17 90 40' fill='none' stroke='%23d7cba4' stroke-width='1.4'/%3E%3C/svg%3E") center/contain no-repeat}
+.contact-morph{position:relative;height:230px;display:grid;place-items:center;color:#e9e0c6}
+.contact-morph__mountain,.contact-morph__whatsapp{position:absolute;width:min(75%,220px);height:170px;transform-origin:center;will-change:transform,opacity}
+.contact-morph__whatsapp{width:105px;height:105px;opacity:0;transform:scale(.72)}
+.whatsapp-link{display:inline-flex;align-items:center;gap:1rem}.whatsapp-link span{margin-left:0}
+.contact-form input:focus-visible,.contact-form textarea:focus-visible{outline:2px solid var(--guadua-honey);outline-offset:3px}
+.btn:active,.whatsapp-link:active{transform:scale(.98)}
+@media(max-width:800px){.land-profile{grid-template-columns:1fr;min-height:300px}.profile-visual{height:220px}.lineage-visual{height:46svh}.lineage-drawing .drawn-nature:nth-child(4){width:17%}.compare{gap:2rem}.contact-morph{height:150px}.light-art:after{background:var(--light-shade,linear-gradient(180deg,#e9e5dbd9 0%,#e9e5dbba 35%,#e9e5db10 65%,#e9e5dba8 100%))!important}}
+@media(max-width:800px){.institutional-video{min-height:100svh;align-items:end}.institutional-video__media{display:flex;align-items:flex-start;padding-top:17svh;background:linear-gradient(#1c2b21e0,#1c2b21e0),url('/media/video/loop-03-rocas-helecho-corteza-poster.jpg') center/cover}.institutional-video__media video{width:100%;height:auto;max-height:48svh;aspect-ratio:16/7;object-fit:contain;box-shadow:0 18px 32px #07170c66}.institutional-video__shade{background:linear-gradient(0deg,#101f18 0%,#101f18d9 25%,transparent 68%)}.institutional-video__content{padding-bottom:calc(var(--bar-h) + 2rem)}}
+@media(max-width:600px){.ecosystem-connections{opacity:.35}.ring-node .drawn-nature{width:45px;height:28px}.profile-flora .drawn-nature{width:40px}.compare-frame{min-height:240px}.compare-copy p{font-size:.85rem}}
+@media(hover:hover) and (pointer:fine){.whatsapp-link:hover{color:#d6c58f}.btn:hover{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){.contact-morph__mountain{display:none}.contact-morph__whatsapp{opacity:1;transform:none}.lineage-photo,.land-map .river-foam{animation:none;transition:none}}

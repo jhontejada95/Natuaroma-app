@@ -27,10 +27,10 @@ export default async function WellnessActivarPage({
   }
 
   return (
-    <div className="balaria-dark min-h-screen bg-[#0F2D23] text-[#F6F3EA] flex items-center justify-center px-6 py-12">
-      <div className="max-w-md w-full space-y-8">
-        <div className="text-center space-y-3">
-          <div className="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mx-auto">
+    <div className="balaria-dark flex min-h-[calc(100svh-8rem)] items-center justify-center bg-[#0F2D23] px-6 py-12 text-[#F6F3EA]">
+      <div className="w-full max-w-md space-y-8">
+        <div className="space-y-3 text-center">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white/10">
             <Image
               src="/balaria/logos/isotipo-negativo.svg"
               alt=""
@@ -40,26 +40,26 @@ export default async function WellnessActivarPage({
               className="h-8 w-auto"
             />
           </div>
-          <div className="inline-flex items-center gap-2 text-[#DDE8DE]/75 text-xs tracking-wider">
-            <span className="w-4 h-px bg-[#DDE8DE]/30" />
+          <div className="inline-flex items-center gap-2 text-xs tracking-wider text-[#C8D8CA]">
+            <span className="h-px w-4 bg-[#DDE8DE]/35" />
             Paso 1 de 2
-            <span className="w-4 h-px bg-[#DDE8DE]/30" />
+            <span className="h-px w-4 bg-[#DDE8DE]/35" />
           </div>
-          <h1 className="text-4xl font-display font-medium text-[#F6F3EA]">Activa tu acceso</h1>
-          <p className="text-[#DDE8DE] text-sm">
+          <h1 className="font-display text-4xl font-medium text-[#F6F3EA]">Activa tu acceso</h1>
+          <p className="text-sm text-[#DDE8DE]">
             Ingresa el código que recibiste para abrir tu espacio en {APP_NAME}.
           </p>
         </div>
 
         {params?.error && (
-          <div className="bg-error/20 border border-error/30 text-[#F6F3EA] rounded-2xl p-4 text-sm text-center">
+          <div className="rounded-2xl border border-[#F2B8B5]/40 bg-[#601410]/70 p-4 text-center text-sm text-[#F6F3EA]">
             {params.error}
           </div>
         )}
 
-        <form action={activateWellnessCode} className="bg-white/5 rounded-3xl p-8 border border-white/15 space-y-6">
+        <form action={activateWellnessCode} className="space-y-6 rounded-3xl border border-[#DDE8DE]/18 bg-[#16382C] p-8">
           <div>
-            <label htmlFor="code" className="block text-sm font-medium text-[#DDE8DE] mb-2">
+            <label htmlFor="code" className="mb-2 block text-sm font-medium text-[#DDE8DE]">
               Código de acceso
             </label>
             <input
@@ -69,11 +69,11 @@ export default async function WellnessActivarPage({
               required
               defaultValue={params?.code ?? ''}
               placeholder="NAT-XXXXXX"
-              className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-2xl text-[#F6F3EA] placeholder:text-[#DDE8DE]/40 focus:outline-none focus:border-[#E7D7C6] focus:ring-2 focus:ring-[#E7D7C6]/25 transition-colors font-mono text-lg text-center uppercase tracking-widest"
+              className="w-full rounded-2xl border border-[#DDE8DE]/28 bg-[#0F2D23] px-4 py-3 text-center font-mono text-lg uppercase tracking-widest text-[#F6F3EA] placeholder:text-[#A9C2AD] transition-colors focus:border-[#E7D7C6] focus:outline-none focus:ring-2 focus:ring-[#E7D7C6]/30"
             />
           </div>
           <div>
-            <label htmlFor="email" className="block text-sm font-medium text-[#DDE8DE] mb-2">
+            <label htmlFor="email" className="mb-2 block text-sm font-medium text-[#DDE8DE]">
               Tu correo electrónico
             </label>
             <input
@@ -82,26 +82,27 @@ export default async function WellnessActivarPage({
               name="email"
               required
               placeholder="tu@correo.com"
-              className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-2xl text-[#F6F3EA] placeholder:text-[#DDE8DE]/40 focus:outline-none focus:border-[#E7D7C6] focus:ring-2 focus:ring-[#E7D7C6]/25 transition-colors"
+              className="w-full rounded-2xl border border-[#DDE8DE]/28 bg-[#0F2D23] px-4 py-3 text-[#F6F3EA] placeholder:text-[#A9C2AD] transition-colors focus:border-[#E7D7C6] focus:outline-none focus:ring-2 focus:ring-[#E7D7C6]/30"
             />
           </div>
           <button
             type="submit"
-            className="w-full bg-[#E7D7C6] text-[#0F2D23] font-semibold py-3 px-6 rounded-2xl hover:bg-[#F6F3EA] transition-colors"
+            className="w-full rounded-2xl bg-[#E7D7C6] px-6 py-3 font-semibold text-[#0F2D23] transition-colors hover:bg-[#F6F3EA]"
           >
             Continuar
           </button>
         </form>
 
-        <div className="text-center space-y-2">
-          <p className="text-[#DDE8DE]/75 text-sm">¿Ya tienes cuenta?</p>
-          <a href="/wellness/login" className="text-[#E7D7C6] text-sm font-medium hover:underline">
+        <div className="space-y-2.5 text-center">
+          <p className="text-sm text-[#DDE8DE]">¿Ya tienes cuenta?</p>
+          <a href="/wellness/login" className="inline-block text-sm font-medium text-[#E7D7C6] hover:underline underline-offset-4">
             Ingresar aquí &rarr;
           </a>
-          <br />
-          <a href="/app" className="text-[#DDE8DE]/70 text-xs hover:text-[#F6F3EA]">
-            Volver a {APP_NAME}
-          </a>
+          <div className="pt-1">
+            <a href="/app" className="text-xs text-[#C8D8CA] transition-colors hover:text-[#F6F3EA] hover:underline underline-offset-4">
+              Volver a {APP_NAME}
+            </a>
+          </div>
         </div>
       </div>
     </div>

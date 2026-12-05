@@ -126,7 +126,7 @@ export function PWAInstallGuide({ onClose }: PWAInstallGuideProps) {
 
         <button
           onClick={onClose}
-          className="w-full py-2.5 text-sm text-white/40 hover:text-white/60 transition-colors"
+          className="w-full py-2.5 text-sm text-[#DDE8DE] hover:text-[#F6F3EA] transition-colors"
         >
           Ahora no
         </button>
@@ -164,19 +164,19 @@ function IOSSteps() {
 
   return (
     <div className="space-y-3">
-      <p className="text-white/60 text-xs uppercase tracking-wider font-medium">Pasos en Safari</p>
+      <p className="text-[#E7D7C6] text-xs uppercase tracking-wider font-medium">Pasos en Safari</p>
       {steps.map((step, i) => (
-        <div key={i} className="flex items-start gap-3 bg-white/5 rounded-2xl p-3.5">
-          <div className="w-8 h-8 rounded-full bg-[#e1c385]/20 flex items-center justify-center flex-shrink-0 text-[#e1c385]">
+        <div key={i} className="flex items-start gap-3 bg-white/8 rounded-2xl p-3.5">
+          <div className="w-8 h-8 rounded-full bg-[#E7D7C6]/20 flex items-center justify-center flex-shrink-0 text-[#E7D7C6]">
             {step.icon}
           </div>
           <div>
-            <p className="text-white text-sm font-medium">{step.label}</p>
-            <p className="text-white/40 text-xs mt-0.5">{step.sub}</p>
+            <p className="text-[#F6F3EA] text-sm font-medium">{step.label}</p>
+            <p className="text-[#DDE8DE] text-xs mt-0.5">{step.sub}</p>
           </div>
         </div>
       ))}
-      <p className="text-white/30 text-xs text-center pt-1">Solo disponible desde Safari</p>
+      <p className="text-[#C8D8CA] text-xs text-center pt-1">Solo disponible desde Safari</p>
     </div>
   )
 }

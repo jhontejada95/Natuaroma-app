@@ -3,7 +3,7 @@ import { Leaf } from 'lucide-react'
 
 export default function NotFound() {
   return (
-    <div className="min-h-[80vh] flex flex-col items-center justify-center px-6 py-20 relative overflow-hidden">
+    <div className="storefront min-h-[80vh] flex flex-col items-center justify-center px-6 py-20 relative overflow-hidden">
       {/* Ambient blobs */}
       <div className="absolute top-10 left-10 w-64 h-64 bg-primary-fixed/20 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-10 right-10 w-48 h-48 bg-secondary-fixed/15 rounded-full blur-3xl pointer-events-none" />
@@ -15,7 +15,7 @@ export default function NotFound() {
         </div>
 
         <div>
-          <p className="font-body text-xs uppercase tracking-[0.3em] text-outline mb-3">Error 404</p>
+          <p className="font-body text-xs uppercase tracking-[0.3em] text-on-surface-variant mb-3">Error 404</p>
           <h1 className="font-display text-5xl md:text-6xl italic text-primary leading-tight mb-4">
             Este camino<br />no existe
           </h1>
@@ -34,7 +34,7 @@ export default function NotFound() {
           </Link>
           <Link
             href="/tienda"
-            className="border border-outline-variant text-on-surface-variant rounded-full px-8 py-3 font-body text-xs uppercase tracking-widest hover:bg-surface-container hover:text-primary transition-all duration-300"
+            className="border border-outline text-primary rounded-full px-8 py-3 font-body text-xs uppercase tracking-widest hover:bg-surface-container transition-colors duration-200"
           >
             Ver productos
           </Link>

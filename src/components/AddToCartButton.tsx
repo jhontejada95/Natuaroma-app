@@ -11,19 +11,20 @@ type Props = {
 
 export function AddToCartButton({ product, disabled }: Props) {
   const addItem = useCartStore((state) => state.addItem)
-  const [added, setAdded] = useState(false)
+  const [phase, setPhase] = useState<'idle' | 'loading' | 'added'>('idle')
 
   function handleClick() {
     addItem(product)
-    setAdded(true)
-    setTimeout(() => setAdded(false), 1800)
+    setPhase('loading')
+    setTimeout(() => setPhase('added'), 260)
+    setTimeout(() => setPhase('idle'), 1800)
   }
 
   if (disabled) {
     return (
       <button
         disabled
-        className="w-full py-4 rounded-full font-body text-xs uppercase tracking-widest bg-surface-dim text-outline cursor-not-allowed"
+        className="min-h-12 w-full bg-surface-container-high py-3 text-sm font-semibold text-on-surface-variant cursor-not-allowed"
       >
         Agotado
       </button>
@@ -33,18 +34,20 @@ export function AddToCartButton({ product, disabled }: Props) {
   return (
     <button
       onClick={handleClick}
-      className={'w-full py-4 rounded-full font-body text-xs uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-2 ambient-shadow ' +
-        (added
+      disabled={phase === 'loading'}
+      aria-live="polite"
+      className={'store-liquid-button flex min-h-12 w-full items-center justify-center gap-2 px-6 py-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-primary ' +
+        (phase === 'added'
           ? 'bg-primary-fixed text-primary'
-          : 'bg-secondary-fixed text-on-secondary-fixed hover:bg-secondary hover:text-on-secondary hover:scale-[1.01]')}
+          : 'bg-primary text-white hover:bg-primary-container')}
     >
-      {added ? (
+      {phase === 'loading' ? <span className="store-loader" aria-label="Agregando a la bolsa" /> : phase === 'added' ? (
         <>
           <Check size={14} />
-          Agregado al ritual
+      Agregado a la bolsa
         </>
       ) : (
-        'Agregar al ritual'
+        'Agregar a la bolsa'
       )}
     </button>
   )

@@ -1,0 +1,19 @@
+---
+import PhotoSlot from './PhotoSlot.astro';
+const { copy: c, view = 'slope' } = Astro.props;
+// Punto único para sustituir los renders si cambia la propuesta.
+const views = {
+  slope: { today: 'lineage-park', render: '/media/propuesta/propuesta-render', position: '50% 48%' },
+  valley: { today: 'opening-alt', render: '/media/propuesta/propuesta-render-b', position: '50% 50%' },
+};
+const v = views[view as keyof typeof views];
+---
+<div class:list={['compare','wrap',`compare--${view}`]}>
+  <div class="compare-copy"><h3 class="h2">{c.ecosystem.compare.today} / {c.ecosystem.compare.proposed}</h3><p>{view === 'slope' ? c.ecosystem.compare.todayCaption : c.ecosystem.compare.valleyCaption}</p></div>
+  <div class="compare-frame" style={`--split:50%;--compare-position:${v.position}`}>
+    <div class="compare-base"><PhotoSlot slot={v.today} lang={c.lang}/><b>{c.ecosystem.compare.today}</b></div>
+    <div class="compare-overlay"><picture><source media="(max-width: 700px)" srcset={`${v.render}-1200.webp`}/><img src={`${v.render}-2400.webp`} alt={c.ecosystem.compare.renderAlt} loading="lazy" decoding="async"/></picture><b>{c.ecosystem.compare.proposed}</b><span class="compare-disclaimer">{c.ecosystem.compare.disclaimer}</span></div>
+    <div class="compare-handle" aria-hidden="true"><span>↔</span></div>
+    <input type="range" min="0" max="100" value="50" aria-label={c.ecosystem.compare.handle}/>
+  </div>
+</div>

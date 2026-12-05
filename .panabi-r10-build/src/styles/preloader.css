@@ -1,0 +1,20 @@
+.preloader{display:none}
+.js:not(.preload-done) .preloader{position:fixed;inset:0;z-index:200;display:grid;grid-template-rows:1fr auto auto;overflow:hidden;padding:clamp(1.25rem,3vw,2.8rem);background:#17251c;color:#eae5d9;isolation:isolate}
+.preloader__horizon{position:absolute;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(ellipse 65% 42% at 50% 71%,#354d37 0%,transparent 80%)}
+.preloader__horizon span{position:absolute;left:-15%;bottom:-14%;width:130%;height:60%;border:1px solid #b39a704d;border-radius:50% 50% 0 0;transform:rotate(-9deg);animation:preloader-horizon 4s ease-in-out infinite alternate}
+.preloader__horizon span:nth-child(2){bottom:-24%;transform:rotate(7deg);animation-delay:-1.3s;border-color:#eae5d929}
+.preloader__horizon span:nth-child(3){bottom:-35%;transform:rotate(-3deg);animation-delay:-2.4s;border-color:#b39a7057}
+.preloader__center{align-self:center;justify-self:center;text-align:center;min-width:0}
+.preloader__mark{width:clamp(100px,14vw,174px);margin:0 auto clamp(1.2rem,3vw,2.2rem);stroke:#b39a70;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:280;stroke-dashoffset:280;animation:preloader-draw 2.1s cubic-bezier(.25,.7,.2,1) forwards}
+.preloader__wordmark{margin:0;font-family:var(--font-display);font-size:clamp(3.3rem,11vw,10rem);font-weight:300;letter-spacing:-.055em;line-height:.9;animation:preloader-arrive 1s ease-out both}
+.preloader__byline{margin:1.1rem 0 0;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.3em;animation:preloader-arrive 1s .15s ease-out both}
+.preloader__bottom{display:flex;justify-content:space-between;align-items:end;gap:1rem;font-family:var(--font-mono);font-size:clamp(.65rem,.85vw,.8rem);letter-spacing:.08em;text-transform:uppercase}
+.preloader__percent{font-size:clamp(1.2rem,2vw,1.7rem);font-variant-numeric:tabular-nums;line-height:1}
+.preloader__rule{height:1px;margin-top:1rem;background:#eae5d93a;overflow:hidden}
+.preloader__rule span{display:block;width:100%;height:100%;background:#b39a70;transform:scaleX(0);transform-origin:left center}
+.preload-done .preloader{display:none}
+@keyframes preloader-draw{to{stroke-dashoffset:0}}
+@keyframes preloader-arrive{from{opacity:.62;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes preloader-horizon{to{transform:translateY(-2%) rotate(2deg)}}
+@media(max-width:600px){.preloader__wordmark{font-size:clamp(3rem,14vw,5rem)}.preloader__bottom{align-items:end}}
+@media(prefers-reduced-motion:reduce){.preloader__horizon span,.preloader__mark,.preloader__wordmark,.preloader__byline{animation:none}.preloader__mark{stroke-dashoffset:0}}

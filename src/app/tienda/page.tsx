@@ -7,8 +7,8 @@ export const revalidate = 3600
 
 export const metadata: Metadata = {
   title: 'Tienda — Natuaroma',
-  description: 'Explora nuestra cosecha de aceites esenciales, velas aromaticas y rituales naturales artesanales hechos en Colombia.',
-  openGraph: { title: 'Tienda Natuaroma — Botanicos artesanales de Colombia', description: 'Aceites esenciales, velas aromaticas y rituales naturales 100% artesanales.' },
+  description: 'Explora los productos Natuaroma para acompañar tus espacios y rituales cotidianos.',
+  openGraph: { title: 'Tienda Natuaroma', description: 'Aromas y objetos para acompañar tus espacios.' },
 }
 
 export default async function TiendaPage() {
@@ -24,19 +24,11 @@ export default async function TiendaPage() {
   ])
 
   return (
-    <div className="relative overflow-x-hidden">
-      <div className="fixed top-0 right-0 w-[40vw] h-[40vw] bg-primary-fixed-dim/15 rounded-full blur-3xl pointer-events-none -z-10" />
-      <div className="fixed top-[40%] left-[-5%] w-[35vw] h-[35vw] bg-secondary-fixed/10 rounded-full blur-3xl pointer-events-none -z-10" />
-
-      <div className="max-w-7xl mx-auto px-6 md:px-16 py-20">
-        <header className="max-w-3xl mx-auto text-center mb-20 mt-8">
-          <h1 className="font-display text-5xl md:text-6xl text-primary italic mb-6">
-            Nuestra Cosecha
-          </h1>
-          <p className="font-body text-lg text-on-surface-variant max-w-xl mx-auto leading-relaxed">
-            Recolectado con intencion, curado con reverencia. Cada elemento proviene de la tierra colombiana,
-            preservando las imperfecciones poeticas de la naturaleza.
-          </p>
+    <main className="storefront min-h-screen bg-background">
+      <div className="mx-auto max-w-[1600px] px-6 py-14 sm:px-12 lg:px-[clamp(3rem,7vw,8rem)] lg:py-24">
+        <header className="store-hero mb-12 grid gap-8 px-8 py-16 lg:grid-cols-[1fr_22rem] lg:items-end lg:px-16 lg:py-24">
+          <h1 className="font-display text-[clamp(3.4rem,7vw,7rem)] leading-[1.05] tracking-[-0.035em] text-primary">La colección<br /><em className="font-normal">Natuaroma.</em></h1>
+          <p className="max-w-md text-base leading-7 text-on-surface-variant">Explora aromas, texturas y objetos para acompañar tus espacios y tus momentos de pausa.</p>
         </header>
 
         <Suspense fallback={<div className="h-12" />}>
@@ -46,6 +38,6 @@ export default async function TiendaPage() {
           />
         </Suspense>
       </div>
-    </div>
+    </main>
   )
 }

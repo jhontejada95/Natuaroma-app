@@ -1,0 +1,12 @@
+---
+import { media } from '../lib/media';
+import Scene from './Scene.astro';
+const { slot, lang = 'en', variant = 'hero', className = '' } = Astro.props;
+const item = media(slot);
+---
+<div class={`photo-slot ${className}`} data-slot={slot}>
+  {item ? <picture>
+    {item.srcMobile && <source media="(max-width: 700px)" srcset={item.srcMobile}/>} 
+    <img src={item.src} srcset={item.srcMobile ? `${item.srcMobile} 1200w, ${item.src} 2400w` : undefined} sizes="(max-width: 700px) 100vw, 70vw" alt={item.alt[lang] || ''} loading={slot === 'opening' ? 'eager' : 'lazy'} fetchpriority={slot === 'opening' ? 'high' : 'auto'} decoding="async" width={item.width} height={item.height}/>
+  </picture> : <Scene variant={variant}/>}
+</div>

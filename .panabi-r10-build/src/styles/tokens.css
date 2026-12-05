@@ -1,0 +1,95 @@
+/* =====================================================================
+   TOKENS DE MARCA · NUBARIA at PANABI (identidad v1, base Stitch)
+   ---------------------------------------------------------------------
+   Este es el ÚNICO archivo que hay que tocar para cambiar la identidad
+   cuando llegue la v2 de Jhon: tipografías, colores, luz del día,
+   espaciado y movimiento. Los componentes solo leen estas variables.
+   (Nombre, textos y logo: ver src/copy/*.ts y src/components/brand/.)
+   ===================================================================== */
+
+/* Tipografías autoalojadas (sin Google Fonts en tiempo real: mejor para
+   privacidad de visitantes europeos y para el rendimiento). */
+@import '@fontsource-variable/crimson-pro/wght.css';
+@import '@fontsource-variable/crimson-pro/wght-italic.css';
+@import '@fontsource-variable/commissioner/wght.css';
+@import '@fontsource/spline-sans-mono/latin-400.css';
+
+:root {
+  /* --- Paleta territorial (design system Stitch) --- */
+  --cloud-ivory: #eae5d9;      /* niebla de la mañana, papel de algodón */
+  --cloud-ivory-hi: #f4f1e6;
+  --cloud-ivory-lo: #ddd7c8;
+  --forest-charcoal: #242d27;  /* tinta principal, concreto */
+  --forest-night: #151e18;
+  --mineral-grey: #96948b;     /* solo líneas y adornos, no texto pequeño */
+  --living-moss: #4b6148;      /* acento botánico, acción principal */
+  --guadua-honey: #b39a70;     /* destellos cálidos, divisores */
+  --smoked-timber: #55473a;
+  --botanical-umber: #81554d;  /* acento raro: láminas, estados */
+
+  /* --- Roles semánticos --- */
+  --bg: var(--cloud-ivory);
+  --bg-raised: var(--cloud-ivory-hi);
+  --ink: var(--forest-charcoal);
+  --ink-soft: #49473e;         /* texto secundario (contraste AA sobre marfil) */
+  --ink-faint: #6b685f;        /* rótulos pequeños (AA para 13 px+) */
+  --line: rgb(36 45 39 / 0.16);
+  --line-strong: rgb(36 45 39 / 0.42);
+  --accent: var(--living-moss);
+  --accent-warm: var(--guadua-honey);
+  --on-dark: var(--cloud-ivory);
+  --on-dark-soft: #c9c6bd;
+  --line-dark: rgb(234 229 217 / 0.16);
+
+  /* --- Luz del día (pantalla "Un día según la luz") ---
+     cielo / tierra lejana / tierra cercana / tinta del texto */
+  --dawn-sky: #d9d6cc;   --dawn-far: #b7b9ad;   --dawn-near: #7d8a78;   --dawn-ink: #242d27;
+  --morning-sky: #ece6d6; --morning-far: #b9bfa8; --morning-near: #5f7458; --morning-ink: #242d27;
+  --noon-sky: #f4f1e6;   --noon-far: #c3c5ae;   --noon-near: #4b6148;   --noon-ink: #242d27;
+  --golden-sky: #e3c99c; --golden-far: #b39a70; --golden-near: #55473a; --golden-ink: #2a221b;
+  --blue-sky: #5d6b71;   --blue-far: #45524f;   --blue-near: #29332c;   --blue-ink: #eae5d9;
+  --night-sky: #121915;  --night-far: #1c241f;  --night-near: #0d120f;  --night-ink: #eae5d9;
+  --sun: #f4e3bd;
+  --firefly: #e8f0a8;
+
+  /* --- Tipografía --- */
+  --font-display: 'Crimson Pro Variable', 'Crimson Pro', Georgia, 'Times New Roman', serif;
+  --font-body: 'Commissioner Variable', 'Commissioner', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Spline Sans Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --fs-mega: clamp(4.25rem, 17vw, 15rem);     /* wordmark */
+  --fs-display: clamp(2.6rem, 7.2vw, 6.4rem);
+  --fs-h1: clamp(2.1rem, 4.6vw, 4.1rem);
+  --fs-h2: clamp(1.7rem, 3.2vw, 2.75rem);
+  --fs-h3: clamp(1.3rem, 2vw, 1.75rem);
+  --fs-lead: clamp(1.08rem, 1.35vw, 1.3rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-label: 0.72rem;
+
+  --display-weight: 300;
+  --display-tracking: -0.02em;
+  --wordmark-tracking: 0.18em;
+  --label-tracking: 0.14em;
+
+  /* --- Espaciado y retícula --- */
+  --gutter: clamp(1.25rem, 4.4vw, 4rem);
+  --max: 1360px;
+  --section-y: clamp(5rem, 12vw, 9rem);
+  --radius: 2px;
+  --radius-pill: 999px;
+
+  /* --- Movimiento (lento, sin rebotes) --- */
+  --ease-mist: cubic-bezier(0.2, 0, 0, 1);
+  --ease-state: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --dur-state: 180ms;
+  --dur-enter: 420ms;
+  --dur-slow: 1100ms;
+
+  /* --- Cortina de transición entre idiomas --- */
+  --curtain: var(--living-moss);
+
+  /* --- Barra móvil --- */
+  --bar-h: 64px;
+}

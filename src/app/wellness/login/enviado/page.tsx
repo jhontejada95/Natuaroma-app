@@ -9,33 +9,33 @@ export default async function WellnessLoginEnviadoPage({
   const email = params?.email ?? 'tu correo'
 
   return (
-    <div className="min-h-screen bg-primary flex items-center justify-center px-6">
-      <div className="max-w-md w-full space-y-8 text-center">
+    <div className="balaria-dark flex min-h-[calc(100svh-8rem)] items-center justify-center bg-[#0F2D23] px-6 py-12 text-[#F6F3EA]">
+      <div className="w-full max-w-md space-y-8 text-center">
         <div className="space-y-4">
-          <div className="w-20 h-20 bg-white/10 rounded-full flex items-center justify-center mx-auto">
-            <Mail size={40} className="text-accent" />
+          <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-white/10">
+            <Mail size={40} className="text-[#E7D7C6]" aria-hidden="true" />
           </div>
-          <h1 className="text-3xl font-display font-bold text-surface">
+          <h1 className="font-display text-3xl font-medium text-[#F6F3EA]">
             Revisa tu correo
           </h1>
-          <p className="text-surface/60 leading-relaxed">
-            Enviamos un link magico a{' '}
-            <span className="text-accent font-medium">{email}</span>.
+          <p className="leading-relaxed text-[#DDE8DE]">
+            Enviamos un enlace de acceso a{' '}
+            <span className="font-medium text-[#E7D7C6]">{email}</span>.
             <br />
-            Haz clic en el enlace para entrar a tu portal Wellness.
+            Ábrelo para entrar a tu espacio personal.
           </p>
         </div>
 
-        <div className="bg-white/5 rounded-2xl p-6 border border-white/10 space-y-3 text-sm text-surface/50">
-          <p>El link expira en 1 hora.</p>
-          <p>Si no lo ves, revisa tu carpeta de spam.</p>
+        <div className="space-y-3 rounded-2xl border border-[#DDE8DE]/18 bg-[#16382C] p-6 text-sm text-[#DDE8DE]">
+          <p>El enlace expira en 1 hora.</p>
+          <p>Si no lo ves, revisa tu carpeta de correo no deseado.</p>
         </div>
 
         <a
           href="/wellness/login"
-          className="inline-block text-accent text-sm font-medium hover:underline"
+          className="inline-block text-sm font-medium text-[#E7D7C6] hover:underline underline-offset-4"
         >
-          &larr; Volver al inicio de sesion
+          &larr; Volver al ingreso
         </a>
       </div>
     </div>

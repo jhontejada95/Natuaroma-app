@@ -29,7 +29,7 @@ export function WellnessPasswordLogin({ next, email = '', welcome = false }: Pro
     const { error: authError } = await supabase.auth.signInWithPassword({ email: emailVal, password })
 
     if (authError) {
-      setError('Correo o contrasena incorrectos.')
+      setError('Correo o contraseña incorrectos.')
       setLoading(false)
       return
     }
@@ -42,59 +42,60 @@ export function WellnessPasswordLogin({ next, email = '', welcome = false }: Pro
   }
 
   return (
-    <div className="bg-white/5 rounded-2xl border border-white/10 p-8 space-y-5">
+    <div className="bg-[#16382C] rounded-3xl border border-[#DDE8DE]/18 p-8 space-y-5">
       {welcome && (
-        <div className="bg-accent/15 border border-accent/30 rounded-xl p-4 text-center space-y-1">
-          <p className="text-accent font-semibold text-sm">Cuenta creada exitosamente</p>
-          <p className="text-surface/60 text-xs">Ingresa con tu correo y la contrasena que acabas de crear.</p>
+        <div className="bg-[#E7D7C6]/15 border border-[#E7D7C6]/35 rounded-2xl p-4 text-center space-y-1">
+          <p className="text-[#E7D7C6] font-semibold text-sm">Cuenta creada exitosamente</p>
+          <p className="text-[#DDE8DE] text-xs">Ingresa con tu correo y la contraseña que acabas de crear.</p>
         </div>
       )}
 
       <div className="space-y-1">
         <h2 className="text-[#F6F3EA] font-semibold text-base">Ingresa a tu espacio</h2>
-        <p className="text-[#DDE8DE]/80 text-sm">
+        <p className="text-[#DDE8DE] text-sm">
           Usa el correo y la contraseña que configuraste.
         </p>
       </div>
 
       {error && (
-        <div className="bg-error/20 border border-error/30 text-surface rounded-xl p-3 text-sm text-center">
+        <div className="bg-[#601410]/70 border border-[#F2B8B5]/40 text-[#F6F3EA] rounded-2xl p-3 text-sm text-center">
           {error}
         </div>
       )}
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-[#DDE8DE] mb-2">
+          <label htmlFor="wellness-login-email" className="block text-sm font-medium text-[#DDE8DE] mb-2">
             Correo electrónico
           </label>
           <input
+            id="wellness-login-email"
             type="email"
             name="email"
             required
             defaultValue={email}
             placeholder="tu@correo.com"
-            className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-2xl text-[#F6F3EA] placeholder:text-[#DDE8DE]/40 focus:outline-none focus:border-[#E7D7C6] focus:ring-2 focus:ring-[#E7D7C6]/25 transition-colors"
+            className="w-full px-4 py-3 bg-[#0F2D23] border border-[#DDE8DE]/28 rounded-2xl text-[#F6F3EA] placeholder:text-[#A9C2AD] focus:outline-none focus:border-[#E7D7C6] focus:ring-2 focus:ring-[#E7D7C6]/30 transition-colors"
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-[#DDE8DE] mb-2">
+          <label htmlFor="wellness-login-password" className="block text-sm font-medium text-[#DDE8DE] mb-2">
             Contraseña
           </label>
           <div className="relative">
             <input
+              id="wellness-login-password"
               type={showPassword ? 'text' : 'password'}
               name="password"
               required
               placeholder="Tu contraseña"
-              className="w-full px-4 py-3 pr-12 bg-white/10 border border-white/20 rounded-2xl text-[#F6F3EA] placeholder:text-[#DDE8DE]/40 focus:outline-none focus:border-[#E7D7C6] focus:ring-2 focus:ring-[#E7D7C6]/25 transition-colors"
+              className="w-full px-4 py-3 pr-12 bg-[#0F2D23] border border-[#DDE8DE]/28 rounded-2xl text-[#F6F3EA] placeholder:text-[#A9C2AD] focus:outline-none focus:border-[#E7D7C6] focus:ring-2 focus:ring-[#E7D7C6]/30 transition-colors"
             />
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
               aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#DDE8DE]/55 hover:text-[#F6F3EA] transition-colors p-1"
-              tabIndex={-1}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#DDE8DE] hover:text-[#F6F3EA] transition-colors p-1"
             >
               {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
             </button>
@@ -110,9 +111,9 @@ export function WellnessPasswordLogin({ next, email = '', welcome = false }: Pro
       </form>
 
       <div className="text-center pt-1">
-        <p className="text-[#DDE8DE]/65 text-xs">
+        <p className="text-[#C8D8CA] text-xs">
           ¿Olvidaste tu contraseña?{' '}
-          <a href="/wellness/activar" className="text-[#E7D7C6] hover:underline">
+          <a href="/wellness/activar" className="text-[#E7D7C6] font-medium hover:underline underline-offset-4">
             Reactiva tu código
           </a>
         </p>

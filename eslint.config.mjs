@@ -11,6 +11,7 @@ const eslintConfig = defineConfig([
     ".next/**",
     "out/**",
     "build/**",
+    ".panabi-r10-build/**",
     "next-env.d.ts",
   ]),
 ]);

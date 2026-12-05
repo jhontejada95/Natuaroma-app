@@ -14,7 +14,8 @@ export function CartButton() {
   return (
     <button 
       onClick={toggleCart}
-      className="relative text-foreground hover:text-primary transition-colors p-2"
+      aria-label={mounted && cartCount > 0 ? `Abrir bolsa, ${cartCount} productos` : 'Abrir bolsa'}
+      className="relative flex size-11 items-center justify-center text-primary hover:bg-primary-fixed transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
     >
       <ShoppingBag size={24} />
       {mounted && cartCount > 0 && (

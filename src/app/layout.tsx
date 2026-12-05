@@ -1,26 +1,23 @@
 import type { Metadata, Viewport } from 'next'
-import { Noto_Serif, Be_Vietnam_Pro } from 'next/font/google'
-import Image from 'next/image'
-import Link from 'next/link'
+import localFont from 'next/font/local'
 import './globals.css'
-import { CartButton } from '@/components/CartButton'
-import { CartDrawer } from '@/components/CartDrawer'
-import { MobileNav } from '@/components/MobileNav'
-import { WhatsAppButton } from '@/components/WhatsAppButton'
 import { ServiceWorkerRegistration } from '@/components/ServiceWorkerRegistration'
-import { SiteFooter } from '@/components/SiteFooter'
+import { RootShell } from '@/components/RootShell'
 
-const notoSerif = Noto_Serif({
-  subsets: ['latin'],
-  weight: ['400', '600'],
-  style: ['normal', 'italic'],
+const notoSerif = localFont({
+  src: [
+    { path: '../fonts/NotoSerif.ttf', weight: '100 900', style: 'normal' },
+    { path: '../fonts/NotoSerif-Italic.ttf', weight: '100 900', style: 'italic' },
+  ],
   variable: '--font-display',
   display: 'swap',
 })
 
-const beVietnamPro = Be_Vietnam_Pro({
-  subsets: ['latin'],
-  weight: ['400', '600'],
+const beVietnamPro = localFont({
+  src: [
+    { path: '../fonts/BeVietnamPro-Regular.ttf', weight: '400', style: 'normal' },
+    { path: '../fonts/BeVietnamPro-SemiBold.ttf', weight: '600', style: 'normal' },
+  ],
   variable: '--font-body',
   display: 'swap',
 })
@@ -64,41 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         <ServiceWorkerRegistration />
 
-        <header className="fixed top-4 left-4 right-4 z-50 max-w-7xl mx-auto">
-          <div className="rounded-full px-6 py-3 bg-surface/80 backdrop-blur-md ambient-shadow flex justify-between items-center">
-            <Link href="/" className="flex items-center">
-              <Image src="/logo.png" alt="Natuaroma" width={180} height={48} className="h-10 md:h-12 w-auto object-contain" priority />
-            </Link>
-            <nav className="hidden md:flex gap-8 items-center">
-              {[
-                { href: '/tienda', label: 'Tienda' },
-                { href: '/nosotros', label: 'Nosotros' },
-                { href: '/app', label: 'App' },
-              ].map(({ href, label }) => (
-                <Link
-                  key={href}
-                  href={href}
-                  className="text-sm text-on-surface-variant hover:text-primary transition-colors duration-300 font-body"
-                >
-                  {label}
-                </Link>
-              ))}
-            </nav>
-            <div className="flex items-center gap-2">
-              <CartButton />
-              <MobileNav />
-            </div>
-          </div>
-        </header>
-
-        <CartDrawer />
-        <WhatsAppButton />
-
-        <main className="pt-20">
-          {children}
-        </main>
-
-        <SiteFooter />
+        <RootShell>{children}</RootShell>
 
       </body>
     </html>

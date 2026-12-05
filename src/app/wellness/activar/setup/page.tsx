@@ -13,21 +13,21 @@ export default async function WellnessSetupPage({
 
   if (!code || !email) {
     return (
-      <div className="balaria-dark min-h-screen bg-[#0F2D23] text-[#F6F3EA] flex items-center justify-center px-6">
-        <div className="max-w-md w-full text-center space-y-4">
+      <div className="balaria-dark flex min-h-[calc(100svh-8rem)] items-center justify-center bg-[#0F2D23] px-6 text-[#F6F3EA]">
+        <div className="w-full max-w-md space-y-4 text-center">
           <p className="text-[#DDE8DE]">Enlace inválido. Por favor vuelve a activar tu código.</p>
-          <a href="/wellness/activar" className="text-[#E7D7C6] underline text-sm">Volver</a>
+          <a href="/wellness/activar" className="text-sm text-[#E7D7C6] underline underline-offset-4">Volver</a>
         </div>
       </div>
     )
   }
 
   return (
-    <div className="balaria-dark min-h-screen bg-[#0F2D23] text-[#F6F3EA] flex items-center justify-center px-6 py-12">
-      <div className="max-w-md w-full space-y-8">
+    <div className="balaria-dark flex min-h-[calc(100svh-8rem)] items-center justify-center bg-[#0F2D23] px-6 py-12 text-[#F6F3EA]">
+      <div className="w-full max-w-md space-y-8">
 
-        <div className="text-center space-y-3">
-          <div className="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mx-auto">
+        <div className="space-y-3 text-center">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white/10">
             <Image
               src="/balaria/logos/isotipo-negativo.svg"
               alt=""
@@ -37,20 +37,20 @@ export default async function WellnessSetupPage({
               className="h-8 w-auto"
             />
           </div>
-          <div className="inline-flex items-center gap-2 text-[#DDE8DE]/75 text-xs tracking-wider">
-            <span className="w-4 h-px bg-[#DDE8DE]/30" />
+          <div className="inline-flex items-center gap-2 text-xs tracking-wider text-[#C8D8CA]">
+            <span className="h-px w-4 bg-[#DDE8DE]/35" />
             Paso 2 de 2
-            <span className="w-4 h-px bg-[#DDE8DE]/30" />
+            <span className="h-px w-4 bg-[#DDE8DE]/35" />
           </div>
-          <h1 className="text-4xl font-display font-medium text-[#F6F3EA]">Crea tu contraseña</h1>
-          <p className="text-[#DDE8DE] text-sm">
+          <h1 className="font-display text-4xl font-medium text-[#F6F3EA]">Crea tu contraseña</h1>
+          <p className="text-sm text-[#DDE8DE]">
             Con esto podrás entrar a tu espacio cuando quieras.
           </p>
-          <p className="text-[#E7D7C6] text-xs font-mono">{email}</p>
+          <p className="font-mono text-xs text-[#E7D7C6]">{email}</p>
         </div>
 
         {params?.error && (
-          <div className="bg-error/20 border border-error/30 text-[#F6F3EA] rounded-2xl p-4 text-sm text-center">
+          <div className="rounded-2xl border border-[#F2B8B5]/40 bg-[#601410]/70 p-4 text-center text-sm text-[#F6F3EA]">
             {params.error}
           </div>
         )}

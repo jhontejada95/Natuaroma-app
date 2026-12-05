@@ -1,204 +1,44 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import type { Metadata } from 'next'
-import { Leaf, HandHeart, MapPin, Recycle } from 'lucide-react'
+import { ArrowUpRight, Leaf, HandHeart, PackageCheck } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Nosotros — Natuaroma',
-  description: 'Conoce Natuaroma, marca colombiana de aromas y productos artesanales.',
+  description: 'Conoce el origen, el oficio y la mirada botánica detrás de Natuaroma, una marca colombiana de aromas y productos cotidianos.',
 }
 
-const VALUES = [
-  {
-    icon: Leaf,
-    title: 'Inspiración botánica',
-    desc: 'Exploramos aromas inspirados en la naturaleza colombiana.',
-  },
-  {
-    icon: HandHeart,
-    title: 'Artesanal',
-    desc: 'Elaboramos cada producto a mano, en pequeños lotes, para garantizar la máxima calidad e intención.',
-  },
-  {
-    icon: MapPin,
-    title: 'Hecho en Colombia',
-    desc: 'Nos enorgullece ser una marca colombiana que rescata saberes ancestrales de nuestras montañas.',
-  },
-  {
-    icon: Recycle,
-    title: 'Sostenible',
-    desc: 'Empaque biodegradable, procesos de bajo impacto y apoyo a comunidades locales de recolectores.',
-  },
-]
-
-const STATS = [
-  { value: 'Aromas', label: 'Para descubrir' },
-  { value: 'Oficio', label: 'Artesanal' },
-  { value: 'Pausas', label: 'Cotidianas' },
-  { value: 'Colombia', label: 'Nuestro origen' },
+const principles = [
+  { icon: Leaf, title: 'Inspiración botánica', text: 'Observamos los aromas y paisajes cercanos como punto de partida para cada colección.' },
+  { icon: HandHeart, title: 'Oficio artesanal', text: 'Valoramos la elaboración atenta y el carácter propio de cada producto.' },
+  { icon: PackageCheck, title: 'Información clara', text: 'Queremos que conozcas el producto, su precio y el costo de entrega antes de pagar.' },
 ]
 
 export default function NosotrosPage() {
-  return (
-    <div className="overflow-x-hidden">
-
-      {/* ===== HERO ===== */}
-      <section className="relative py-32 px-6 bg-primary overflow-hidden">
-        <div className="absolute inset-0 opacity-20">
-          <Image
-            src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=1600&q=80"
-            alt="Botanicos colombianos"
-            fill className="object-cover"
-            unoptimized
-          />
-        </div>
-        <div className="absolute top-10 left-10 w-48 h-48 bg-secondary-fixed/10 organic-blob blur-2xl" />
-        <div className="absolute bottom-10 right-10 w-56 h-56 bg-primary-fixed/10 organic-blob blur-3xl" />
-        <div className="relative z-10 max-w-4xl mx-auto text-center">
-          <p className="font-body text-xs uppercase tracking-[0.3em] text-inverse-primary mb-4">Nuestra Historia</p>
-          <h1 className="font-display text-5xl md:text-7xl italic text-surface leading-[1.1] mb-6">
-            Alma Botánica
-          </h1>
-          <p className="font-body text-xl text-surface/70 max-w-2xl mx-auto leading-relaxed">
-            Nacimos de la convicción de que la naturaleza colombiana tiene todo lo que necesitamos
-            para vivir en equilibrio.
-          </p>
-        </div>
-      </section>
-
-      {/* ===== STATS ===== */}
-      <section className="py-16 px-6 bg-surface-container-low">
-        <div className="max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
-          {STATS.map(({ value, label }) => (
-            <div key={label} className="text-center">
-              <p className="font-display text-4xl text-primary font-semibold mb-1">{value}</p>
-              <p className="font-body text-xs uppercase tracking-widest text-on-surface-variant">{label}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ===== HISTORIA ===== */}
-      <section className="py-28 px-6 md:px-16 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-        <div className="relative">
-          <div className="organic-card-1 overflow-hidden ambient-shadow aspect-[4/5]">
-            <Image
-              src="https://images.unsplash.com/photo-1619451334792-150fd785ee74?w=900&q=80"
-              alt="Proceso artesanal Natuaroma"
-              fill className="object-cover"
-              unoptimized
-            />
-          </div>
-          <div className="absolute -bottom-4 -right-4 bg-secondary-fixed rounded-2xl p-5 ambient-shadow hidden md:block">
-            <p className="font-display text-2xl text-primary font-semibold">2021</p>
-            <p className="font-body text-xs text-on-secondary-container uppercase tracking-wider mt-1">Fundada</p>
-          </div>
-        </div>
-        <div className="space-y-6">
-          <p className="font-body text-xs uppercase tracking-[0.2em] text-outline">Nuestros orígenes</p>
-          <h2 className="font-display text-4xl md:text-5xl text-primary italic leading-tight">
-            De las montañas<br />colombianas, con amor
-          </h2>
-          <p className="font-body text-on-surface-variant leading-relaxed text-lg">
-            Natuaroma nació en el corazón de Colombia, inspirada por la increíble biodiversidad
-            de nuestras montañas y el conocimiento ancestral de las comunidades que las habitan.
-          </p>
-          <p className="font-body text-on-surface-variant leading-relaxed">
-            Nos inspira el encuentro entre aromas botánicos y momentos cotidianos de pausa.
-          </p>
-          <p className="font-body text-on-surface-variant leading-relaxed">
-            Cada producto es resultado de un proceso artesanal que preserva la integridad de la planta,
-            y su carácter aromático.
-          </p>
-        </div>
-      </section>
-
-      {/* ===== VALORES ===== */}
-      <section className="py-28 px-6 md:px-16 bg-primary-container relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <Image
-            src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=1600&q=80"
-            alt="Naturaleza"
-            fill className="object-cover"
-            unoptimized
-          />
-        </div>
-        <div className="relative z-10 max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <p className="font-body text-xs uppercase tracking-[0.2em] text-inverse-primary mb-3">Lo que nos mueve</p>
-            <h2 className="font-display text-4xl md:text-5xl italic text-surface">Nuestros Valores</h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {VALUES.map(({ icon: Icon, title, desc }) => (
-              <div
-                key={title}
-                className="bg-surface-container-lowest/10 backdrop-blur-sm border border-surface/10 rounded-2xl p-7 space-y-3"
-              >
-                <Icon className="size-8 text-surface" aria-hidden="true" />
-                <h3 className="font-display text-xl text-surface">{title}</h3>
-                <p className="font-body text-sm text-surface/60 leading-relaxed">{desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ===== PROCESO ===== */}
-      <section className="py-28 px-6 md:px-16 max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <p className="font-body text-xs uppercase tracking-[0.2em] text-outline mb-3">Cómo lo hacemos</p>
-          <h2 className="font-display text-4xl md:text-5xl italic text-primary">El Proceso</h2>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {[
-            {
-              step: '01',
-              title: 'Recolección',
-              desc: 'Seleccionamos ingredientes de productores locales colombianos que cultivan de forma orgánica y sostenible.',
-              img: 'https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=600&q=80',
-            },
-            {
-              step: '02',
-              title: 'Elaboración',
-              desc: 'Cada producto se elabora a mano en pequeños lotes, manteniendo temperaturas y tiempos precisos para preservar propiedades.',
-              img: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=600&q=80',
-            },
-            {
-              step: '03',
-              title: 'Tu hogar',
-              desc: 'Empacamos con materiales biodegradables y enviamos con cuidado para que llegue perfecto a tus manos.',
-              img: 'https://images.unsplash.com/photo-1612198188060-c7c2a3b66eae?w=600&q=80',
-            },
-          ].map(({ step, title, desc, img }) => (
-            <div key={step} className="space-y-5">
-              <div className="organic-card-2 overflow-hidden aspect-[4/3]">
-                <Image src={img} alt={title} fill className="object-cover" unoptimized />
-              </div>
-              <div>
-                <p className="font-body text-xs text-outline mb-2">{step}</p>
-                <h3 className="font-display text-2xl text-primary italic mb-2">{title}</h3>
-                <p className="font-body text-sm text-on-surface-variant leading-relaxed">{desc}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ===== CTA ===== */}
-      <section className="py-20 px-6 text-center bg-surface-container-low">
-        <div className="max-w-2xl mx-auto space-y-6">
-          <h2 className="font-display text-4xl italic text-primary">Sé parte del ritual</h2>
-          <p className="font-body text-on-surface-variant leading-relaxed">
-            Cada compra apoya a productores colombianos y un proceso artesanal hecho con intención.
-          </p>
-          <a
-            href="/tienda"
-            className="inline-block bg-secondary-fixed text-on-secondary-fixed rounded-full px-10 py-4 font-body text-xs uppercase tracking-widest hover:bg-secondary-fixed-dim hover:scale-105 transition-all duration-300 ambient-shadow"
-          >
-            Explorar botánicos
-          </a>
-        </div>
-      </section>
-
-    </div>
-  )
+  return <main className="storefront overflow-x-hidden bg-background text-on-surface">
+    <section className="grid min-h-[70vh] lg:grid-cols-2">
+      <div className="store-hero flex flex-col justify-center px-6 py-20 text-white sm:px-12 lg:px-[clamp(3rem,7vw,8rem)]">
+        <p className="text-sm text-[#d7e3d7]">Natuaroma · Nuestra historia</p>
+        <h1 className="mt-8 font-display text-[clamp(3.4rem,7vw,7rem)] leading-[1.04] tracking-[-.035em]">La naturaleza<br/>en lo <em>cotidiano.</em></h1>
+        <p className="mt-8 max-w-xl text-lg leading-8 text-[#e3ede2]">Somos una marca colombiana de aromas y productos para el hogar y el cuidado cotidiano. Nos interesa lo que un gesto sencillo puede hacer por la manera en que habitamos un espacio.</p>
+      </div>
+      <div className="store-editorial-image relative min-h-[420px] bg-[#d9e1d3]"><Image src="/products/ambientador-siete-yerbas-estudio-1.webp" alt="Ambientador Siete Yerbas de Natuaroma" fill priority sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover"/></div>
+    </section>
+    <section className="mx-auto grid max-w-[1500px] gap-12 px-6 py-20 sm:px-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-24 lg:px-[clamp(3rem,7vw,8rem)] lg:py-28">
+      <div><p className="text-sm text-on-surface-variant">La historia</p><h2 className="mt-4 font-display text-[clamp(2.8rem,5vw,5rem)] leading-[1.1] text-primary">Una marca que nace de la <em>curiosidad por los aromas.</em></h2></div>
+      <div className="space-y-6 border-t border-outline-variant pt-7 text-lg leading-8 text-on-surface-variant"><p>Natuaroma reúne aceites esenciales, aromas para los espacios y otros productos pensados para acompañar momentos de todos los días. La colección invita a elegir por afinidad: por un aroma, una textura o la manera en que quieres sentir tu casa.</p><p>El paisaje de Salento y la riqueza botánica colombiana forman parte de nuestro imaginario. Esa inspiración convive con una pregunta práctica: ¿cómo hacer que la experiencia de elegir y comprar sea clara y cercana?</p><p>Seguimos construyendo esta historia. Por eso preferimos mostrar lo que sabemos de cada producto y completar la información que aún está por documentar.</p></div>
+    </section>
+    <section className="bg-surface-container-low px-6 py-20 sm:px-12 lg:px-[clamp(3rem,7vw,8rem)] lg:py-28">
+      <div className="mx-auto max-w-[1500px]"><p className="text-sm text-on-surface-variant">El laboratorio y el proceso</p><h2 className="mt-4 max-w-4xl font-display text-[clamp(2.8rem,5vw,5rem)] leading-tight text-primary">Del interés botánico a un <em>producto propio.</em></h2><p className="mt-6 max-w-2xl leading-8 text-on-surface-variant">Cada referencia pasa por decisiones de aroma, presentación y uso. La ficha de producto reúne la descripción confirmada; el detalle técnico de formulación se incorpora cuando esté disponible.</p>
+      <div className="mt-12 grid gap-5 md:grid-cols-3">{[
+        { title: 'Explorar', text: 'Buscamos perfiles aromáticos y formas de uso que tengan sentido en la vida diaria.', image: '/products/aceite-romero.webp' },
+        { title: 'Elaborar', text: 'El trabajo artesanal da forma a los productos de la colección.', image: '/products/aceite-lavanda.webp' },
+        { title: 'Compartir', text: 'Presentamos cada referencia con la información disponible para elegir con calma.', image: '/products/shampoo-romero.webp' },
+      ].map((item) => <article key={item.title} className="bg-background"><div className="store-editorial-image relative aspect-[4/3] overflow-hidden bg-[#e7ebe1]"><Image src={item.image} alt={`Producto Natuaroma: ${item.title.toLowerCase()}`} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover"/></div><div className="p-6"><h3 className="font-display text-2xl text-primary">{item.title}</h3><p className="mt-3 leading-7 text-on-surface-variant">{item.text}</p></div></article>)}</div></div>
+    </section>
+    <section className="mx-auto max-w-[1500px] px-6 py-20 sm:px-12 lg:px-[clamp(3rem,7vw,8rem)] lg:py-28"><h2 className="font-display text-[clamp(2.8rem,5vw,5rem)] text-primary">Lo que nos <em>guía.</em></h2><div className="mt-10 grid gap-5 md:grid-cols-3">{principles.map(({ icon: Icon, title, text }) => <article key={title} className="border-t border-primary p-6 pl-0"><Icon size={28} className="text-primary" aria-hidden="true"/><h3 className="mt-6 font-display text-2xl text-primary">{title}</h3><p className="mt-3 leading-7 text-on-surface-variant">{text}</p></article>)}</div></section>
+    <section className="grid bg-primary text-white lg:grid-cols-2"><div className="px-6 py-16 sm:px-12 lg:px-[clamp(3rem,7vw,8rem)] lg:py-24"><p className="text-sm text-[#d7e3d7]">Nuestra mirada ambiental</p><h2 className="mt-4 font-display text-4xl sm:text-5xl">Cuidar empieza por <em>prestar atención.</em></h2><p className="mt-6 max-w-xl leading-8 text-[#e3ede2]">Queremos revisar materiales, presentación y decisiones de empaque con responsabilidad. Publicaremos compromisos concretos cuando estén medidos y documentados.</p></div><div className="relative min-h-[360px] bg-[#d9e1d3]"><Image src="/products/aromatica-limoncillo.webp" alt="Aromática de limoncillo Natuaroma" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover"/></div></section>
+    <section className="mx-auto grid max-w-[1500px] gap-10 px-6 py-20 sm:px-12 lg:grid-cols-2 lg:gap-20 lg:px-[clamp(3rem,7vw,8rem)] lg:py-28"><div><p className="text-sm text-on-surface-variant">Las personas</p><h2 className="mt-4 font-display text-4xl text-primary sm:text-5xl">Un proyecto hecho <em>por personas.</em></h2></div><div className="border-t border-outline-variant pt-6"><p className="leading-8 text-on-surface-variant">Detrás de cada producto hay trabajo y decisiones compartidas. El equipo reúne miradas de producto, oficio y atención a quienes eligen Natuaroma.</p><div className="mt-7 grid gap-3 sm:grid-cols-2">{/* Editar al confirmar nombre, rol y retrato de cada integrante. */}<div className="border border-outline-variant bg-surface-container-low p-5"><span className="font-display text-xl text-primary">Producto y creación</span><p className="mt-2 text-sm text-on-surface-variant">Equipo Natuaroma</p></div><div className="border border-outline-variant bg-surface-container-low p-5"><span className="font-display text-xl text-primary">Tienda y experiencia</span><p className="mt-2 text-sm text-on-surface-variant">Equipo Natuaroma</p></div></div></div></section>
+    <section className="bg-surface-container-low px-6 py-20 text-center sm:px-12"><h2 className="font-display text-4xl text-primary sm:text-5xl">Encuentra tu próximo <em>aroma.</em></h2><p className="mx-auto mt-5 max-w-xl leading-7 text-on-surface-variant">Explora la colección o descubre Balaria, el espacio personal que conecta los rituales cotidianos con nuevas formas de pausa.</p><div className="mt-8 flex flex-wrap justify-center gap-5"><Link href="/tienda" className="store-button inline-flex min-h-12 items-center gap-3 bg-primary px-6 py-3 font-semibold text-white">Ir a la tienda <ArrowUpRight size={18}/></Link><Link href="/app" className="store-text-link inline-flex min-h-12 items-center gap-2 text-primary underline">Conocer Balaria <ArrowUpRight size={18}/></Link></div></section>
+  </main>
 }

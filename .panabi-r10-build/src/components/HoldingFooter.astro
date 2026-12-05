@@ -1,0 +1,347 @@
+---
+import type { Copy } from '../copy/en';
+import Isotipo from './brand/Isotipo.astro';
+
+interface Props {
+  copy: Copy;
+}
+
+const { copy } = Astro.props;
+const hf = copy.holdingFooter;
+---
+
+<footer class="holding-footer" aria-label={hf.ariaLabel}>
+  <svg
+    class="holding-footer__trace"
+    viewBox="0 0 320 200"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path
+      d="M24 172 A136 136 0 0 1 296 172"
+      stroke="currentColor"
+      stroke-width="1.4"
+      opacity="0.45"
+    />
+    <path
+      d="M28 164 C48 128, 68 92, 92 74 C104 65, 116 68, 124 78 C132 88, 126 100, 112 106 C92 114, 72 134, 52 164"
+      stroke="currentColor"
+      stroke-width="1.2"
+      stroke-linecap="round"
+      opacity="0.32"
+    />
+    <path
+      d="M124 164 C144 130, 168 106, 194 92 C210 84, 216 70, 210 58 C220 52, 232 56, 244 72 C252 84, 248 98, 234 106 C212 118, 194 136, 180 164"
+      stroke="currentColor"
+      stroke-width="1.2"
+      stroke-linecap="round"
+      opacity="0.28"
+    />
+  </svg>
+
+  <div class="holding-footer__inner wrap">
+    <div class="holding-footer__grid">
+      <div class="holding-footer__brand-block">
+        <div class="holding-footer__brand-row">
+          <span class="holding-footer__mark" aria-hidden="true">
+            <Isotipo size={38} arc={true} />
+          </span>
+          <p class="holding-footer__brand">{hf.brand}</p>
+        </div>
+        <p class="holding-footer__intro">{hf.intro}</p>
+      </div>
+
+      <nav class="holding-footer__projects" aria-label={hf.projectsLabel}>
+        <ul class="holding-footer__project-list">
+          {hf.projects.map((project) => (
+            <li
+              class:list={[
+                'holding-footer__item',
+                { 'holding-footer__item--current': project.current },
+              ]}
+            >
+              <a
+                class="holding-footer__project-link"
+                href={project.href}
+                target={project.current ? undefined : '_blank'}
+                rel={project.current ? undefined : 'noopener noreferrer'}
+                aria-current={project.current ? 'page' : undefined}
+              >
+                <span>{project.name}</span>
+                <span class="holding-footer__arrow" aria-hidden="true">↗</span>
+                {!project.current && (
+                  <span class="sr-only"> ({hf.newTabNote})</span>
+                )}
+              </a>
+              <p class="holding-footer__desc">{project.description}</p>
+              {project.current && (
+                <span class="holding-footer__current">{hf.currentTag}</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+
+    <div class="holding-footer__bar">
+      <nav class="holding-footer__links" aria-label={hf.linksLabel}>
+        <ul class="holding-footer__link-list">
+          {hf.links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                target={link.external ? '_blank' : undefined}
+                rel={link.external ? 'noopener noreferrer' : undefined}
+              >
+                <span>{link.label}</span>
+                {link.external && (
+                  <span class="sr-only"> ({hf.newTabNote})</span>
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <p class="holding-footer__legal">{hf.legal}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .holding-footer {
+    position: relative;
+    overflow: clip;
+    background: linear-gradient(180deg, #19261d 0%, var(--forest-night) 28%, var(--forest-night) 100%);
+    color: var(--cloud-ivory);
+    border-top: 1px solid rgb(234 229 217 / 0.18);
+  }
+
+  .holding-footer__trace {
+    position: absolute;
+    top: -1.5rem;
+    right: clamp(-3rem, 3vw, 2rem);
+    width: clamp(190px, 24vw, 310px);
+    height: auto;
+    color: var(--guadua-honey);
+    opacity: 0.22;
+    pointer-events: none;
+  }
+
+  .holding-footer__inner {
+    position: relative;
+    z-index: 1;
+    padding-top: clamp(3.25rem, 6vw, 4.75rem);
+    padding-bottom: clamp(2.25rem, 4vw, 3rem);
+  }
+
+  .holding-footer__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .holding-footer__brand-block {
+    min-width: 0;
+  }
+
+  .holding-footer__brand-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .holding-footer__mark {
+    display: inline-flex;
+    color: var(--cloud-ivory);
+    flex: none;
+  }
+
+  .holding-footer__brand {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 2.6vw, 2.35rem);
+    font-weight: 300;
+    font-style: italic;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    color: var(--cloud-ivory);
+  }
+
+  .holding-footer__intro {
+    margin: 0.9rem 0 0;
+    max-width: 24ch;
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--on-dark-soft);
+  }
+
+  .holding-footer__projects {
+    min-width: 0;
+  }
+
+  .holding-footer__project-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem 2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .holding-footer__item {
+    min-width: 0;
+    border-top: 1px solid rgb(234 229 217 / 0.24);
+    padding-top: 1rem;
+  }
+
+  .holding-footer__item--current {
+    border-top-color: var(--guadua-honey);
+  }
+
+  .holding-footer__project-link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding-block: 0.35rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 1.7vw, 1.45rem);
+    font-weight: 300;
+    line-height: 1.25;
+    color: var(--cloud-ivory);
+    text-decoration: none;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+    transition: color var(--dur-state) var(--ease-state);
+  }
+
+  .holding-footer__arrow {
+    display: inline-block;
+    font-size: 0.9em;
+    color: var(--guadua-honey);
+    transition: transform var(--dur-state) var(--ease-state);
+  }
+
+  .holding-footer__desc {
+    margin: 0.2rem 0 0;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--on-dark-soft);
+  }
+
+  .holding-footer__current {
+    display: inline-block;
+    margin-top: 0.65rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: var(--guadua-honey);
+  }
+
+  .holding-footer__bar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-top: clamp(2.75rem, 5vw, 4rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line-dark);
+  }
+
+  .holding-footer__link-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.75rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .holding-footer__link-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.875rem;
+    color: #d8ddd1;
+    text-decoration: none;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+    transition: color var(--dur-state) var(--ease-state);
+  }
+
+  .holding-footer__legal {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    color: #bcc5b7;
+  }
+
+  .holding-footer a:focus-visible {
+    outline: 2px solid var(--guadua-honey);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .holding-footer__project-link:hover {
+      color: #f4f1e6;
+      text-decoration: underline;
+    }
+
+    .holding-footer__project-link:hover .holding-footer__arrow {
+      transform: translate(2px, -2px);
+    }
+
+    .holding-footer__link-list a:hover {
+      color: var(--cloud-ivory);
+      text-decoration: underline;
+    }
+  }
+
+  @media (min-width: 640px) {
+    .holding-footer__project-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.75rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .holding-footer__grid {
+      grid-template-columns: minmax(220px, 0.78fr) minmax(0, 2.22fr);
+      gap: clamp(2.5rem, 5vw, 5rem);
+    }
+
+    .holding-footer__bar {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem 2rem;
+    }
+  }
+
+  @media (max-width: 800px) {
+    .holding-footer__inner {
+      padding-bottom: calc(2.5rem + var(--bar-h) + env(safe-area-inset-bottom));
+    }
+
+    .holding-footer__trace {
+      opacity: 0.14;
+      width: 180px;
+      top: -0.75rem;
+      right: -1.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .holding-footer__project-link,
+    .holding-footer__arrow,
+    .holding-footer__link-list a {
+      transition: none;
+    }
+
+    .holding-footer__project-link:hover .holding-footer__arrow {
+      transform: none;
+    }
+  }
+</style>

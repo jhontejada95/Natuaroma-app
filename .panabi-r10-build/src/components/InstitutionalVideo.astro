@@ -1,0 +1,24 @@
+---
+// Fuente opcional: rutas locales dentro de public/media/. Sin archivo, se muestra el póster.
+const { copy: c, mp4, webm, poster = '/media/video/loop-03-rocas-helecho-corteza-poster.jpg' } = Astro.props;
+const local = (value?: string) => value?.startsWith('/media/') && !value.includes('..') ? value : undefined;
+const mp4Src = local(mp4);
+const webmSrc = local(webm);
+const posterSrc = local(poster) || '/media/video/loop-03-rocas-helecho-corteza-poster.jpg';
+const hasVideo = Boolean(mp4Src || webmSrc);
+---
+<section id="institutional-video" class="institutional-video section" data-chapter="video" aria-label={c.video.title}>
+  <div class="institutional-video__media">
+    {hasVideo && <img class="institutional-video__poster" src={posterSrc} alt="" loading="lazy" decoding="async"/>}
+    {hasVideo ? <video data-institutional-video muted playsinline loop preload="none" poster={posterSrc} aria-label={c.video.title}>
+      {webmSrc && <source src={webmSrc} type="video/webm"/>}
+      {mp4Src && <source src={mp4Src} type="video/mp4"/>}
+    </video> : <img src={posterSrc} alt={c.video.posterAlt} loading="lazy" decoding="async"/>}
+  </div>
+  <div class="institutional-video__shade" aria-hidden="true"></div>
+  <div class="institutional-video__content wrap">
+    <p class="eyebrow">{c.video.kicker}</p>
+    <h2 class="h1">{c.video.title}</h2>
+    <p>{hasVideo ? c.video.intro : c.video.pending}</p>
+  </div>
+</section>

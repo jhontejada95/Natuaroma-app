@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function EnviosYDevolucionesPage() {
   return (
-    <main className="mx-auto max-w-3xl px-6 py-16 text-on-surface">
+    <main className="storefront mx-auto max-w-3xl px-6 py-16 text-on-surface">
       <p className="font-body text-xs uppercase tracking-widest text-on-surface-variant">Información de compra</p>
       <h1 className="mt-3 font-display text-4xl text-primary">Envíos y devoluciones</h1>
       <p className="mt-2 text-sm text-on-surface-variant">Última actualización: 4 de diciembre de 2026</p>

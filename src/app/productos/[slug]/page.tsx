@@ -1,10 +1,11 @@
-import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { AddToCartButton } from '@/components/AddToCartButton'
 import { ArrowLeft, Leaf, HandHeart, MapPin } from 'lucide-react'
 import type { Metadata } from 'next'
 import { getProductImage } from '@/lib/productImages'
+import { ProductGallery } from '@/components/ProductGallery'
+import { safeProductDescription } from '@/lib/productCopy'
 
 export const revalidate = 3600
 
@@ -32,14 +33,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   if (!product) return { title: 'Producto no encontrado — Natuaroma' }
 
-  const image = getProductImage(product.images)
+  const image = getProductImage(product.images, slug + ' ' + product.name)
 
   return {
     title: product.name + ' — Natuaroma',
-    description: product.short_description ?? product.name + ': producto natural artesanal de Colombia.',
+    description: safeProductDescription(product.name),
     openGraph: {
       title: product.name,
-      description: product.short_description ?? '',
+      description: safeProductDescription(product.name),
       images: [{ url: image, width: 900, height: 900, alt: product.name }],
       type: 'website',
     },
@@ -64,14 +65,17 @@ export default async function ProductPage({
   if (!product) notFound()
 
   const category = product.categories as { name?: string } | null
-  const imageUrl = getProductImage(product.images)
+  const imageUrl = getProductImage(product.images, slug + ' ' + product.name)
+  const gallery = imageUrl === '/products/ambientador-siete-yerbas.webp'
+    ? [imageUrl, '/products/ambientador-siete-yerbas-lateral.webp', '/products/ambientador-siete-yerbas-trasera.webp']
+    : [imageUrl]
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.natuaroma.shop'
   const productJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: product.name,
-    description: product.short_description ?? product.name,
-    image: product.images?.filter((url: string) => url.startsWith('https://')) ?? [],
+    description: safeProductDescription(product.name),
+    image: [new URL(imageUrl, siteUrl).toString()],
     sku: product.id,
     brand: { '@type': 'Brand', name: 'Natuaroma' },
     offers: {
@@ -83,69 +87,54 @@ export default async function ProductPage({
     },
   }
 
-  return (
-    <div className="min-h-screen bg-background relative overflow-x-hidden">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd).replace(/</g, '\\u003c') }} />
-      <div className="fixed top-10 right-0 w-[35vw] h-[35vw] bg-primary-fixed-dim/15 rounded-full blur-3xl pointer-events-none -z-10" />
+  const aroma = /cipr[eé]s/i.test(product.name) ? 'Ciprés' : /limoncillo/i.test(product.name) ? 'Limoncillo' : /romero/i.test(product.name) ? 'Romero' : /siete yerbas/i.test(product.name) ? 'Siete yerbas' : null
 
-      <div className="max-w-7xl mx-auto px-6 md:px-16 pt-10 pb-2">
+  return (
+    <main className="storefront min-h-screen bg-background overflow-x-hidden">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd).replace(/</g, '\\u003c') }} />
+      <div className="mx-auto max-w-[1500px] px-6 pt-8 sm:px-12 lg:px-[clamp(3rem,7vw,8rem)]">
         <a
           href="/tienda"
-          className="inline-flex items-center gap-2 font-body text-sm text-on-surface-variant hover:text-primary transition-colors"
+          className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline"
         >
           <ArrowLeft size={14} />
           Volver al catalogo
         </a>
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 md:px-16 py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
+      <div className="mx-auto max-w-[1500px] px-6 pb-20 pt-8 sm:px-12 lg:px-[clamp(3rem,7vw,8rem)]">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-[clamp(3rem,7vw,8rem)] items-start">
 
           {/* Left: image */}
-          <div className="relative">
-            <div className="organic-card-1 overflow-hidden ambient-shadow-lg aspect-square relative">
-              <Image
-                src={imageUrl}
-                alt={product.name}
-                fill
-                className="object-cover"
-                priority
-              />
-              {category?.name && (
-                <div className="absolute top-5 left-5">
-                  <span className="font-body text-[10px] uppercase tracking-widest bg-surface/90 backdrop-blur-sm text-primary px-3 py-1.5 rounded-full">
-                    {category.name}
-                  </span>
-                </div>
-              )}
-            </div>
-            <div className="absolute -bottom-8 -right-8 w-32 h-32 bg-secondary-fixed/30 organic-blob blur-2xl pointer-events-none" />
-          </div>
+          <ProductGallery name={product.name} images={gallery} />
 
           {/* Right: info */}
-          <div className="space-y-8 lg:pt-6">
+          <div className="space-y-7 lg:sticky lg:top-24 lg:pt-8" data-reveal="pending">
             {category?.name && (
-              <p className="font-body text-xs uppercase tracking-[0.2em] text-outline">
+              <p className="text-sm font-medium text-on-surface-variant">
                 {category.name}
               </p>
             )}
 
-            <h1 className="font-display text-5xl md:text-6xl text-primary leading-[1.1] italic">
+            <h1 className="font-display text-[clamp(3rem,5.5vw,6rem)] text-primary leading-[1.08] tracking-[-0.03em]">
               {product.name}
             </h1>
 
-            {product.short_description && (
-              <p className="font-body text-lg text-on-surface-variant leading-relaxed">
-                {product.short_description}
+              <p className="max-w-xl text-lg text-on-surface-variant leading-8">
+                {safeProductDescription(product.name)}
               </p>
-            )}
 
+            {aroma && <p className="border-l-2 border-primary pl-4 text-sm text-on-surface-variant">Nota protagonista <strong className="ml-2 font-medium text-primary">{aroma}</strong></p>}
+            <div className="grid gap-4 border-y border-outline-variant py-5 text-sm text-on-surface-variant sm:grid-cols-2">
+              <div><h2 className="font-semibold text-primary">Perfil y uso</h2><p className="mt-2 leading-6">{aroma ? `Perfil aromático de ${aroma.toLowerCase()}. Consulta la etiqueta para las indicaciones de uso de esta referencia.` : 'Consulta la etiqueta para las indicaciones de uso de esta referencia.'}</p></div>
+              <div><h2 className="font-semibold text-primary">Ingredientes</h2><p className="mt-2 leading-6">La composición detallada no está publicada en esta ficha. Consúltala en la etiqueta o escríbenos antes de comprar.</p></div>
+            </div>
             {/* Price */}
-            <div className="flex items-baseline gap-3 py-6 border-y border-outline-variant">
-              <span className="font-display text-4xl text-primary">
+            <div className="flex items-baseline gap-3 py-5 border-y border-outline-variant">
+              <span className="font-display text-3xl text-primary">
                 ${product.price.toLocaleString('es-CO')}
               </span>
-              <span className="font-body text-sm text-outline">COP</span>
+              <span className="text-sm text-on-surface-variant">COP</span>
             </div>
 
             {/* Stock */}
@@ -172,22 +161,13 @@ export default async function ProductPage({
             />
 
             {/* Story box */}
-            <div className="bg-surface-container-low organic-card-2 p-6 space-y-2">
+            <div className="border-t border-outline-variant pt-6 space-y-3">
               <p className="font-display text-sm italic text-primary">Alma botánica</p>
-              {product.long_description ? (
-                <p className="font-body text-sm text-on-surface-variant leading-relaxed">
-                  {product.long_description}
-                </p>
-              ) : (
-                <p className="font-body text-sm text-on-surface-variant leading-relaxed">
-                  Elaborado con ingredientes seleccionados de la naturaleza colombiana.
-                  Una propuesta aromática para acompañar tus momentos cotidianos.
-                </p>
-              )}
+              <p className="font-body text-sm text-on-surface-variant leading-relaxed">Consulta la etiqueta para los detalles específicos de esta referencia. Si necesitas más información sobre su composición o uso, escríbenos antes de comprar.</p>
             </div>
 
             {/* Trust badges */}
-            <div className="grid grid-cols-3 gap-4">
+            <div className="flex flex-wrap gap-x-7 gap-y-3 border-t border-outline-variant pt-6">
               {[
                 { icon: Leaf, label: 'Botánico' },
                 { icon: HandHeart, label: 'Artesanal' },
@@ -195,16 +175,16 @@ export default async function ProductPage({
               ].map(({ icon: Icon, label }) => (
                 <div
                   key={label}
-                  className="bg-surface-container rounded-xl p-3 text-center space-y-1"
+                  className="flex items-center gap-2"
                 >
-                  <Icon size={24} className="mx-auto text-primary" aria-hidden="true" />
-                  <p className="font-body text-[10px] uppercase tracking-wider text-on-surface-variant">{label}</p>
+                  <Icon size={17} className="text-primary" aria-hidden="true" />
+                  <p className="text-xs text-on-surface-variant">{label}</p>
                 </div>
               ))}
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </main>
   )
 }

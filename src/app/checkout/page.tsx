@@ -10,8 +10,8 @@ import { DEPARTMENTS, getShippingCost } from '@/lib/shipping'
 import { PRODUCT_PLACEHOLDER } from '@/lib/productImages'
 
 
-const inputClass = "w-full bg-transparent border-b-2 border-outline-variant focus:border-primary outline-none py-3 font-body text-on-surface placeholder:text-outline transition-colors duration-300"
-const labelClass = "block font-body text-xs uppercase tracking-widest text-on-surface-variant mb-2"
+const inputClass = "w-full min-h-11 bg-transparent border-b-2 border-outline focus:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary py-3 font-body text-on-surface placeholder:text-on-surface-variant transition-colors duration-200"
+const labelClass = "block font-body text-sm font-medium text-on-surface-variant mb-1"
 
 export default function CheckoutPage() {
   const { items, cartTotal, clearCart } = useCartStore()
@@ -31,15 +31,15 @@ export default function CheckoutPage() {
 
   if (items.length === 0) {
     return (
-      <div className="min-h-[70vh] flex flex-col items-center justify-center px-6 text-center space-y-6">
-        <div className="w-24 h-24 organic-blob bg-surface-container flex items-center justify-center">
-          <Package size={36} className="text-outline" />
+      <div className="storefront store-hero min-h-[70vh] flex flex-col items-center justify-center px-6 text-center space-y-6">
+        <div className="w-24 h-24 rounded-full border border-[#a9c19f] bg-[#294432] flex items-center justify-center">
+          <Package size={36} className="text-[#e5edda]" />
         </div>
         <div>
-          <h1 className="font-display text-3xl italic text-primary mb-2">Tu ritual está vacío</h1>
-          <p className="font-body text-on-surface-variant">Agrega productos para continuar con el pago.</p>
+          <h1 className="font-display text-4xl italic text-white mb-2">Tu ritual está vacío</h1>
+          <p className="font-body text-[#e0e9da]">Agrega productos para continuar con el pago.</p>
         </div>
-        <a href="/tienda" className="inline-block bg-secondary-fixed text-on-secondary-fixed rounded-full px-8 py-3 font-body text-xs uppercase tracking-widest hover:bg-secondary-fixed-dim transition-all duration-300 ambient-shadow">
+        <a href="/tienda" className="store-button inline-block bg-[#dce5be] text-[#18301d] rounded-full px-8 py-3 font-body text-sm font-semibold ambient-shadow">
           Explorar botánicos
         </a>
       </div>
@@ -58,22 +58,19 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      <div className="fixed top-0 right-0 w-[35vw] h-[35vw] bg-primary-fixed-dim/10 rounded-full blur-3xl pointer-events-none -z-10" />
-      <div className="fixed bottom-0 left-0 w-[30vw] h-[30vw] bg-secondary-fixed/8 rounded-full blur-3xl pointer-events-none -z-10" />
+    <main className="storefront min-h-screen bg-background">
 
-      <div className="max-w-7xl mx-auto px-6 md:px-16 py-12">
+      <div className="max-w-7xl mx-auto px-6 md:px-16 py-12 lg:py-20">
         <a href="/tienda" className="inline-flex items-center gap-2 font-body text-sm text-on-surface-variant hover:text-primary transition-colors mb-10">
           <ArrowLeft size={16} /> Seguir explorando
         </a>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_.9fr] gap-10 lg:gap-20">
           {/* Formulario */}
           <div className="space-y-8">
             <div>
-              <p className="font-body text-xs uppercase tracking-[0.2em] text-outline mb-2">Paso final</p>
-              <h1 className="font-display text-4xl md:text-5xl italic text-primary leading-tight">
-                Finalizar<br />tu Ritual
+              <h1 className="font-display text-5xl md:text-6xl text-primary leading-tight">
+                Finalizar tu compra
               </h1>
             </div>
 
@@ -117,7 +114,7 @@ export default function CheckoutPage() {
                       required
                       value={departamento}
                       onChange={e => setDepartamento(e.target.value)}
-                      className="w-full bg-transparent border-b-2 border-outline-variant focus:border-primary outline-none py-3 font-body text-on-surface transition-colors duration-300"
+                      className="w-full min-h-11 bg-transparent border-b-2 border-outline focus:border-primary py-3 font-body text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-200"
                     >
                       <option value="">Selecciona tu departamento</option>
                       {DEPARTMENTS.map(d => (
@@ -174,12 +171,12 @@ export default function CheckoutPage() {
                 <button
                   type="submit"
                   disabled={noCoverage || !departamento}
-                  className="w-full bg-secondary-fixed text-on-secondary-fixed rounded-full py-4 font-body text-xs uppercase tracking-widest hover:bg-secondary-fixed-dim hover:scale-[1.01] transition-all duration-300 ambient-shadow flex items-center justify-center gap-3 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:scale-100"
+                  className="flex min-h-12 w-full items-center justify-center gap-3 bg-primary px-5 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-primary-container focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-primary disabled:border disabled:border-outline disabled:bg-surface-container-high disabled:text-on-surface-variant disabled:cursor-not-allowed"
                 >
                   <Leaf size={16} />
                   Proceder al Pago — ${total.toLocaleString('es-CO')} COP
                 </button>
-                <p className="flex items-center justify-center gap-2 font-body text-xs text-on-surface-variant/50">
+                <p className="flex items-center justify-center gap-2 font-body text-xs text-on-surface-variant">
                   <ShieldCheck size={14} />
                   Serás redirigido a Mercado Pago de forma segura
                 </p>
@@ -196,7 +193,7 @@ export default function CheckoutPage() {
                   <div key={item.id} className="flex items-center gap-4">
                     <div className="relative w-16 h-16 rounded-xl overflow-hidden flex-shrink-0 bg-surface-dim">
                       <Image
-                        src={item.image_url && item.image_url.startsWith('https://') ? item.image_url : PRODUCT_PLACEHOLDER}
+                        src={item.image_url && (item.image_url.startsWith('https://') || item.image_url.startsWith('/products/')) ? item.image_url : PRODUCT_PLACEHOLDER}
                         alt={item.name} fill className="object-cover" unoptimized
                       />
                       <span className="absolute -top-1.5 -right-1.5 bg-primary text-surface text-[10px] w-5 h-5 flex items-center justify-center rounded-full font-semibold">
@@ -221,9 +218,9 @@ export default function CheckoutPage() {
                 <div className="flex justify-between font-body text-sm text-on-surface-variant">
                   <span>Envío</span>
                   {!departamento ? (
-                    <span className="text-outline italic text-xs">Selecciona tu departamento</span>
+                    <span className="text-on-surface-variant italic text-xs">Selecciona tu departamento</span>
                   ) : noCoverage ? (
-                    <span className="text-outline italic text-xs">Sin cobertura</span>
+                    <span className="text-on-surface-variant italic text-xs">Sin cobertura</span>
                   ) : (
                     <span className="text-primary font-medium">${shippingCost.toLocaleString('es-CO')} COP</span>
                   )}
@@ -251,6 +248,6 @@ export default function CheckoutPage() {
           </div>
         </div>
       </div>
-    </div>
+    </main>
   )
 }

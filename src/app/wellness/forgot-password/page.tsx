@@ -10,11 +10,11 @@ export default async function WellnessForgotPasswordPage({
   const params = await searchParams
 
   return (
-    <div className="balaria-dark min-h-screen bg-[#0F2D23] text-[#F6F3EA] flex items-center justify-center px-6 py-12">
-      <div className="max-w-md w-full space-y-8">
+    <div className="balaria-dark flex min-h-[calc(100svh-8rem)] items-center justify-center bg-[#0F2D23] px-6 py-12 text-[#F6F3EA]">
+      <div className="w-full max-w-md space-y-8">
 
-        <div className="text-center space-y-3">
-          <div className="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mx-auto">
+        <div className="space-y-3 text-center">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white/10">
             <Image
               src="/balaria/logos/isotipo-negativo.svg"
               alt=""
@@ -24,23 +24,23 @@ export default async function WellnessForgotPasswordPage({
               className="h-8 w-auto"
             />
           </div>
-          <h1 className="text-4xl font-display font-medium text-[#F6F3EA]">{APP_NAME}</h1>
+          <h1 className="font-display text-4xl font-medium text-[#F6F3EA]">{APP_NAME}</h1>
           <p className="text-[#DDE8DE]">Recuperar contraseña</p>
         </div>
 
-        <div className="bg-white/5 rounded-3xl border border-white/15 p-8 space-y-5">
+        <div className="space-y-5 rounded-3xl border border-[#DDE8DE]/18 bg-[#16382C] p-8">
           {params?.sent ? (
             <div className="space-y-5">
-              <div className="bg-[#E7D7C6]/15 border border-[#E7D7C6]/30 rounded-2xl p-5 text-center space-y-2">
-                <p className="text-[#E7D7C6] font-semibold text-sm">Revisa tu correo</p>
-                <p className="text-[#DDE8DE] text-sm">
+              <div className="space-y-2 rounded-2xl border border-[#E7D7C6]/35 bg-[#E7D7C6]/15 p-5 text-center">
+                <p className="text-sm font-semibold text-[#E7D7C6]">Revisa tu correo</p>
+                <p className="text-sm text-[#DDE8DE]">
                   Si el correo tiene una cuenta activa en {APP_NAME}, recibirás un enlace
                   para restablecer tu contraseña en los próximos minutos.
                 </p>
               </div>
               <a
                 href="/wellness/login"
-                className="block text-center text-[#E7D7C6] text-sm hover:underline"
+                className="block text-center text-sm text-[#E7D7C6] hover:underline underline-offset-4"
               >
                 &larr; Volver al ingreso
               </a>
@@ -48,42 +48,43 @@ export default async function WellnessForgotPasswordPage({
           ) : (
             <>
               <div className="space-y-1">
-                <h2 className="text-[#F6F3EA] font-semibold text-base">Olvidé mi contraseña</h2>
-                <p className="text-[#DDE8DE]/80 text-sm">
+                <h2 className="text-base font-semibold text-[#F6F3EA]">Olvidé mi contraseña</h2>
+                <p className="text-sm text-[#DDE8DE]">
                   Ingresa tu correo y te enviaremos un enlace para crear una nueva contraseña.
                 </p>
               </div>
 
               {params?.error && (
-                <div className="bg-error/20 border border-error/30 text-[#F6F3EA] rounded-2xl p-3 text-sm text-center">
+                <div className="rounded-2xl border border-[#F2B8B5]/40 bg-[#601410]/70 p-3 text-center text-sm text-[#F6F3EA]">
                   {params.error}
                 </div>
               )}
 
               <form action={sendWellnessPasswordReset} className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-[#DDE8DE] mb-2">
+                  <label htmlFor="forgot-email" className="mb-2 block text-sm font-medium text-[#DDE8DE]">
                     Correo electrónico
                   </label>
                   <input
+                    id="forgot-email"
                     type="email"
                     name="email"
                     required
                     placeholder="tu@correo.com"
-                    className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-2xl text-[#F6F3EA] placeholder:text-[#DDE8DE]/40 focus:outline-none focus:border-[#E7D7C6] focus:ring-2 focus:ring-[#E7D7C6]/25 transition-colors"
+                    className="w-full rounded-2xl border border-[#DDE8DE]/28 bg-[#0F2D23] px-4 py-3 text-[#F6F3EA] placeholder:text-[#A9C2AD] transition-colors focus:border-[#E7D7C6] focus:outline-none focus:ring-2 focus:ring-[#E7D7C6]/30"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full bg-[#E7D7C6] text-[#0F2D23] font-semibold py-3 px-6 rounded-2xl hover:bg-[#F6F3EA] transition-colors"
+                  className="w-full rounded-2xl bg-[#E7D7C6] px-6 py-3 font-semibold text-[#0F2D23] transition-colors hover:bg-[#F6F3EA]"
                 >
                   Enviar enlace de recuperación
                 </button>
               </form>
 
               <div className="text-center">
-                <a href="/wellness/login" className="text-[#DDE8DE]/75 text-sm hover:text-[#F6F3EA] transition-colors">
+                <a href="/wellness/login" className="text-sm text-[#DDE8DE] transition-colors hover:text-[#F6F3EA] hover:underline underline-offset-4">
                   &larr; Volver al ingreso
                 </a>
               </div>

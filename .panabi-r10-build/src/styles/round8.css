@@ -1,0 +1,72 @@
+/* Ronda 8: película visible, luz fuera de la foto y continuidad entre escenas. */
+.institutional-video__media{position:absolute;inset:0;display:grid;place-items:center;background:#1c2b21}
+.institutional-video__media video{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;background:#1c2b21}
+.institutional-video__poster{z-index:2;object-fit:contain;background:#1c2b21}
+.institutional-video__media.is-playing .institutional-video__poster{opacity:0;visibility:hidden}
+.institutional-video__shade{z-index:2}
+.institutional-video__content{z-index:3}
+
+.welcome{position:relative;height:100svh;min-height:100svh;isolation:isolate;overflow:hidden;background:#1b2c22}
+.welcome::after{content:"";position:absolute;z-index:4;left:0;right:0;bottom:-1px;height:19svh;background:linear-gradient(transparent,#e6e3d8);pointer-events:none;opacity:.52}
+.welcome-inner{position:relative!important;z-index:3;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;width:100%;height:100svh;min-height:0!important;padding:2rem var(--gutter)!important;text-align:center;gap:clamp(.8rem,2vh,2rem)}
+.welcome-inner>p:first-of-type{font:400 clamp(.8rem,1.25vw,1rem)/1.4 var(--font-body);letter-spacing:.19em;text-transform:uppercase;margin:0}
+.welcome h2{font-size:clamp(4.8rem,15vw,13rem);line-height:.85;letter-spacing:-.065em;margin:0}
+.welcome-line{font-size:clamp(1.5rem,3vw,3rem);max-width:25ch;margin:0}
+.welcome-detail{max-width:36ch;font-size:clamp(.75rem,1vw,.95rem);line-height:1.5;color:#d7dfce;margin:0}
+.welcome-cloud{position:absolute;inset:-8% -15%;pointer-events:none;z-index:1;opacity:.8;will-change:transform,opacity;background:radial-gradient(ellipse 38% 20% at 20% 47%,#c5d1bc6e,transparent 80%),radial-gradient(ellipse 42% 24% at 73% 37%,#d7e0cc55,transparent 83%),radial-gradient(ellipse 55% 18% at 52% 75%,#95ae9a67,transparent 82%)}
+.welcome-cloud--back{opacity:.47;animation:cloud-drift-a 24s ease-in-out infinite alternate}
+.welcome-cloud--front{z-index:2;opacity:.62;transform:translate3d(0,0,0);animation:cloud-drift-b 31s ease-in-out infinite alternate}
+@keyframes cloud-drift-a{to{transform:translate3d(-4%,2%,0);opacity:.72}}
+@keyframes cloud-drift-b{to{transform:translate3d(5%,-2%,0);opacity:.39}}
+#land{position:relative;z-index:1}
+
+.land-profile{grid-template-columns:minmax(170px,26%) minmax(0,1fr)!important;align-items:stretch!important;min-height:0;gap:clamp(1rem,3vw,3rem);padding-top:0}
+.land-profile>div:first-child,.land-profile .profile-visual{height:clamp(190px,21vw,260px);min-height:0;align-self:stretch}
+.land-profile>div:first-child{display:flex;flex-direction:column;justify-content:space-between;padding:1.4rem 0;border-top:1px solid #536f59;border-bottom:1px solid #536f59}
+.land-profile>div:first-child strong{margin:0;font-size:clamp(4.2rem,7vw,8rem)}
+.land-profile .profile-visual{border-top:1px solid #536f59;border-bottom:1px solid #536f59}
+.profile-visual svg{display:block;height:100%}
+.land-map .map-contour path{stroke:#e3e2c9;stroke-width:1.2;opacity:.68}
+.land-map .map-contour path:nth-child(3n){stroke:#193e30;stroke-width:3.3;opacity:.75}
+.land-map .map-contour path:nth-child(3n + 1){stroke:#f4edcd;stroke-width:2;opacity:.95}
+.land-map .park-fill{filter:drop-shadow(0 18px 12px #1736298c)!important}
+.map-foliage use:nth-child(3n){opacity:.7;transform-box:fill-box;transform-origin:center}
+.river-foam{stroke-width:3.5;filter:drop-shadow(0 0 6px #e1f4e4)}
+
+.light-fixed{overflow:hidden}
+.biolights{z-index:1;inset:0;contain:layout paint;min-height:100%;pointer-events:none}
+.light-art{z-index:2!important;background:#22372d}
+.light-heading,.light-active{z-index:3!important}
+.light-rail{z-index:4!important}
+.light-art .ambient-loop,.light-art .ambient-loop video,.light-art .ambient-loop img{width:100%;height:100%}
+.light-art .ambient-loop{position:absolute;inset:0}
+
+.chapter-gate{background:#1c2b21}
+.chapter-gate::before{display:none}
+.wave-field{position:absolute;inset:-12% -5%;will-change:transform}
+.wave-field svg{display:block;width:110%;height:125%;overflow:visible}
+.wave-field path{fill:none;stroke:#d4dac4;stroke-width:2.4;opacity:.36;stroke-linecap:round;transform-box:fill-box;transform-origin:50% 100%;animation:wave-breathe 5.4s ease-in-out infinite alternate}
+.wave-field path:nth-child(2){stroke-width:1.2;animation-delay:-1.2s;opacity:.48}
+.wave-field path:nth-child(3){stroke-width:3.8;animation-delay:-2.2s;opacity:.32}
+.wave-field path:nth-child(4){stroke-width:1.4;animation-delay:-3.3s;opacity:.44}
+.wave-field path:nth-child(5){stroke-width:4.8;animation-delay:-4s;opacity:.28}
+@keyframes wave-breathe{to{transform:translate3d(0,-9px,0) scale(1.025,.96);opacity:.68}}
+
+.element-cycle{left:calc(100% - clamp(120px,13vw,180px) - clamp(2.5rem,12vw,15rem))!important;right:auto;width:clamp(120px,13vw,180px);align-items:center}
+.element-cycle svg{width:100%;height:auto;max-height:180px}
+.element-cycle span{font-size:.75rem;margin-top:.5rem}
+.spa-image img{object-fit:cover;object-position:center}
+
+@media(max-width:800px){
+  .institutional-video__media{padding:0!important;display:grid;place-items:center}
+  .institutional-video__media video{width:100%;height:auto;max-height:48svh;aspect-ratio:16/7;object-fit:contain;box-shadow:none}
+  .institutional-video__poster{width:100%;height:auto;max-height:48svh;aspect-ratio:16/7;top:50%;transform:translateY(-50%)}
+  .land-profile{grid-template-columns:minmax(120px,38%) minmax(0,1fr)!important;gap:.7rem}
+  .land-profile>div:first-child,.land-profile .profile-visual{height:190px}
+  .land-profile>div:first-child strong{font-size:clamp(3.4rem,9vw,5.5rem)}
+  .element-cycle{left:calc(100% - clamp(95px,18vw,140px) - clamp(1rem,7vw,3rem))!important;right:auto;width:clamp(95px,18vw,140px)}
+  .element-cycle svg{width:100%}
+  .welcome h2{font-size:clamp(4rem,17vw,8rem)}
+}
+@media(max-width:600px){.element-cycle{left:calc(95% - 105px)!important;right:auto;width:105px;justify-content:flex-end;padding-bottom:23svh}.welcome-detail{max-width:30ch}.chapter-gate{height:180px}}
+@media(prefers-reduced-motion:reduce){.welcome-cloud,.wave-field path{animation:none!important;will-change:auto}.welcome-cloud--front{opacity:.38}.welcome-cloud--back{opacity:.3}}

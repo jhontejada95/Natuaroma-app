@@ -1,0 +1,16 @@
+---
+// Isotipo v1 (Stitch: cresta andina esculpida) + arco (concepto de ChatGPT).
+// Al llegar la identidad v2, se reemplazan estos trazos y nada más.
+interface Props { size?: number; arc?: boolean; class?: string; title?: string }
+const { size = 40, arc = true, class: cls = '', title } = Astro.props;
+---
+<svg class={`isotipo ${cls}`} viewBox="0 0 160 100" width={size} height={size * 0.625} fill="none"
+  role={title ? 'img' : undefined} aria-hidden={title ? undefined : 'true'} aria-label={title}>
+  {arc && <path class="isotipo__arc" d="M12 86 A68 68 0 0 1 148 86" stroke="currentColor" stroke-width="1.6" opacity="0.55" pathLength="1" />}
+  <g fill="currentColor">
+    <path d="M14 82 C24 64, 34 46, 46 37 C52 32.5, 58 34, 62 39 C66 44, 63 50, 56 53 C46 57, 36 67, 26 82 Z"/>
+    <path d="M33 82 C44 66, 54 57, 65 53 C73 50, 76 42, 71 35 L64 26 C70 17, 76 13, 81 13 C86 13, 91 18, 97 29 C100 35, 96 42, 89 46 C77 53, 66 64, 55 82 Z"/>
+    <path d="M62 82 C72 65, 84 53, 97 46 C105 42, 108 35, 105 29 C110 26, 116 28, 122 36 C126 42, 124 49, 117 53 C106 59, 97 68, 90 82 Z"/>
+    <path d="M97 82 C104 69, 112 60, 123 55 C129 52, 134 55, 139 63 L147 77 C149 80, 147 82, 143 82 Z"/>
+  </g>
+</svg>

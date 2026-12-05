@@ -37,29 +37,29 @@ export default async function ContenidoDetailPage({
     <div className="max-w-3xl mx-auto px-6 py-10 space-y-8">
       <Link
         href="/wellness/biblioteca"
-        className="inline-flex items-center gap-2 text-foreground/50 hover:text-primary transition-colors text-sm"
+        className="inline-flex items-center gap-2 text-[#284036] hover:text-[#0F2D23] transition-colors text-sm font-medium"
       >
-        <ArrowLeft size={16} />
+        <ArrowLeft size={16} aria-hidden="true" />
         Volver a la biblioteca
       </Link>
 
       {/* Header */}
       <div className="space-y-4">
         <div className="flex items-center gap-3">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-primary-fixed text-primary">
-            <Icon size={12} />
+          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#DDE8DE] text-[#0F2D23]">
+            <Icon size={12} aria-hidden="true" />
             {cfg.label}
           </span>
           {item.duration_minutes && (
-            <span className="flex items-center gap-1 text-sm text-foreground/40">
-              <Clock size={13} />
+            <span className="balaria-tabular flex items-center gap-1 text-sm text-[#284036]">
+              <Clock size={13} aria-hidden="true" />
               {item.duration_minutes} minutos
             </span>
           )}
         </div>
-        <h1 className="text-3xl font-display font-bold text-primary leading-tight">{item.title}</h1>
+        <h1 className="text-3xl font-display font-medium text-[#0F2D23] leading-tight">{item.title}</h1>
         {item.description && (
-          <p className="text-foreground/60 text-lg leading-relaxed">{item.description}</p>
+          <p className="text-[#284036] text-lg leading-relaxed">{item.description}</p>
         )}
       </div>
 
@@ -108,7 +108,7 @@ export default async function ContenidoDetailPage({
       {item.tags && item.tags.length > 0 && (
         <div className="flex flex-wrap gap-2">
           {item.tags.map((tag: string) => (
-            <span key={tag} className="px-3 py-1 bg-surface-dim text-foreground/50 rounded-full text-xs">
+            <span key={tag} className="px-3 py-1 bg-[#EFE8DC] text-[#0F2D23] rounded-full text-xs font-medium">
               {tag}
             </span>
           ))}

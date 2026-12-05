@@ -15,11 +15,11 @@ export function ResetPasswordForm({
   const [showConfirm, setShowConfirm] = useState(false)
 
   return (
-    <div className="balaria-dark min-h-screen bg-[#0F2D23] text-[#F6F3EA] flex items-center justify-center px-6 py-12">
-      <div className="max-w-md w-full space-y-8">
+    <div className="balaria-dark flex min-h-[calc(100svh-8rem)] items-center justify-center bg-[#0F2D23] px-6 py-12 text-[#F6F3EA]">
+      <div className="w-full max-w-md space-y-8">
 
-        <div className="text-center space-y-3">
-          <div className="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mx-auto">
+        <div className="space-y-3 text-center">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white/10">
             <Image
               src="/balaria/logos/isotipo-negativo.svg"
               alt=""
@@ -29,41 +29,42 @@ export function ResetPasswordForm({
               className="h-8 w-auto"
             />
           </div>
-          <h1 className="text-4xl font-display font-medium text-[#F6F3EA]">{APP_NAME}</h1>
+          <h1 className="font-display text-4xl font-medium text-[#F6F3EA]">{APP_NAME}</h1>
           <p className="text-[#DDE8DE]">Crear nueva contraseña</p>
         </div>
 
-        <div className="bg-white/5 rounded-3xl border border-white/15 p-8 space-y-5">
+        <div className="space-y-5 rounded-3xl border border-[#DDE8DE]/18 bg-[#16382C] p-8">
           <div className="space-y-1">
-            <h2 className="text-surface font-semibold text-base">Nueva contraseña</h2>
-            <p className="text-surface/50 text-sm">Elige una contraseña segura de al menos 8 caracteres.</p>
+            <h2 className="text-base font-semibold text-[#F6F3EA]">Nueva contraseña</h2>
+            <p className="text-sm text-[#DDE8DE]">Elige una contraseña segura de al menos 8 caracteres.</p>
           </div>
 
           {error && (
-            <div className="bg-error/20 border border-error/30 text-surface rounded-xl p-3 text-sm text-center">
+            <div className="rounded-2xl border border-[#F2B8B5]/40 bg-[#601410]/70 p-3 text-center text-sm text-[#F6F3EA]">
               {error}
             </div>
           )}
 
           <form action={updateWellnessPassword} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-surface/70 mb-2">
+              <label htmlFor="reset-password" className="mb-2 block text-sm font-medium text-[#DDE8DE]">
                 Nueva contraseña
               </label>
               <div className="relative">
                 <input
+                  id="reset-password"
                   type={showPassword ? 'text' : 'password'}
                   name="password"
                   required
                   minLength={8}
                   placeholder="Mínimo 8 caracteres"
-                  className="w-full px-4 py-3 pr-12 bg-white/10 border border-white/20 rounded-xl text-surface placeholder:text-surface/30 focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20 transition-colors"
+                  className="w-full rounded-2xl border border-[#DDE8DE]/28 bg-[#0F2D23] px-4 py-3 pr-12 text-[#F6F3EA] placeholder:text-[#A9C2AD] transition-colors focus:border-[#E7D7C6] focus:outline-none focus:ring-2 focus:ring-[#E7D7C6]/30"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-surface/40 hover:text-surface/70 transition-colors p-1"
-                  tabIndex={-1}
+                  aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#DDE8DE] transition-colors hover:text-[#F6F3EA]"
                 >
                   {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
@@ -71,23 +72,24 @@ export function ResetPasswordForm({
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-surface/70 mb-2">
+              <label htmlFor="reset-password-confirm" className="mb-2 block text-sm font-medium text-[#DDE8DE]">
                 Confirmar contraseña
               </label>
               <div className="relative">
                 <input
+                  id="reset-password-confirm"
                   type={showConfirm ? 'text' : 'password'}
                   name="password_confirm"
                   required
                   minLength={8}
                   placeholder="Repite la contraseña"
-                  className="w-full px-4 py-3 pr-12 bg-white/10 border border-white/20 rounded-xl text-surface placeholder:text-surface/30 focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20 transition-colors"
+                  className="w-full rounded-2xl border border-[#DDE8DE]/28 bg-[#0F2D23] px-4 py-3 pr-12 text-[#F6F3EA] placeholder:text-[#A9C2AD] transition-colors focus:border-[#E7D7C6] focus:outline-none focus:ring-2 focus:ring-[#E7D7C6]/30"
                 />
                 <button
                   type="button"
                   onClick={() => setShowConfirm(!showConfirm)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-surface/40 hover:text-surface/70 transition-colors p-1"
-                  tabIndex={-1}
+                  aria-label={showConfirm ? 'Ocultar confirmación de contraseña' : 'Mostrar confirmación de contraseña'}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#DDE8DE] transition-colors hover:text-[#F6F3EA]"
                 >
                   {showConfirm ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
@@ -96,7 +98,7 @@ export function ResetPasswordForm({
 
             <button
               type="submit"
-              className="w-full bg-accent text-primary font-semibold py-3 px-6 rounded-xl hover:bg-accent/90 transition-colors"
+              className="w-full rounded-2xl bg-[#E7D7C6] px-6 py-3 font-semibold text-[#0F2D23] transition-colors hover:bg-[#F6F3EA]"
             >
               Guardar nueva contraseña
             </button>

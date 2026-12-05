@@ -1,0 +1,14 @@
+---
+const { lang } = Astro.props;
+const es = lang === 'es';
+---
+<div class="preloader" data-preloader role="status" aria-live="polite" aria-label={es ? 'Cargando NUBARIA' : 'Loading NUBARIA'}>
+  <div class="preloader__horizon" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="preloader__center">
+    <svg class="preloader__mark" viewBox="0 0 180 112" fill="none" aria-hidden="true"><path d="M4 101 C32 95 44 62 67 69 C82 72 83 45 101 38 C123 28 132 79 176 94"/><path d="M18 106 C51 91 63 86 78 90 C105 95 110 62 131 70 C151 76 158 91 176 99"/></svg>
+    <p class="preloader__wordmark">NUBARIA</p>
+    <p class="preloader__byline">at PANABI</p>
+  </div>
+  <div class="preloader__bottom"><span>{es ? 'Preparando el paisaje' : 'Preparing the landscape'}</span><span class="preloader__percent" data-preloader-percent aria-hidden="true">0%</span></div>
+  <div class="preloader__rule" aria-hidden="true"><span data-preloader-rule></span></div>
+</div>

@@ -1,0 +1,8 @@
+---
+const { id, eager = false, label = '' } = Astro.props;
+const base = `/media/video/${id}`;
+---
+<div class="ambient-loop" data-ambient-loop>
+  <img class="ambient-loop__poster" src={`${base}-poster.jpg`} alt="" aria-hidden="true" width="1600" height="700" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" />
+  <video muted playsinline loop preload="none" aria-label={label} data-webm={`${base}.webm`} data-mp4={`${base}.mp4`} data-mobile-webm={`${base}-mobile.webm`} data-mobile-mp4={`${base}-mobile.mp4`}></video>
+</div>

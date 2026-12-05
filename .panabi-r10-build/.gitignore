@@ -1,0 +1,11 @@
+# Dependencias y builds (nunca al repo)
+node_modules/
+dist/
+.astro/
+
+# Medios pesados: viven en Drive (G:\Mi unidad\XCALA LABS\05-proyectos\PANABI). Solo el manifiesto va a git.
+public/media/**
+!public/media/media-manifest.json
+_originales-spa/
+
+.vercel

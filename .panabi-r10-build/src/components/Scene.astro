@@ -1,0 +1,23 @@
+---
+import { ridge, wave, fern } from '../lib/svg';
+const { variant = 'hero', className = '' } = Astro.props;
+const botanical = fern(690, 510, 245, 31);
+---
+<svg class={`scene scene--${variant} ${className}`} viewBox="0 0 1000 650" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Conceptual line illustration of the Andean hillside">
+  <defs>
+    <linearGradient id={`sky-${variant}`} x2="0" y2="1"><stop stop-color="var(--scene-sky, #d9d6cc)"/><stop offset="1" stop-color="var(--scene-haze, #eae5d9)"/></linearGradient>
+    <pattern id={`grain-${variant}`} width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="1" cy="2" r=".5" fill="#354735" opacity=".23"/></pattern>
+  </defs>
+  <rect width="1000" height="650" fill={`url(#sky-${variant})`}/>
+  <circle class="scene-sun" cx="706" cy="185" r="83" fill="var(--scene-sun, #f1e5ca)" opacity=".84"/>
+  <path class="ridge ridge--far" d={ridge({ seed: 8, width: 1000, height: 650, base: 365, amp: 78, scale: 2.2, steps: 44 })} fill="var(--scene-far, #aeb6a7)"/>
+  <path class="scene-fog scene-fog--far" d="M-60 354 C210 318 378 393 570 352 S861 325 1060 354 L1060 426 L-60 426Z" fill="var(--scene-haze, #eae5d9)" opacity=".16"/>
+  <path class="ridge ridge--mid" d={ridge({ seed: 17, width: 1000, height: 650, base: 440, amp: 92, scale: 2.7, steps: 44, tilt: -38 })} fill="var(--scene-mid, #718374)"/>
+  <path class="scene-fog scene-fog--near" d="M-60 450 C145 414 370 485 570 443 S873 417 1060 458 L1060 512 L-60 512Z" fill="var(--scene-haze, #eae5d9)" opacity=".13"/>
+  <path class="ridge ridge--near" d={ridge({ seed: 28, width: 1000, height: 650, base: 560, amp: 98, scale: 2.4, steps: 44, tilt: 38 })} fill="var(--scene-near, #354d3b)"/>
+  <g fill="none" stroke="var(--scene-lines, #d9d6c6)" opacity=".38" stroke-width="1">
+    {Array.from({ length: 17 }, (_, i) => <path d={wave({ seed: 9 + i, x0: -20, x1: 1020, y: 430 + i * 15, amp: 10, scale: 2.6 })}/>)}
+  </g>
+  <g class="scene-fern" fill="none" stroke="var(--scene-fern, #c9d5bb)" stroke-width="1.2" opacity=".65">{botanical.map((d) => <path d={d}/>)}</g>
+  <rect width="1000" height="650" fill={`url(#grain-${variant})`} opacity=".25"/>
+</svg>

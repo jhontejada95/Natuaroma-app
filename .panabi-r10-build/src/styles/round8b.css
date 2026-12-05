@@ -1,0 +1,27 @@
+/* Ronda 8b: bienvenida, niebla y pelicula en un marco lleno. */
+.welcome-inner{box-sizing:border-box;max-width:none!important;margin-inline:auto!important;padding:2rem var(--gutter)!important}
+.welcome-inner>p:first-of-type{width:100%;align-self:center!important;text-align:center!important;grid-column:auto!important}
+.welcome-inner>h2,.welcome-inner>.welcome-line,.welcome-inner>.welcome-detail{align-self:center;text-align:center}
+.welcome-cloud{inset:-15% -25%;background:
+  radial-gradient(ellipse 28% 19% at 20% 39%,#dbe4d5b8 0%,#bacbb780 45%,transparent 82%),
+  radial-gradient(ellipse 32% 22% at 79% 49%,#e4e9d9a6 0%,#b5c9ba70 48%,transparent 82%),
+  radial-gradient(ellipse 42% 18% at 48% 70%,#c8d8c2a0 0%,#95b29a78 49%,transparent 85%);
+  filter:blur(16px);will-change:transform,opacity}
+.welcome-cloud--back{opacity:.72;animation:cloud-drift-a 28s ease-in-out infinite alternate}
+.welcome-cloud--front{z-index:4;opacity:.57;mix-blend-mode:screen;animation:cloud-drift-b 35s ease-in-out infinite alternate}
+.welcome-inner{z-index:3}
+.welcome-cloud--front{pointer-events:none}
+.institutional-video{min-height:100svh}
+.institutional-video__media{inset:5svh 0;overflow:hidden;background:#1c2b21}
+.institutional-video__media video,.institutional-video__poster{width:100%;height:100%;max-height:none;object-fit:cover;object-position:50% 50%;background:transparent}
+.institutional-video__poster{inset:0;transform:none}
+.institutional-video__shade{background:linear-gradient(0deg,#0c1d17e8 0%,#0c1d179e 22%,#0c1d172e 55%,#0c1d1714 100%)}
+.institutional-video__content{padding-bottom:clamp(7rem,15vh,10rem);text-shadow:0 2px 14px #08160dc0}
+.spa-image{background:transparent}
+@media(max-width:800px){
+  .institutional-video__media{inset:15svh 0 22svh;display:block;padding:0!important;background:#1c2b21!important}
+  .institutional-video__media video,.institutional-video__poster{width:100%;height:100%;max-height:none;aspect-ratio:auto;object-fit:cover;object-position:50% 50%;box-shadow:none;top:0;transform:none}
+  .institutional-video__content{padding-bottom:calc(var(--bar-h) + 4rem)}
+  .welcome-cloud{filter:blur(12px)}
+}
+@media(prefers-reduced-motion:reduce){.welcome-cloud--back,.welcome-cloud--front{animation:none!important;will-change:auto}.welcome-cloud--back{opacity:.5}.welcome-cloud--front{opacity:.38}}

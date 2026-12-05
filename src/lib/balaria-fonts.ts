@@ -1,15 +1,17 @@
-import { Cormorant_Garamond, Inter } from 'next/font/google'
+import localFont from 'next/font/local'
 
-export const balariaEditorial = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  style: ['normal', 'italic'],
+export const balariaEditorial = localFont({
+  src: [
+    { path: '../fonts/CormorantGaramond.ttf', weight: '100 900', style: 'normal' },
+    { path: '../fonts/CormorantGaramond-Italic.ttf', weight: '100 900', style: 'italic' },
+  ],
   variable: '--font-balaria-editorial',
   display: 'swap',
 })
 
-export const balariaBody = Inter({
-  subsets: ['latin'],
+export const balariaBody = localFont({
+  src: '../fonts/Inter.ttf',
+  weight: '100 900',
   variable: '--font-balaria-body',
   display: 'swap',
 })
