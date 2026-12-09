@@ -8,7 +8,6 @@ const FOTOS = [
   { src: '/catalogo/finca/reserva-024.webp', alt: 'Bromelia de frutos rojos junto a un tronco' },
   { src: '/catalogo/finca/reserva-035.webp', alt: 'Visitante fotografiando la biodiversidad de la reserva' },
   { src: '/catalogo/finca/reserva-044.webp', alt: 'Hierba silvestre entre los dedos' },
-  { src: '/catalogo/finca/reserva-046.webp', alt: 'Planta aromática de monte recién recogida' },
   { src: '/catalogo/finca/reserva-050.webp', alt: 'Recorrido por el sendero de la reserva entre flores moradas' },
   { src: '/catalogo/finca/reserva-064.webp', alt: 'Pequeña flor amarilla silvestre' },
   { src: '/catalogo/finca/reserva-091.webp', alt: 'Mano recogiendo un brote de monte' },
