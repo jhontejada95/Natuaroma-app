@@ -42,13 +42,14 @@ export default async function CheckoutFailurePage({
           </a>
         </div>
 
-        <p className="text-sm text-foreground/50">
-          {fromWellness ? (
-            <a href="/wellness" className="underline hover:text-primary">Volver a mi espacio en Balaria</a>
-          ) : (
-            <>¿Venías de Balaria? <a href="/wellness" className="underline hover:text-primary">Volver a mi espacio</a></>
-          )}
-        </p>
+        <div>
+          <a
+            href="/wellness"
+            className="inline-flex items-center justify-center py-3 px-8 border-2 border-primary rounded-xl text-primary font-semibold hover:bg-primary hover:text-surface transition-colors"
+          >
+            {fromWellness ? 'Volver a mi espacio en Balaria' : '¿Venías de Balaria? Volver a mi espacio'}
+          </a>
+        </div>
       </div>
     </div>
   )

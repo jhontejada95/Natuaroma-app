@@ -55,3 +55,34 @@ export async function saveProductRituals(productId: string, rituals: RitualInput
     }
   }
 }
+
+export const MAX_DESTACADOS = 6
+
+/**
+ * Reglas de destacados: máximo 6 y un orden distinto para cada uno.
+ * Si no se cumplen, se rechaza el guardado con un mensaje claro (en vez de perder productos en silencio).
+ */
+export async function validarDestacados(
+  productId: string | null,
+  catalogo: { visible_catalogo: boolean; catalogo_destacado: boolean; catalogo_orden: number }
+) {
+  if (!catalogo.visible_catalogo || !catalogo.catalogo_destacado) return
+  const db = createAdminClient()
+  let query = db.from('products').select('id, name, catalogo_orden').eq('visible_catalogo', true).eq('catalogo_destacado', true)
+  if (productId) query = query.neq('id', productId)
+  const { data, error } = await query
+  if (error) throw error
+  const otros = data ?? []
+  if (otros.length >= MAX_DESTACADOS) {
+    throw new Error(
+      `Ya hay ${MAX_DESTACADOS} productos destacados (${otros.map((p) => p.name).join(', ')}). Quita la marca "Destacado" a uno de ellos antes de destacar este.`
+    )
+  }
+  if (catalogo.catalogo_orden < 1 || catalogo.catalogo_orden > MAX_DESTACADOS) {
+    throw new Error(`Para un producto destacado el orden debe estar entre 1 y ${MAX_DESTACADOS}.`)
+  }
+  const choque = otros.find((p) => p.catalogo_orden === catalogo.catalogo_orden)
+  if (choque) {
+    throw new Error(`El orden ${catalogo.catalogo_orden} ya lo usa "${choque.name}". Elige otro número libre o cambia primero ese producto.`)
+  }
+}

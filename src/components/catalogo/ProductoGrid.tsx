@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import type { CatalogoProducto } from '@/lib/catalogo.types'
+import { Reveal } from './Reveal'
 
 type ProductoGridProps = {
   productos: CatalogoProducto[]
@@ -25,7 +26,7 @@ export function ProductoGrid({ productos }: ProductoGridProps) {
             id="catalogo-otros-title"
             className="mt-0.5 font-display text-[1.45rem] font-normal leading-tight text-primary sm:text-[1.95rem]"
           >
-            Otros aromas de la <em className="italic">colección</em>
+            Más de la <em className="italic">colección</em>
           </h2>
         </div>
 
@@ -43,9 +44,9 @@ export function ProductoGrid({ productos }: ProductoGridProps) {
         {productos.map((producto) => {
           const hasPrice = producto.precio > 0
           return (
+            <Reveal key={producto.id} delay={(productos.indexOf(producto) % 5) * 70}>
             <article
-              key={producto.id}
-              className="cat-card group flex flex-col overflow-hidden rounded-xl border border-outline-variant/80 bg-surface"
+              className="cat-card group flex h-full flex-col overflow-hidden rounded-xl border border-outline-variant/80 bg-surface"
             >
               <Link
                 href={`/tienda/${producto.slug}`}
@@ -82,17 +83,18 @@ export function ProductoGrid({ productos }: ProductoGridProps) {
                 </div>
               </Link>
             </article>
+            </Reveal>
           )
         })}
       </div>
 
-      <div className="mt-6 flex justify-center sm:hidden">
+      <div className="mt-7 flex justify-center">
         <Link
           href="/tienda"
-          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-container"
+          className="cat-cta group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-7 py-3 text-sm font-semibold text-white shadow-[0_10px_26px_rgba(34,52,38,0.25)] transition-all hover:bg-primary-container hover:shadow-[0_14px_32px_rgba(34,52,38,0.3)] sm:w-auto"
         >
           Explorar toda la tienda
-          <ArrowRight size={15} aria-hidden="true" />
+          <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-1 motion-reduce:transform-none" />
         </Link>
       </div>
     </section>

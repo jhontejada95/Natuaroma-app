@@ -12,8 +12,8 @@ const readCatalogo = unstable_cache(async (): Promise<CatalogoData> => {
     { auth: { persistSession: false, autoRefreshToken: false } }
   )
   const { data: products, error } = await db.from('products')
-    .select('id, slug, name, price, images, short_description, usage, uso_detallado, catalogo_destacado, catalogo_orden')
-    .eq('status', 'active').eq('visible_catalogo', true)
+    .select('id, slug, name, price, images, short_description, usage, uso_detallado, catalogo_destacado, catalogo_orden, visible_catalogo')
+    .eq('status', 'active').or('visible_catalogo.eq.true,visible_natuaroma.eq.true')
     .order('catalogo_orden', { ascending: true }).order('name', { ascending: true })
   if (error) throw error
   const ids = (products ?? []).map((p) => p.id)
@@ -60,7 +60,7 @@ const readCatalogo = unstable_cache(async (): Promise<CatalogoData> => {
               texto: balariaBySlug.get(p.slug)!.rituales[0].pasos.join('\n'),
             } }
           : {}),
-      destacado: Boolean(p.catalogo_destacado),
+      destacado: Boolean(p.catalogo_destacado && p.visible_catalogo),
     }
     if (item.destacado) destacados.push(item)
     else otros.push(item)

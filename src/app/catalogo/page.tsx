@@ -5,6 +5,7 @@ import { buildPageMetadata } from '@/lib/seo'
 import { getCatalogo } from '@/lib/catalogo'
 import { getCatalogoMock } from '@/lib/catalogo.mock'
 import type { CatalogoData } from '@/lib/catalogo.types'
+import { CatalogoAmbiente } from '@/components/catalogo/CatalogoAmbiente'
 import { CatalogoHero } from '@/components/catalogo/CatalogoHero'
 import { DestacadosShowcase } from '@/components/catalogo/DestacadosShowcase'
 import { ProductoGrid } from '@/components/catalogo/ProductoGrid'
@@ -59,9 +60,12 @@ function SectionDivider() {
 export default async function CatalogoPage() {
   const { destacados, otros } = await cargarCatalogo()
   const destacadosVisibles = destacados.slice(0, 6)
+  // Si por error hubiera más de 6 destacados, los sobrantes no se pierden: pasan a la colección
+  const coleccion = [...destacados.slice(6), ...otros]
 
   return (
     <main className="cat-page min-h-screen overflow-x-hidden">
+      <CatalogoAmbiente />
       {/* Franja compacta superior: marca + origen */}
       <CatalogoHero />
 
@@ -88,7 +92,7 @@ export default async function CatalogoPage() {
       <SectionDivider />
 
       {/* Resto de la colección compacto */}
-      <ProductoGrid productos={otros} />
+      <ProductoGrid productos={coleccion} />
 
       <SectionDivider />
 

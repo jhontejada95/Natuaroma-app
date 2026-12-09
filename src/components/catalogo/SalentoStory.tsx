@@ -1,20 +1,36 @@
 import Image from 'next/image'
+import { CountUp } from './CountUp'
+import { Reveal } from './Reveal'
 
-const storyPillars = [
+// Fotos reales de la reserva PANABÍ (Salento, Quindío)
+const FOTOS = [
+  { src: '/catalogo/finca/palma-de-cera-reserva.webp', alt: 'Palma de cera sobre el bosque de la reserva PANABÍ' },
+  { src: '/catalogo/finca/orquidea.webp', alt: 'Orquídea silvestre de la reserva' },
+  { src: '/catalogo/finca/hierba-manos.webp', alt: 'Manos recogiendo una planta aromática' },
+  { src: '/catalogo/finca/bromelia-roja.webp', alt: 'Bromelia roja en el bosque' },
+  { src: '/catalogo/finca/musgo-helecho.webp', alt: 'Musgo y helechos sobre un tronco' },
+  { src: '/catalogo/finca/bosque-niebla.webp', alt: 'Bosque andino entre la niebla' },
+]
+
+const STATS = [
+  { to: 20, suffix: '', etiqueta: 'hectáreas de reserva' },
+  { to: 190, suffix: '', etiqueta: 'árboles majestuosos' },
+  { to: 30, prefix: '+', suffix: '', etiqueta: 'años destilando al vapor' },
+  { to: 2017, suffix: '', etiqueta: 'Negocio Verde registrado' },
+]
+
+const PILARES = [
   {
     titulo: 'La montaña y los cultivos',
-    texto:
-      'Crecemos rodeados de cafetales en terraza, niebla andina y palmas de cera. Cada planta se cosecha respetando los ritmos del clima en la cordillera del Quindío.',
+    texto: 'Cafetales en terraza, niebla andina y palmas de cera. Cada planta se cosecha respetando los ritmos del clima en la cordillera del Quindío.',
   },
   {
     titulo: 'El laboratorio al vapor',
-    texto:
-      'En la Finca San Pedro, vereda San Juan de Salento, destilamos al vapor desde 1991 sin solventes químicos para conservar el perfil limpio de cada hoja y flor.',
+    texto: 'En la Finca San Pedro, vereda San Juan de Salento, destilamos al vapor sin solventes químicos para conservar el perfil limpio de cada hoja y flor.',
   },
   {
     titulo: 'Paisaje Cultural Cafetero',
-    texto:
-      'Nuestra casa de balcón en madera y nuestros oficios son parte viva de este territorio. Al terminar cada lote, la biomasa vegetal regresa a la tierra.',
+    texto: 'Esta tierra empezó como finca cafetera. Hoy cuidamos el bosque y el agua, y al terminar cada lote la biomasa vegetal regresa al suelo.',
   },
 ]
 
@@ -23,99 +39,76 @@ export function SalentoStory() {
     <section
       id="origen"
       aria-labelledby="catalogo-salento-title"
-      className="mx-auto max-w-5xl scroll-mt-20 px-4 py-10 sm:px-6 sm:py-14"
+      className="cat-story relative scroll-mt-16 overflow-hidden text-[#f3efe4]"
     >
-      <div className="relative overflow-hidden rounded-3xl border border-outline-variant/80 bg-[#f2efe7] p-5 sm:p-9">
-        {/* Rama de romero decorativa */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-3 top-4 h-36 w-24 opacity-20 sm:h-44 sm:w-28"
-        >
-          <Image
-            src="/catalogo/ass/planta-romero.svg"
-            alt=""
-            width={120}
-            height={200}
-            unoptimized
-            className="h-full w-full object-contain"
-          />
-        </div>
+      {/* Fondo: montaña con niebla y palmas, muy suaves */}
+      <div aria-hidden="true" className="cat-story-bg">
+        <Image src="/catalogo/ass/montana-cafetera-neblina.svg" alt="" width={900} height={360} unoptimized className="cat-story-mont" />
+        <Image src="/catalogo/ass/palma-de-cera.svg" alt="" width={220} height={520} unoptimized className="cat-story-palma cat-story-palma-a" />
+        <Image src="/catalogo/ass/palma-de-cera.svg" alt="" width={220} height={520} unoptimized className="cat-story-palma cat-story-palma-b" />
+      </div>
 
-        <div className="relative z-10 grid gap-6 md:grid-cols-[1.05fr_0.95fr] md:items-center">
-          <div>
-            <p className="font-display text-sm italic text-secondary">
-              Nuestro origen · Paisaje Cultural Cafetero
-            </p>
-            <h2
-              id="catalogo-salento-title"
-              className="mt-1.5 font-display text-[1.9rem] font-normal leading-[1.12] text-primary sm:text-[2.45rem]"
-            >
-              Hecho entre cafetales, laboratorios y <em className="italic">casas de balcón.</em>
-            </h2>
-            <p className="mt-3 text-[14.5px] leading-relaxed text-on-surface-variant sm:text-[15px]">
-              Lo que hoy tienes en tus manos nace en Salento, Quindío: más de tres décadas observando las plantas de nuestra montaña y transformándolas en aromas para el día a día.
-            </p>
-          </div>
+      <div className="relative z-10 mx-auto max-w-5xl px-4 pb-10 pt-12 sm:px-6 sm:pb-14 sm:pt-16">
+        <Reveal>
+          <p className="font-display text-sm italic text-[#fedf9e]">Nuestro origen · Paisaje Cultural Cafetero</p>
+          <h2 id="catalogo-salento-title" className="mt-1.5 max-w-2xl font-display text-[2rem] font-normal leading-[1.1] sm:text-[2.8rem]">
+            Hecho entre cafetales, laboratorios y <em className="italic text-[#fedf9e]">casas de balcón.</em>
+          </h2>
+          <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[#dfe6da]">
+            Lo que tienes en tus manos nace en Salento, Quindío, junto a PANABÍ: nuestra reserva ecológica de 20 hectáreas
+            donde orquídeas, árboles y agua trabajan en armonía.
+          </p>
+        </Reveal>
 
-          {/* Composición editorial de la casa típica de Salento */}
-          <figure className="m-0 overflow-hidden rounded-2xl border border-outline-variant/70 bg-background/85 p-3">
-            <Image
-              src="/catalogo/ass/casa-salento-balcon.svg"
-              alt="Ilustración de una casa cafetera típica de Salento con balcón en madera"
-              width={360}
-              height={260}
-              unoptimized
-              className="mx-auto h-auto w-full max-w-[320px]"
-            />
-            <figcaption className="mt-1 text-center text-xs text-on-surface-variant">
-              Salento, Quindío · Arquitectura y oficio campesino de montaña
-            </figcaption>
-          </figure>
-        </div>
+        {/* Cifras que suben al entrar en pantalla */}
+        <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {STATS.map((s, i) => (
+            <Reveal key={s.etiqueta} delay={i * 90}>
+              <div className="cat-stat rounded-2xl border border-white/15 bg-white/[0.06] p-4 backdrop-blur-sm">
+                <dt className="sr-only">{s.etiqueta}</dt>
+                <dd className="m-0">
+                  <span className="block font-display text-[2.1rem] leading-none text-[#fedf9e] sm:text-[2.6rem]">
+                    <CountUp to={s.to} prefix={s.prefix} suffix={s.suffix} />
+                  </span>
+                  <span className="mt-1.5 block text-xs leading-snug text-[#dfe6da]">{s.etiqueta}</span>
+                </dd>
+              </div>
+            </Reveal>
+          ))}
+        </dl>
+      </div>
 
-        {/* Tres pilares narrativos cortos para lectura rápida en móvil */}
-        <div className="relative z-10 mt-6 grid gap-3.5 sm:grid-cols-3">
-          {storyPillars.map((item) => (
-            <div
-              key={item.titulo}
-              className="rounded-2xl border border-outline-variant/70 bg-background/90 p-4"
-            >
-              <h3 className="font-display text-base font-semibold text-primary">
-                {item.titulo}
-              </h3>
-              <p className="mt-1.5 text-[13.5px] leading-relaxed text-on-surface-variant">
-                {item.texto}
-              </p>
-            </div>
+      {/* Franja de fotos reales de la reserva que se desliza sola (pausa al pasar el cursor) */}
+      <div className="cat-strip relative z-10" role="region" aria-label="Fotos de la reserva PANABÍ en Salento">
+        <ul className="cat-strip-track">
+          {[...FOTOS, ...FOTOS].map((f, i) => (
+            <li key={i} className="cat-strip-item" aria-hidden={i >= FOTOS.length ? true : undefined}>
+              <Image src={f.src} alt={i >= FOTOS.length ? '' : f.alt} width={560} height={245} loading="lazy" sizes="(max-width: 640px) 70vw, 380px" className="h-full w-full object-cover" />
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-5xl px-4 pb-14 pt-8 sm:px-6 sm:pb-20">
+        <div className="grid gap-3.5 sm:grid-cols-3">
+          {PILARES.map((item, i) => (
+            <Reveal key={item.titulo} delay={i * 110}>
+              <div className="cat-pilar h-full rounded-2xl border border-white/15 bg-white/[0.06] p-5 backdrop-blur-sm">
+                <h3 className="font-display text-lg text-[#fedf9e]">{item.titulo}</h3>
+                <p className="mt-2 text-[14px] leading-relaxed text-[#e6ebe1]">{item.texto}</p>
+              </div>
+            </Reveal>
           ))}
         </div>
 
-        {/* Banda ilustrativa inferior: terrazas de cafetal + sello PCC */}
-        <div className="relative z-10 mt-6 grid items-center gap-4 border-t border-outline-variant/70 pt-5 sm:grid-cols-[1fr_auto]">
-          <div className="overflow-hidden rounded-xl bg-background/70 p-2">
-            <Image
-              src="/catalogo/ass/cafetal-terrazas.svg"
-              alt="Terrazas de cafetal y cultivos en ladera del Quindío"
-              width={420}
-              height={220}
-              unoptimized
-              className="mx-auto h-28 w-full object-contain sm:h-32"
-            />
-          </div>
-          <div className="flex items-center justify-center gap-3 sm:flex-col sm:px-3">
-            <Image
-              src="/catalogo/ass/sello-salento-pcc.svg"
-              alt="Sello Salento, Quindío · Paisaje Cultural Cafetero"
-              width={86}
-              height={86}
-              unoptimized
-              className="h-20 w-20 shrink-0"
-            />
-            <p className="max-w-[20ch] text-xs leading-relaxed text-on-surface-variant sm:text-center">
-              Destilado en Salento, Quindío · Negocio Verde registrado desde 2017.
+        <Reveal delay={150}>
+          <div className="mt-8 flex flex-col items-center justify-center gap-3 text-center sm:flex-row sm:gap-5">
+            <Image src="/catalogo/ass/sello-salento-pcc.svg" alt="Sello Salento, Quindío · Paisaje Cultural Cafetero" width={86} height={86} unoptimized className="cat-sello h-20 w-20 shrink-0" />
+            <p className="max-w-[34ch] text-xs leading-relaxed text-[#cfd8ca] sm:text-left">
+              Destilado en Salento, Quindío. Negocio Verde registrado desde 2017. Fotografías de la reserva PANABÍ.
             </p>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   )

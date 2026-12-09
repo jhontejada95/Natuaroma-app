@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { createClient } from '@/lib/supabase/server'
 import { LayoutDashboard, Package, ShoppingCart, Leaf, LogOut, ShieldCheck, Newspaper, Tag } from 'lucide-react'
 import Link from 'next/link'
+import { AdminSessionGuard } from '@/components/admin/AdminSessionGuard'
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
@@ -19,7 +20,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
   return (
     <div className="flex h-screen bg-surface-dim font-sans text-foreground">
-      <aside className="w-64 bg-surface border-r border-outline-variant flex flex-col">
+      <aside className="w-64 shrink-0 bg-surface border-r border-outline-variant flex flex-col overflow-y-auto">
         <div className="h-20 flex items-center px-6 border-b border-outline-variant gap-2">
           <Leaf size={18} className="text-primary" />
           <span className="font-display font-bold text-xl text-primary italic">Natuaroma</span>
@@ -50,7 +51,11 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           </Link>
         </nav>
 
-        <div className="p-4 border-t border-outline-variant">
+        <div className="p-4 border-t border-outline-variant space-y-3">
+          <div className="px-4" title={user.email ?? ''}>
+            <p className="text-[11px] uppercase tracking-wide text-outline">Sesión iniciada como</p>
+            <p className="truncate text-sm font-medium text-primary">{user.email ?? 'Administrador'}</p>
+          </div>
           <form action="/auth/signout" method="POST">
             <button type="submit" className="flex items-center gap-3 px-4 py-3 w-full rounded-xl text-error hover:bg-error-container transition-colors font-medium text-left text-sm">
               <LogOut size={18} /> Cerrar sesión
@@ -58,7 +63,18 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           </form>
         </div>
       </aside>
-      <main className="flex-1 overflow-auto bg-background">{children}</main>
+      <main className="flex-1 overflow-auto bg-background">
+        <div className="sticky top-0 z-30 flex items-center justify-end gap-3 border-b border-outline-variant bg-background/90 px-6 py-2 text-sm backdrop-blur">
+          <span className="text-on-surface-variant">Administrador: <strong className="text-primary">{user.email ?? 'sin correo'}</strong></span>
+          <form action="/auth/signout" method="POST">
+            <button type="submit" className="inline-flex items-center gap-1.5 rounded-lg border border-outline-variant px-3 py-1.5 font-medium text-error hover:bg-error-container transition-colors">
+              <LogOut size={14} /> Cerrar sesión
+            </button>
+          </form>
+        </div>
+        {children}
+      </main>
+      <AdminSessionGuard />
     </div>
   )
 }

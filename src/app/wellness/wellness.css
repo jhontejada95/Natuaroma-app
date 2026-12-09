@@ -412,3 +412,6 @@ html[data-balaria-theme=noche] .wellness-root[data-theme=auto] .wellness-checkou
 .wellness-root[data-theme=noche] .wellness-checkout-shell p,
 html[data-balaria-theme=noche] .wellness-root[data-theme=auto] .wellness-checkout-shell label,
 html[data-balaria-theme=noche] .wellness-root[data-theme=auto] .wellness-checkout-shell p{color:var(--muted)!important}
+
+/* Botón de pago deshabilitado dentro de Balaria: legible en claro y oscuro */
+.wellness-checkout-shell button[type=submit]:disabled{background:var(--soft)!important;color:var(--muted)!important;border:1px dashed var(--line)!important;opacity:1;cursor:not-allowed}

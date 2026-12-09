@@ -4,7 +4,7 @@ import { createAdminClient } from '@/lib/supabase/admin'
 import { requireAdmin } from '@/lib/auth/requireAdmin'
 import { revalidatePath, revalidateTag } from 'next/cache'
 import { redirect } from 'next/navigation'
-import { parseCatalogoFields, saveProductRituals } from '@/lib/admin/catalogoProductInput'
+import { parseCatalogoFields, saveProductRituals, validarDestacados } from '@/lib/admin/catalogoProductInput'
 
 const SLUG_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 
@@ -85,6 +85,8 @@ export async function updateProduct(productId: string, formData: FormData) {
   let catalogo: ReturnType<typeof parseCatalogoFields>
   try { catalogo = parseCatalogoFields(formData) }
   catch (cause) { redirect(`/admin/products/${productId}/edit?error=` + encodeURIComponent(cause instanceof Error ? cause.message : 'Datos de catálogo inválidos.')) }
+  try { await validarDestacados(productId, catalogo) }
+  catch (cause) { redirect(`/admin/products/${productId}/edit?error=` + encodeURIComponent(cause instanceof Error ? cause.message : 'No se pudo validar los destacados.')) }
 
   const presentation = optionalText(formData.get('presentation'))
   const long_description = optionalText(formData.get('long_description'))

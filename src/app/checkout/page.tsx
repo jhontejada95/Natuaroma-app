@@ -226,11 +226,11 @@ export function CheckoutView({ initialEmail = '', initialName = '' }: { initialE
               <div className="pt-4 space-y-4">
                 <button
                   type="submit"
-                  disabled={noCoverage || !departamento}
+                  disabled={noCoverage || !departamento || !ciudad}
                   className="flex min-h-12 w-full items-center justify-center gap-3 bg-primary px-5 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-primary-container focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-primary disabled:border disabled:border-outline disabled:bg-surface-container-high disabled:text-on-surface-variant disabled:cursor-not-allowed"
                 >
                   <Leaf size={16} />
-                  {departamento ? `Ir a Mercado Pago — $${total.toLocaleString('es-CO')} COP` : 'Elige tu departamento para continuar'}
+                  {!departamento ? 'Elige tu departamento para continuar' : !ciudad ? 'Elige tu municipio para continuar' : `Ir a Mercado Pago — $${total.toLocaleString('es-CO')} COP`}
                 </button>
                 <p className="flex items-center justify-center gap-2 font-body text-xs text-on-surface-variant">
                   <ShieldCheck size={14} />

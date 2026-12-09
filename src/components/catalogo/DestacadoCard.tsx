@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import { ChevronRight } from 'lucide-react'
 import type { CatalogoProducto } from '@/lib/catalogo.types'
+import { Reveal } from './Reveal'
 
 type DestacadoCardProps = {
   producto: CatalogoProducto
@@ -21,6 +22,7 @@ export function DestacadoCard({ producto, index, onSelect }: DestacadoCardProps)
   const isPriority = index < 2
 
   return (
+    <Reveal delay={index * 80} className="h-full">
     <article className="h-full">
       <button
         type="button"
@@ -59,5 +61,6 @@ export function DestacadoCard({ producto, index, onSelect }: DestacadoCardProps)
         </div>
       </button>
     </article>
+    </Reveal>
   )
 }

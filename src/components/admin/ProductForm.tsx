@@ -364,16 +364,33 @@ export function ProductForm({
         {rituals.map((ritual, index) => <div key={ritual.id ?? `new-${index}`} className="rounded-lg border border-outline-variant p-4 space-y-3">
           <label className={labelClass}>Título <input type="text" maxLength={200} value={ritual.titulo} onChange={(e) => setRituals((old) => old.map((r, i) => i === index ? { ...r, titulo: e.target.value } : r))} className={inputClass} /></label>
           <label className={labelClass}>Texto <textarea rows={4} maxLength={10000} value={ritual.texto} onChange={(e) => setRituals((old) => old.map((r, i) => i === index ? { ...r, texto: e.target.value } : r))} className={inputClass} /></label>
-          <label className={labelClass}>Imagen opcional (URL) <input type="url" value={ritual.imagen_url ?? ''} onChange={(e) => setRituals((old) => old.map((r, i) => i === index ? { ...r, imagen_url: e.target.value } : r))} className={inputClass} /></label>
-          <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" aria-label={`Subir imagen del ritual ${index + 1}`} onChange={async (e) => {
-            const file = e.target.files?.[0]
-            if (!file) return
-            setUploading(true)
-            const result = await uploadAdminImage({ bucket: 'productos', folder: slug, file, filePrefix: 'ritual' })
-            setUploading(false)
-            if (result.error) setRitualError(result.error)
-            else if (result.publicUrl) setRituals((old) => old.map((r, i) => i === index ? { ...r, imagen_url: result.publicUrl } : r))
-          }} />
+          <div className="space-y-2">
+            <span className={labelClass}>Imagen del ritual (opcional)</span>
+            {ritual.imagen_url && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={ritual.imagen_url} alt="" className="h-28 w-28 rounded-lg border border-outline-variant object-cover" />
+            )}
+            <div className="flex flex-wrap items-center gap-3">
+              <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-primary px-4 py-2 text-sm font-semibold text-primary hover:bg-primary-light">
+                {ritual.imagen_url ? 'Cambiar imagen' : 'Subir imagen desde tu equipo'}
+                <input type="file" className="sr-only" accept="image/jpeg,image/png,image/webp,image/avif" aria-label={`Subir imagen del ritual ${index + 1}`} onChange={async (e) => {
+                  const file = e.target.files?.[0]
+                  if (!file) return
+                  setRitualError('')
+                  setUploading(true)
+                  const result = await uploadAdminImage({ bucket: 'productos', folder: slug, file, filePrefix: 'ritual' })
+                  setUploading(false)
+                  if (result.error) setRitualError(result.error)
+                  else if (result.publicUrl) setRituals((old) => old.map((r, i) => i === index ? { ...r, imagen_url: result.publicUrl } : r))
+                }} />
+              </label>
+              {ritual.imagen_url && (
+                <button type="button" onClick={() => setRituals((old) => old.map((r, i) => i === index ? { ...r, imagen_url: null } : r))} className="text-sm text-on-surface-variant underline">Quitar imagen</button>
+              )}
+              {uploading && <span className="text-sm text-on-surface-variant">Subiendo…</span>}
+            </div>
+            <p className="text-xs text-on-surface-variant">La imagen se guarda en nuestro almacenamiento, no depende de enlaces externos.</p>
+          </div>
           <button type="button" onClick={() => setRituals((old) => old.filter((_, i) => i !== index))} className="text-sm text-error">Borrar ritual</button>
         </div>)}
         {ritualError && <p role="alert" className="text-sm text-error">{ritualError}</p>}
