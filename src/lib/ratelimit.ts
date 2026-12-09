@@ -75,6 +75,12 @@ export async function isRateLimited(route: LimitKey, identifier: string): Promis
   const limiter = limiters.get(route)
   if (!limiter) return false
 
-  const { success } = await limiter.limit(identifier)
-  return !success
+  try {
+    const { success } = await limiter.limit(identifier)
+    return !success
+  } catch (error) {
+    // Si Upstash no responde, no se bloquea al usuario (el login y el registro siguen funcionando).
+    console.error('[ratelimit] Upstash no disponible; se omite el límite para', route, error instanceof Error ? error.message : '')
+    return false
+  }
 }
