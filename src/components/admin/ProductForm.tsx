@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useFormStatus } from 'react-dom'
 import { Plus, X } from 'lucide-react'
 import { ProductImagesUploader } from '@/components/admin/ProductImagesUploader'
@@ -37,9 +37,9 @@ export interface ProductFormInitial {
   benefits: string[]
 }
 
-function SubmitButton({ mode, uploading }: { mode: 'create' | 'edit'; uploading: boolean }) {
+function SubmitButton({ mode, uploading, blocked = false }: { mode: 'create' | 'edit'; uploading: boolean; blocked?: boolean }) {
   const { pending } = useFormStatus()
-  const disabled = pending || uploading
+  const disabled = pending || uploading || blocked
 
   return (
     <button
@@ -61,11 +61,14 @@ export function ProductForm({
   action,
   categories,
   initial,
+  destacadosOtros = [],
 }: {
   mode: 'create' | 'edit'
   action: (formData: FormData) => void | Promise<void>
   categories: Array<{ id: string; name: string }>
   initial?: ProductFormInitial
+  /** Otros productos que ya son destacados (sin contar este), para validar al instante */
+  destacadosOtros?: Array<{ id: string; name: string; orden: number }>
 }) {
   const [name, setName] = useState(initial?.name ?? '')
   const [slug, setSlug] = useState(initial?.slug ?? '')
@@ -83,6 +86,76 @@ export function ProductForm({
   const [visibleCatalogo, setVisibleCatalogo] = useState(initial?.visible_catalogo ?? false)
   const [rituals, setRituals] = useState(initial?.rituals ?? [])
   const [ritualError, setRitualError] = useState('')
+  const [destacado, setDestacado] = useState(initial?.catalogo_destacado ?? false)
+  const [orden, setOrden] = useState(String(initial?.catalogo_orden ?? 0))
+  const formRef = useRef<HTMLFormElement>(null)
+  const draftKey = `admin-product-draft-${mode}-${initial?.slug ?? 'nuevo'}`
+
+  // Validación inmediata de destacados (máximo 6 y orden distinto), sin esperar a guardar
+  const MAX_DEST = 6
+  const ordenNum = Number(orden)
+  let destacadoError = ''
+  if (visibleCatalogo && destacado) {
+    const usados = destacadosOtros.map((p) => p.orden)
+    const libres = Array.from({ length: MAX_DEST }, (_, i) => i + 1).filter((n) => !usados.includes(n))
+    if (destacadosOtros.length >= MAX_DEST) {
+      destacadoError = `Ya hay ${MAX_DEST} productos destacados (${destacadosOtros.map((p) => `${p.orden}. ${p.name}`).join(', ')}). Quita la marca "Destacado" a uno de ellos en su ficha antes de destacar este.`
+    } else if (!Number.isInteger(ordenNum) || ordenNum < 1 || ordenNum > MAX_DEST) {
+      destacadoError = `Para un destacado, el orden debe ser un número del 1 al ${MAX_DEST}. Libres ahora: ${libres.join(', ') || 'ninguno'}.`
+    } else {
+      const choque = destacadosOtros.find((p) => p.orden === ordenNum)
+      if (choque) destacadoError = `El orden ${ordenNum} ya lo usa "${choque.name}". Libres ahora: ${libres.join(', ') || 'ninguno'}.`
+    }
+  }
+
+  // Si el servidor devuelve un error, recupera lo que habías escrito (no se pierde nada)
+  useEffect(() => {
+    let raw: string | null = null
+    try { raw = sessionStorage.getItem(draftKey) } catch { /* sin storage */ }
+    if (!raw) return
+    try { sessionStorage.removeItem(draftKey) } catch { /* ignorar */ }
+    if (!new URLSearchParams(window.location.search).get('error')) return
+    try {
+      const d = JSON.parse(raw) as Record<string, unknown>
+      const str = (v: unknown) => (typeof v === 'string' ? v : '')
+      setName(str(d.name)); setSlug(str(d.slug)); setSlugTouched(true)
+      setShortDescription(str(d.shortDescription)); setCategoryId(str(d.categoryId))
+      setPresentation(str(d.presentation)); setLongDescription(str(d.longDescription))
+      setIngredients(str(d.ingredients)); setUsage(str(d.usage)); setWarnings(str(d.warnings))
+      setBenefits(Array.isArray(d.benefits) ? (d.benefits as string[]) : [])
+      setBenefitDraft(str(d.benefitDraft))
+      setVisibleCatalogo(Boolean(d.visibleCatalogo)); setDestacado(Boolean(d.destacado)); setOrden(str(d.orden) || '0')
+      if (Array.isArray(d.rituals)) setRituals(d.rituals as typeof rituals)
+      const dom = (d.dom ?? {}) as Record<string, string | boolean>
+      window.requestAnimationFrame(() => {
+        const form = formRef.current
+        if (!form) return
+        Object.entries(dom).forEach(([key, value]) => {
+          const el = form.elements.namedItem(key) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | null
+          if (!el || !('value' in el)) return
+          if (typeof value === 'boolean') (el as HTMLInputElement).checked = value
+          else el.value = value
+        })
+      })
+    } catch { /* borrador dañado: se ignora */ }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  function guardarBorrador() {
+    const form = formRef.current
+    if (!form) return
+    const dom: Record<string, string | boolean> = {}
+    ;['price', 'stock', 'status', 'uso_detallado'].forEach((key) => {
+      const el = form.elements.namedItem(key) as HTMLInputElement | null
+      if (el && 'value' in el) dom[key] = el.value
+    })
+    ;['visible_natuaroma', 'visible_balaria'].forEach((key) => {
+      const el = form.elements.namedItem(key) as HTMLInputElement | null
+      if (el) dom[key] = el.checked
+    })
+    const draft = { name, slug, shortDescription, categoryId, presentation, longDescription, ingredients, usage, warnings, benefits, benefitDraft, visibleCatalogo, destacado, orden, rituals, dom }
+    try { sessionStorage.setItem(draftKey, JSON.stringify(draft)) } catch { /* sin storage */ }
+  }
 
   const defaultStatus = mode === 'create' ? 'draft' : (initial?.status || 'draft')
   const defaultVisibleNatuaroma = mode === 'create' ? false : (initial?.visible_natuaroma ?? false)
@@ -172,7 +245,7 @@ export function ProductForm({
   }
 
   return (
-    <form action={action} className="space-y-6">
+    <form ref={formRef} action={action} onSubmit={(e) => { if (destacadoError) { e.preventDefault(); return } guardarBorrador() }} className="space-y-6">
       <input type="hidden" name="benefits_json" value={JSON.stringify(normalizedBenefits)} />
       <input type="hidden" name="rituals_json" value={JSON.stringify(rituals)} />
 
@@ -349,9 +422,12 @@ export function ProductForm({
               <input type="checkbox" name="visible_catalogo" checked={visibleCatalogo} onChange={(e) => setVisibleCatalogo(e.target.checked)} className="h-4 w-4 accent-primary rounded" />
               <span>Catálogo web</span>
             </label>
-            {visibleCatalogo && <div className="flex flex-wrap items-center gap-4 pl-6">
-              <label className="inline-flex items-center gap-2 text-sm"><input type="checkbox" name="catalogo_destacado" defaultChecked={initial?.catalogo_destacado ?? false} className="h-4 w-4 accent-primary" />Destacado</label>
-              <label className="text-sm">Orden <input type="number" name="catalogo_orden" min="0" max="100000" step="1" defaultValue={initial?.catalogo_orden ?? 0} className={`${inputClass} w-28 mt-1`} /></label>
+            {visibleCatalogo && <div className="space-y-2 pl-6">
+              <div className="flex flex-wrap items-center gap-4">
+                <label className="inline-flex items-center gap-2 text-sm"><input type="checkbox" name="catalogo_destacado" checked={destacado} onChange={(e) => setDestacado(e.target.checked)} className="h-4 w-4 accent-primary" />Destacado</label>
+                <label className="text-sm">Orden <input type="number" name="catalogo_orden" min="0" max="100000" step="1" value={orden} onChange={(e) => setOrden(e.target.value)} aria-invalid={Boolean(destacadoError)} className={`${inputClass} w-28 mt-1`} /></label>
+              </div>
+              {destacadoError && <p role="alert" className="rounded-lg border border-error/40 bg-error-container p-3 text-sm font-medium text-on-error-container">{destacadoError}</p>}
             </div>}
           </div>
         </div>
@@ -559,7 +635,7 @@ export function ProductForm({
         >
           Cancelar
         </a>
-        <SubmitButton mode={mode} uploading={uploading} />
+        <SubmitButton mode={mode} uploading={uploading} blocked={Boolean(destacadoError)} />
       </div>
     </form>
   )

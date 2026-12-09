@@ -15,6 +15,9 @@ export default async function NewProductPage({
     .select('id, name')
     .order('name', { ascending: true })
 
+  const { data: destacadosRaw } = await supabase.from('products').select('id, name, catalogo_orden').eq('visible_catalogo', true).eq('catalogo_destacado', true)
+  const destacadosOtros = (destacadosRaw ?? []).map((p) => ({ id: p.id, name: p.name, orden: Number(p.catalogo_orden ?? 0) }))
+
   return (
     <div className="p-8 max-w-4xl mx-auto space-y-8">
       <div className="flex items-center gap-4">
@@ -40,6 +43,7 @@ export default async function NewProductPage({
 
       <ProductForm
         mode="create"
+        destacadosOtros={destacadosOtros}
         action={createProduct}
         categories={(categories ?? []).map((cat) => ({ id: cat.id, name: cat.name }))}
       />

@@ -30,6 +30,9 @@ export default async function EditProductPage({
 
   if (!product) notFound()
 
+  const { data: destacadosRaw } = await supabase.from('products').select('id, name, catalogo_orden').eq('visible_catalogo', true).eq('catalogo_destacado', true).neq('id', id)
+  const destacadosOtros = (destacadosRaw ?? []).map((p) => ({ id: p.id, name: p.name, orden: Number(p.catalogo_orden ?? 0) }))
+
   const updateProductWithId = updateProduct.bind(null, id)
 
   return (
@@ -56,6 +59,7 @@ export default async function EditProductPage({
 
       <ProductForm
         mode="edit"
+        destacadosOtros={destacadosOtros}
         action={updateProductWithId}
         categories={(categories ?? []).map((cat) => ({ id: cat.id, name: cat.name }))}
         initial={{
