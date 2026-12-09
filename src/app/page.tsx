@@ -1,9 +1,11 @@
 export const revalidate = 3600
 
+import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowUpRight, BookOpen, Droplets, Leaf, MoveRight, Wind } from 'lucide-react'
 import { createClient } from '@/lib/supabase/server'
+import { buildPageMetadata } from '@/lib/seo'
 import { HeroDepth } from '@/components/HeroDepth'
 import { CampaignCarousel } from '@/components/CampaignCarousel'
 import { ProductRail } from '@/components/ProductRail'
@@ -16,6 +18,14 @@ import hooks from '@/lib/storeHooks.json'
 const spaces = hooks.microcopys_tienda.explora_tu_manera_4_espacios.cards_4_espacios
 const spaceImages = ['/campaigns/lavanda.webp', '/ingredientes/romero.webp', '/ingredientes/eucalipto.webp', '/products/ambientador-siete-yerbas-foto-1.webp']
 const MARQUEE_TEXT = 'Hecho en Colombia · Inspiración botánica · Destilado en Salento desde 1991'
+
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Natuaroma — Aceites esenciales y aromas para tu hogar',
+  description:
+    'Aceites esenciales, aromas para el hogar y cuidado cotidiano destilados al vapor en Salento, Quindío. Envíos a toda Colombia y pago seguro.',
+  path: '/',
+  keywords: ['aceites esenciales', 'aromas para el hogar', 'cuidado cotidiano', 'Natuaroma', 'Colombia'],
+})
 
 export default async function HomePage() {
   const supabase = await createClient()
@@ -45,7 +55,7 @@ export default async function HomePage() {
           </div>
         </div>
         <div className="store-editorial-image relative min-h-[460px] bg-[#d8d4c9] lg:min-h-[760px]">
-          <Image src="/products/aceite-cipres.webp" alt="Aceite esencial de ciprés Natuaroma" fill priority sizes="(max-width: 1024px) 100vw, 51vw" className="object-cover" />
+          <Image src="/products/aceite-cipres.webp" alt="Aceite esencial de ciprés Natuaroma" fill priority fetchPriority="high" sizes="(max-width: 1024px) 100vw, 51vw" className="object-cover" />
           <div className="absolute bottom-6 left-6 bg-background/95 px-5 py-4 text-sm text-primary sm:bottom-10 sm:left-10">
             Colección botánica <span className="ml-4 font-display italic">Hecha para sentir</span>
           </div>
@@ -78,7 +88,7 @@ export default async function HomePage() {
         <div className="nat-space-grid grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {spaces.map((space, i) => (
             <Link key={space.id} href={`/productos/${space.slugs_relacionados[0]}`} className={`nat-space-card nat-space-card-${i + 1} group focus-visible:outline-2 focus-visible:outline-primary`}>
-              <span className="nat-space-photo"><Image src={spaceImages[i]} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover" /></span>
+              <span className="nat-space-photo"><Image src={spaceImages[i]} alt="" fill loading="lazy" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 48vw, 25vw" className="object-cover" /></span>
               <span className="nat-space-copy"><small>{space.espacio}</small><strong>{space.titulo_card}</strong><span>{space.hook_en_card}</span><span className="nat-space-cta">{space.cta}<ArrowUpRight size={17} aria-hidden="true" /></span></span>
             </Link>
           ))}
@@ -172,7 +182,8 @@ export default async function HomePage() {
               alt="Aplicación Balaria en dos teléfonos reales mostrando Hoy y respiración guiada"
               width={1440}
               height={804}
-              sizes="(max-width: 1024px) 100vw, 48vw"
+              loading="lazy"
+              sizes="(max-width: 1024px) 92vw, 48vw"
               className="h-auto w-full object-cover"
             />
           </div>

@@ -1,8 +1,14 @@
+import type { Metadata } from 'next'
 import { createClient } from '@/lib/supabase/server'
 import { submitPhysicalRegistration } from './actions'
 import { Leaf, CheckCircle, MapPin } from 'lucide-react'
 import { APP_NAME } from '@/lib/brand'
 import { balariaBody } from '@/lib/balaria-fonts'
+
+export const metadata: Metadata = {
+  title: 'Registro de acceso | Natuaroma',
+  robots: { index: false, follow: false },
+}
 
 const ACCESS_WAIT_NOTICE =
   'Tu enlace de acceso puede tardar entre 24 y 48 horas en llegar a tu correo. Si hoy no alcanzamos a enviarlo, saldrá en la siguiente tanda.'

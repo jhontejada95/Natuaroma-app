@@ -1,11 +1,15 @@
+import type { Metadata } from 'next'
 import { Leaf } from 'lucide-react'
 import Link from 'next/link'
 import { CONTACT_EMAIL } from '@/lib/legal'
+import { buildPageMetadata } from '@/lib/seo'
 
-export const metadata = {
-  title: 'Política de Tratamiento de Datos Personales — Natuaroma',
-  description: 'Política de tratamiento de datos personales de Natuaroma conforme a la Ley 1581 de 2012.',
-}
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Política de tratamiento de datos personales | Natuaroma',
+  description:
+    'Conoce cómo Natuaroma y Balaria protegen y tratan tus datos personales conforme a la Ley 1581 de 2012 en Colombia, tus derechos y contacto.',
+  path: '/politica-de-datos',
+})
 
 export default function PoliticaDatosPage() {
   return (

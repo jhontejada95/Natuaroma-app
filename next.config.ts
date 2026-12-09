@@ -44,6 +44,23 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      // ── S6(d): Cache largo e inmutable para activos estáticos en public/ ──
+      {
+        source: "/products/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }],
+      },
+      {
+        source: "/campaigns/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }],
+      },
+      {
+        source: "/ingredientes/:file(.*\\.(?:webp|png|jpg|jpeg|avif|svg))",
+        headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }],
+      },
+      {
+        source: "/balaria/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }],
+      },
     ];
   },
 

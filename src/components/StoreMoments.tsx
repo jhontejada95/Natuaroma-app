@@ -88,7 +88,7 @@ export function StoreMoments() {
                 }}
               >
                 <span className="nat-moment-image">
-                  <Image src={moment.poster} alt="" fill sizes="(max-width: 640px) 74vw, 320px" className="object-cover" />
+                  <Image src={moment.poster} alt="" fill loading="lazy" sizes="(max-width: 640px) 74vw, 320px" className="object-cover" />
                   <span className="nat-moment-open">{openDirect ? 'Ver video' : 'Centrar'}</span>
                 </span>
                 <span className="nat-moment-name">{moment.title}</span>

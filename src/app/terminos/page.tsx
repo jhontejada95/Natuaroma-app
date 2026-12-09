@@ -1,11 +1,14 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { CONTACT_EMAIL } from '@/lib/legal'
+import { buildPageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Términos de compra — Natuaroma',
-  description: 'Condiciones generales para comprar en la tienda Natuaroma.',
-}
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Términos y condiciones de compra en línea | Natuaroma',
+  description:
+    'Revisa las condiciones generales de compra en Natuaroma: precios en pesos colombianos, pagos con Mercado Pago, entregas, retracto y garantía.',
+  path: '/terminos',
+})
 
 export default function TerminosPage() {
   return (

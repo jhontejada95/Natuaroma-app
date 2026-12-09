@@ -119,6 +119,8 @@ export function BalariaRitualMoments() {
           src={current.pattern}
           alt=""
           fill
+          loading="lazy"
+          sizes="(max-width: 768px) 100vw, 672px"
           className="balaria-ambient-drift object-cover"
         />
       </div>
@@ -242,6 +244,8 @@ export function BalariaRitualMoments() {
                   alt=""
                   aria-hidden="true"
                   fill
+                  loading="lazy"
+                  sizes="320px"
                   className="object-cover"
                 />
                 <div

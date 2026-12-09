@@ -160,6 +160,8 @@ export function CampaignCarousel() {
                   alt={item.alt}
                   fill
                   priority={i === 0}
+                  fetchPriority={i === 0 ? 'high' : 'low'}
+                  loading={i === 0 ? 'eager' : 'lazy'}
                   sizes="100vw"
                   className="nat-campaign-image object-cover object-center"
                   style={item.objectPosition ? { objectPosition: item.objectPosition } : undefined}

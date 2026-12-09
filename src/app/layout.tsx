@@ -3,11 +3,13 @@ import localFont from 'next/font/local'
 import './globals.css'
 import { ServiceWorkerRegistration } from '@/components/ServiceWorkerRegistration'
 import { RootShell } from '@/components/RootShell'
+import { CONTACT_EMAIL } from '@/lib/legal'
+import { DEFAULT_OG_IMAGE, getSiteUrl } from '@/lib/seo'
 
 const notoSerif = localFont({
   src: [
-    { path: '../fonts/NotoSerif.ttf', weight: '100 900', style: 'normal' },
-    { path: '../fonts/NotoSerif-Italic.ttf', weight: '100 900', style: 'italic' },
+    { path: '../fonts/NotoSerif.woff2', weight: '300 700', style: 'normal' },
+    { path: '../fonts/NotoSerif-Italic.woff2', weight: '300 700', style: 'italic' },
   ],
   variable: '--font-display',
   display: 'swap',
@@ -15,16 +17,47 @@ const notoSerif = localFont({
 
 const beVietnamPro = localFont({
   src: [
-    { path: '../fonts/BeVietnamPro-Regular.ttf', weight: '400', style: 'normal' },
-    { path: '../fonts/BeVietnamPro-SemiBold.ttf', weight: '600', style: 'normal' },
+    { path: '../fonts/BeVietnamPro-Regular.woff2', weight: '400', style: 'normal' },
+    { path: '../fonts/BeVietnamPro-SemiBold.woff2', weight: '600', style: 'normal' },
   ],
   variable: '--font-body',
   display: 'swap',
 })
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
-if (!siteUrl) {
-  throw new Error('NEXT_PUBLIC_SITE_URL is required')
+const siteUrl = getSiteUrl()
+
+const defaultTitle = 'Natuaroma — Aceites esenciales y aromas para tu hogar'
+const defaultDescription =
+  'Aceites esenciales, aromas para el hogar y cuidado cotidiano destilados al vapor en Salento, Quindío. Envíos a toda Colombia y pago seguro.'
+
+const siteJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${siteUrl}/#organization`,
+      name: 'Natuaroma',
+      url: siteUrl,
+      logo: `${siteUrl}/logo.png`,
+      email: CONTACT_EMAIL,
+      foundingDate: '1991',
+      sameAs: ['https://instagram.com/natuaroma'],
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Salento',
+        addressRegion: 'Quindío',
+        addressCountry: 'CO',
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
+      name: 'Natuaroma',
+      url: siteUrl,
+      inLanguage: 'es-CO',
+      publisher: { '@id': `${siteUrl}/#organization` },
+    },
+  ],
 }
 
 export const viewport: Viewport = {
@@ -35,8 +68,8 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'Natuaroma — Aromas para habitar a tu manera',
-  description: 'Aceites esenciales, aromas para el hogar y productos de cuidado cotidiano hechos en Colombia.',
+  title: defaultTitle,
+  description: defaultDescription,
   keywords: ['aceites esenciales', 'aromas para el hogar', 'cuidado cotidiano', 'Natuaroma', 'Colombia'],
   appleWebApp: {
     capable: true,
@@ -44,12 +77,26 @@ export const metadata: Metadata = {
     title: 'Natuaroma',
   },
   openGraph: {
-    title: 'Natuaroma — Aromas para habitar a tu manera',
-    description: 'Aceites esenciales, aromas para el hogar y cuidado cotidiano hechos en Colombia.',
+    title: defaultTitle,
+    description: defaultDescription,
     url: siteUrl,
     siteName: 'Natuaroma',
     locale: 'es_CO',
     type: 'website',
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE.url,
+        width: DEFAULT_OG_IMAGE.width,
+        height: DEFAULT_OG_IMAGE.height,
+        alt: DEFAULT_OG_IMAGE.alt,
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: defaultTitle,
+    description: defaultDescription,
+    images: [DEFAULT_OG_IMAGE.url],
   },
 }
 
@@ -57,6 +104,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="es" className={notoSerif.variable + ' ' + beVietnamPro.variable}>
       <body className="bg-background text-on-surface antialiased overflow-x-hidden" style={{ fontFamily: 'var(--font-body), sans-serif' }}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd).replace(/</g, '\\u003c') }}
+        />
 
         <ServiceWorkerRegistration />
 

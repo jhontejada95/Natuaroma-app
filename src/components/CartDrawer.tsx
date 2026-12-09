@@ -101,6 +101,8 @@ export function CartDrawer() {
                       src={item.image_url && (item.image_url.startsWith('https://') || item.image_url.startsWith('/products/')) ? item.image_url : PRODUCT_PLACEHOLDER}
                       alt={item.name}
                       fill
+                      loading="lazy"
+                      sizes="80px"
                       className="object-contain bg-white"
                     />
                   </div>

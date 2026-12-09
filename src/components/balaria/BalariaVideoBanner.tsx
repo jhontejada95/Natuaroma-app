@@ -9,7 +9,9 @@ export function BalariaVideoBanner() {
   const section = useRef<HTMLElement>(null)
   const videos = useRef<(HTMLVideoElement | null)[]>([])
   const [active, setActive] = useState(0)
-  const [visible, setVisible] = useState(true)
+  const [visible, setVisible] = useState(false)
+  const [shouldLoad, setShouldLoad] = useState(false)
+  const [loadedIndices, setLoadedIndices] = useState<number[]>([])
   const [reduced, setReduced] = useState(false)
 
   useEffect(() => {
@@ -22,7 +24,12 @@ export function BalariaVideoBanner() {
     if (!node) return () => media.removeEventListener('change', sync)
 
     const observer = new IntersectionObserver(
-      ([entry]) => setVisible(entry.isIntersecting),
+      ([entry]) => {
+        setVisible(entry.isIntersecting)
+        if (entry.isIntersecting) {
+          setShouldLoad(true)
+        }
+      },
       { rootMargin: '200px' }
     )
     observer.observe(node)
@@ -32,6 +39,11 @@ export function BalariaVideoBanner() {
       media.removeEventListener('change', sync)
     }
   }, [])
+
+  useEffect(() => {
+    if (!shouldLoad) return
+    setLoadedIndices((prev) => (prev.includes(active) ? prev : [...prev, active]))
+  }, [shouldLoad, active])
 
   useEffect(() => {
     if (reduced || !visible) {
@@ -47,19 +59,20 @@ export function BalariaVideoBanner() {
   }, [reduced, visible])
 
   useEffect(() => {
-    if (reduced) return
+    if (reduced || !shouldLoad) return
     videos.current.forEach((video, index) => {
       if (!video) return
       video.muted = true
       video.defaultMuted = true
       video.playsInline = true
       if (visible && index === active) {
+        if (video.readyState === 0) video.load()
         void video.play().catch(() => {})
       } else {
         video.pause()
       }
     })
-  }, [active, visible, reduced])
+  }, [active, visible, reduced, shouldLoad])
 
   return (
     <section
@@ -69,27 +82,33 @@ export function BalariaVideoBanner() {
       style={{ backgroundImage: `linear-gradient(90deg,rgba(7,28,21,.82),rgba(7,28,21,.32)),url(${POSTER})` }}
     >
       {!reduced &&
-        CLIPS.map((clip, index) => (
-          <video
-            key={clip}
-            ref={(node) => {
-              videos.current[index] = node
-            }}
-            className={`balaria-video-layer ${active === index ? 'is-active' : ''}`}
-            autoPlay
-            muted
-            loop
-            playsInline
-            controls={false}
-            disablePictureInPicture
-            preload="metadata"
-            poster={index === 0 ? POSTER : undefined}
-            aria-hidden="true"
-          >
-            <source src={`/balaria/video/${clip}.mp4`} type="video/mp4" />
-            <source src={`/balaria/video/${clip}.webm`} type="video/webm" />
-          </video>
-        ))}
+        CLIPS.map((clip, index) => {
+          const loadClip = shouldLoad && (index === active || loadedIndices.includes(index))
+          return (
+            <video
+              key={clip}
+              ref={(node) => {
+                videos.current[index] = node
+              }}
+              className={`balaria-video-layer ${active === index ? 'is-active' : ''}`}
+              muted
+              loop
+              playsInline
+              controls={false}
+              disablePictureInPicture
+              preload="none"
+              poster={`/balaria/video/${clip}-poster.webp`}
+              aria-hidden="true"
+            >
+              {loadClip && (
+                <>
+                  <source src={`/balaria/video/${clip}.mp4`} type="video/mp4" />
+                  <source src={`/balaria/video/${clip}.webm`} type="video/webm" />
+                </>
+              )}
+            </video>
+          )
+        })}
       <div className="balaria-video-shade pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="relative z-10 mx-auto grid max-w-7xl gap-8 px-6 py-20 sm:px-8 sm:py-24 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-16 lg:py-32">
         <div>

@@ -14,7 +14,7 @@ import { BalariaJourney } from '@/components/balaria/BalariaJourney'
 import { BalariaPointerMotion } from '@/components/balaria/BalariaPointerMotion'
 import { BalariaVideoBanner } from '@/components/balaria/BalariaVideoBanner'
 
-const pageTitle = `${APP_NAME} — Tu pausa empieza aquí`
+const pageTitle = `${APP_NAME} — Tu pausa empieza aquí | Bienestar por Natuaroma`
 const description = `${APP_NAME} es tu espacio personal para cultivar equilibrio y vitalidad a tu ritmo, con respiración guiada, guías de lectura, aromas y descanso.`
 
 export const metadata: Metadata = {
@@ -130,7 +130,8 @@ export default function AppLandingPage() {
             src="/balaria/patrones/petalos.svg"
             alt=""
             fill
-            priority
+            loading="lazy"
+            sizes="(max-width: 768px) 100vw, 768px"
             className="balaria-ambient-drift object-cover"
           />
         </div>
@@ -144,7 +145,8 @@ export default function AppLandingPage() {
             alt=""
             width={1400}
             height={189}
-            priority
+            loading="lazy"
+            sizes="(max-width: 1500px) 100vw, 1500px"
             className="mx-auto h-auto w-full max-w-[1500px] opacity-[0.045]"
           />
         </div>
@@ -303,7 +305,8 @@ export default function AppLandingPage() {
                 alt="Dos teléfonos reales mostrando la aplicación Balaria: pantalla Hoy y sesión de respiración guiada"
                 width={1440}
                 height={804}
-                sizes="(max-width: 1024px) 100vw, 50vw"
+                loading="lazy"
+                sizes="(max-width: 1024px) 92vw, 48vw"
                 className="h-auto w-full object-cover"
               />
             </div>
@@ -339,7 +342,7 @@ export default function AppLandingPage() {
         className="balaria-dark balaria-grain relative overflow-hidden bg-[#0F2D23] pb-24 pt-12 text-[#F6F3EA] sm:pb-32 lg:pb-36 lg:pt-16"
       >
         <div className="balaria-bridge-waves" aria-hidden="true">
-          <Image src="/balaria/patrones/fluidez.svg" alt="" fill className="object-cover" />
+          <Image src="/balaria/patrones/fluidez.svg" alt="" fill loading="lazy" sizes="100vw" className="object-cover" />
         </div>
         <div
           aria-hidden="true"
@@ -349,6 +352,8 @@ export default function AppLandingPage() {
             src="/balaria/patrones/estratos.svg"
             alt=""
             fill
+            loading="lazy"
+            sizes="100vw"
             className="object-cover"
           />
         </div>
@@ -402,6 +407,7 @@ export default function AppLandingPage() {
                     aria-hidden="true"
                     width={54}
                     height={46}
+                    loading="lazy"
                     className="mx-auto block h-11 w-auto"
                   />
                   <span className="font-display text-2xl font-normal leading-none text-[#F6F3EA]">
@@ -456,6 +462,8 @@ export default function AppLandingPage() {
             src="/balaria/patrones/vitalidad.svg"
             alt=""
             fill
+            loading="lazy"
+            sizes="420px"
             className="object-contain"
           />
         </div>
@@ -498,6 +506,8 @@ export default function AppLandingPage() {
                   alt=""
                   aria-hidden="true"
                   fill
+                  loading="lazy"
+                  sizes="(max-width: 1024px) 100vw, 48vw"
                   className="pointer-events-none object-cover opacity-[0.09]"
                 />
                 <div className="relative z-10 flex items-center justify-between gap-4">
@@ -506,6 +516,7 @@ export default function AppLandingPage() {
                     alt={APP_NAME}
                     width={142}
                     height={24}
+                    loading="lazy"
                     className="h-5 w-auto"
                   />
                   <span className="rounded-full border border-[#DDE8DE]/25 px-3 py-1 text-xs text-[#DDE8DE]">
@@ -552,6 +563,7 @@ export default function AppLandingPage() {
                     alt={`Ícono de ${APP_NAME}`}
                     width={52}
                     height={52}
+                    loading="lazy"
                     className="h-13 w-13 rounded-2xl shadow-sm"
                   />
                   <div>
@@ -645,6 +657,8 @@ export default function AppLandingPage() {
               src="/balaria/patrones/petalos.svg"
               alt=""
               fill
+              loading="lazy"
+              sizes="(max-width: 1024px) 320px, 420px"
               className="balaria-ambient-drift object-contain"
             />
           </div>
@@ -656,6 +670,7 @@ export default function AppLandingPage() {
               aria-hidden="true"
               width={64}
               height={54}
+              loading="lazy"
               className="mx-auto h-12 w-auto"
             />
             <h2

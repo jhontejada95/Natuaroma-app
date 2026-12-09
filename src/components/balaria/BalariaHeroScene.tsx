@@ -65,6 +65,7 @@ export function BalariaHeroScene() {
             width={1440}
             height={804}
             priority
+            fetchPriority="high"
             sizes="(max-width: 1024px) 92vw, 600px"
             className="h-auto w-full object-cover"
           />

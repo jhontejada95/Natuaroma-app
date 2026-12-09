@@ -11,6 +11,7 @@ import { resolveServerBalariaAcceso } from '@/lib/balariaAcceso'
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#0F2D23' }
 export const metadata: Metadata = {
   title: 'Balaria',
+  robots: { index: false, follow: false },
   manifest: '/manifest.webmanifest',
   appleWebApp: { capable: true, statusBarStyle: 'black-translucent', title: 'Balaria' },
   icons: {

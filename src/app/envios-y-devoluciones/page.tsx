@@ -1,11 +1,14 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { CONTACT_EMAIL } from '@/lib/legal'
+import { buildPageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Envíos y devoluciones — Natuaroma',
-  description: 'Consulta la cobertura, los costos de envío, el derecho de retracto y cómo solicitar una devolución.',
-}
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Envíos a toda Colombia y devoluciones claras | Natuaroma',
+  description:
+    'Consulta la cobertura de envíos en Colombia, tiempos estimados por departamento, costos antes de pagar, derecho de retracto y garantía legal.',
+  path: '/envios-y-devoluciones',
+})
 
 export default function EnviosYDevolucionesPage() {
   return (

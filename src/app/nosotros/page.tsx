@@ -2,11 +2,20 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { ExpertSection } from '@/components/ExpertSection'
+import { buildPageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Nosotros — Natuaroma',
-  description: 'Conoce la historia de Natuaroma: más de 30 años de trabajo botánico y elaboración artesanal desde Salento, Quindío.',
-}
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Nuestra historia botánica desde 1991 en Salento | Natuaroma',
+  description:
+    'Conoce la historia de Natuaroma: más de 30 años destilando aceites esenciales al vapor en Salento, Quindío, con registro Negocios Verdes CRQ.',
+  path: '/nosotros',
+  image: {
+    url: '/images/nosotros-familia-casa.webp',
+    width: 1200,
+    height: 630,
+    alt: 'La familia Natuaroma en la finca San Pedro en Salento, Quindío',
+  },
+})
 
 const chapters = [
   { eyebrow: 'Quiénes somos', title: 'Herbolaria quindiana con más de 30 años de historia.', paragraphs: [
@@ -46,6 +55,7 @@ export default function NosotrosPage() {
             alt="La familia en la finca de Salento, donde empieza cada destilado"
             fill
             priority
+            fetchPriority="high"
             sizes="(max-width: 1024px) 100vw, 50vw"
             className="object-cover object-center"
           />

@@ -63,6 +63,7 @@ export function BalariaFooter({ compact = false }: BalariaFooterProps) {
               alt={APP_NAME}
               width={180}
               height={31}
+              loading="lazy"
               className="h-7 w-auto"
             />
             <p className="mt-5 max-w-sm font-display text-2xl font-normal leading-snug text-[#F6F3EA]">
@@ -158,6 +159,7 @@ export function BalariaFooter({ compact = false }: BalariaFooterProps) {
             alt=""
             width={1200}
             height={162}
+            loading="lazy"
             className="h-auto w-full opacity-[0.11]"
           />
         </div>

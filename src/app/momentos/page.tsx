@@ -1,7 +1,14 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { moments } from '@/lib/storeMoments'
+import { buildPageMetadata } from '@/lib/seo'
 
-export const metadata = { title: 'Momentos Natuaroma' }
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Momentos Natuaroma: aromas botánicos en casa | Natuaroma',
+  description:
+    'Descubre cuatro escenas cotidianas con aceites esenciales y aromas de Natuaroma: lavanda, Siete Yerbas, romero y ciprés para habitar tu espacio.',
+  path: '/momentos',
+})
 
 export default function MomentosPage() {
   return <main className="storefront nat-moment-page mx-auto max-w-[1500px] px-6 py-20 text-primary sm:px-12">

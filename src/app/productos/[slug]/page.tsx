@@ -10,6 +10,7 @@ import { findHookProduct, safeProductDescription } from '@/lib/productCopy'
 import { isDesignPreview, previewProducts } from '@/lib/storePreview'
 import { catalogFallback, catalogItemFor } from '@/lib/catalogContent'
 import { momentForProduct } from '@/lib/storeMoments'
+import { getSiteUrl } from '@/lib/seo'
 
 export const dynamic = 'force-dynamic'
 
@@ -36,15 +37,28 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   const editorial = findHookProduct(slug, product.name)
   const image = getProductImage(product.images, slug + ' ' + product.name)
+  const title = editorial?.meta_title ?? `${product.name} | Natuaroma`
+  const description = editorial?.meta_description ?? catalogItem?.es.frase_gancho ?? safeProductDescription(product.name, slug)
+  const canonicalPath = `/productos/${slug}`
 
   return {
-    title: editorial?.meta_title ?? `${product.name} | Natuaroma`,
-    description: editorial?.meta_description ?? catalogItem?.es.frase_gancho ?? safeProductDescription(product.name, slug),
+    title,
+    description,
+    alternates: { canonical: canonicalPath },
     openGraph: {
-      title: product.name,
-      description: editorial?.meta_description ?? catalogItem?.es.frase_gancho ?? safeProductDescription(product.name, slug),
+      title,
+      description,
+      url: canonicalPath,
+      siteName: 'Natuaroma',
+      locale: 'es_CO',
       images: [{ url: image, width: 900, height: 900, alt: product.name }],
       type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [image],
     },
   }
 }
@@ -97,22 +111,39 @@ export default async function ProductPage({
         ? [imageUrl, '/products/ambientador-siete-yerbas-lateral.webp', '/products/ambientador-siete-yerbas-trasera.webp']
         : [imageUrl]
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.natuaroma.shop'
+  const siteUrl = getSiteUrl()
+  const productUrl = `${siteUrl}/productos/${encodeURIComponent(slug)}`
   const productJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: product.name,
-    description: editorial?.descripcion_corta ?? (product.short_description?.trim() || null) ?? safeProductDescription(product.name, slug),
-    image: [new URL(imageUrl, siteUrl).toString()],
-    sku: product.id,
-    brand: { '@type': 'Brand', name: 'Natuaroma' },
-    offers: {
-      '@type': 'Offer',
-      url: `${siteUrl}/productos/${encodeURIComponent(slug)}`,
-      priceCurrency: 'COP',
-      price: product.price,
-      availability: product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-    },
+    '@graph': [
+      {
+        '@type': 'Product',
+        name: product.name,
+        description: editorial?.descripcion_corta ?? (product.short_description?.trim() || null) ?? safeProductDescription(product.name, slug),
+        image: [new URL(imageUrl, siteUrl).toString()],
+        sku: product.id,
+        brand: { '@type': 'Brand', name: 'Natuaroma' },
+        ...(product.price > 0
+          ? {
+              offers: {
+                '@type': 'Offer',
+                url: productUrl,
+                priceCurrency: 'COP',
+                price: product.price,
+                availability: product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+              },
+            }
+          : {}),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Inicio', item: siteUrl },
+          { '@type': 'ListItem', position: 2, name: 'Tienda', item: `${siteUrl}/tienda` },
+          { '@type': 'ListItem', position: 3, name: product.name, item: productUrl },
+        ],
+      },
+    ],
   }
 
   const aroma = /cipr[eé]s/i.test(product.name) ? 'Ciprés' : /limoncillo/i.test(product.name) ? 'Limoncillo' : /romero/i.test(product.name) ? 'Romero' : /siete yerbas/i.test(product.name) ? 'Siete yerbas' : null
@@ -282,7 +313,7 @@ export default async function ProductPage({
         </div>
       </div>
       {productMoment && <section className="nat-product-moment" aria-labelledby="product-moment-title"><div><p className="nat-eyebrow">Momentos Natuaroma</p><h2 id="product-moment-title">Mira cómo se vive</h2><p>{productMoment.caption}</p><a className="nat-link" href="/momentos">Ver todos los momentos ↗</a></div><video src={productMoment.src} poster={productMoment.poster} controls muted playsInline preload="none" aria-label={`Mira cómo se vive: ${productMoment.title}`} /></section>}
-      <section className="nat-companion" aria-labelledby="companion-title"><div className="nat-companion-image"><Image src={companion.image} alt={companion.name} fill sizes="(max-width: 900px) 100vw, 40vw" className="object-contain"/></div><div><p className="nat-eyebrow">Para explorar juntos</p><h2 id="companion-title">También puedes conocer <em>{companion.name}.</em></h2><p>{companion.description}</p><a className="nat-link" href={`/productos/${companion.slug}`}>Ver producto ↗</a></div></section>
+      <section className="nat-companion" aria-labelledby="companion-title"><div className="nat-companion-image"><Image src={companion.image} alt={companion.name} fill loading="lazy" sizes="(max-width: 900px) 92vw, 40vw" className="object-contain"/></div><div><p className="nat-eyebrow">Para explorar juntos</p><h2 id="companion-title">También puedes conocer <em>{companion.name}.</em></h2><p>{companion.description}</p><a className="nat-link" href={`/productos/${companion.slug}`}>Ver producto ↗</a></div></section>
       <section className="nat-product-after" aria-labelledby="product-after-title"><div><p className="nat-eyebrow">Más allá del producto</p><h2 id="product-after-title">Una elección que <em>acompaña tu espacio.</em></h2><p>Consulta la etiqueta para conocer el uso de esta referencia. Si necesitas un detalle que aún no aparece en la ficha, escríbenos antes de comprar.</p></div><div className="nat-product-after-links"><a href="/tienda">Seguir explorando la colección ↗</a><a href="/nosotros#experto">Conocer a quien está detrás ↗</a><a href="/envios-y-devoluciones">Envíos y devoluciones ↗</a></div></section>
     </main>
   )

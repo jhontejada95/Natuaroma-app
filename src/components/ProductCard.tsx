@@ -41,8 +41,9 @@ export function ProductCard({ product }: ProductCardProps) {
           src={imageUrl}
           alt={product.name}
           fill
+          loading="lazy"
           className="object-contain group-hover:scale-[1.035] transition-transform duration-500 ease-out motion-reduce:transform-none"
-          sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
+          sizes="(max-width: 640px) 50vw, (max-width: 1280px) 45vw, 30vw"
         />
       </div>
 

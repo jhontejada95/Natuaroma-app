@@ -13,6 +13,6 @@ const photo: Record<string, { alt: string; position: string }> = {
 export function IngredientVisual({ slug, name, feature = false }: { slug: string; name: string; feature?: boolean }) {
   const image = photo[slug]
   return <span className={feature ? 'nat-ingredient-feature' : 'nat-ingredient-image'}>
-    {image ? <Image src={ingredientImage(slug, !feature)} alt={image.alt} fill sizes={feature ? '(max-width: 900px) 100vw, 50vw' : '(max-width: 640px) 45vw, 16vw'} className="object-cover" style={{ objectPosition: image.position }} priority={feature} /> : <span className="nat-ingredient-type"><small>Herbario Natuaroma</small><strong>{name}</strong></span>}
+    {image ? <Image src={ingredientImage(slug, !feature)} alt={image.alt} fill sizes={feature ? '(max-width: 900px) 100vw, 50vw' : '(max-width: 640px) 45vw, 16vw'} className="object-cover" style={{ objectPosition: image.position }} priority={feature} fetchPriority={feature ? 'high' : undefined} loading={feature ? 'eager' : 'lazy'} /> : <span className="nat-ingredient-type"><small>Herbario Natuaroma</small><strong>{name}</strong></span>}
   </span>
 }
