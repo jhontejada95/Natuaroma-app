@@ -126,7 +126,11 @@ export async function createOrder(formData: FormData) {
     .single()
 
   if (orderError || !order) {
-    console.error('[checkout] Error al crear la orden:', orderError?.code)
+    if (orderError?.code === 'PGRST204' || orderError?.code === '42703') {
+      console.error('[checkout] Falta la migración de return_token; checkout bloqueado')
+    } else {
+      console.error('[checkout] Error al crear la orden:', orderError?.code)
+    }
     redirect('/checkout?error=No se pudo generar la orden')
   }
 
