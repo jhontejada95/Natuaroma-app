@@ -864,7 +864,16 @@ export function WellnessScreen({
   useEffect(() => {
     if (!loaded || demo || screen !== 'hoy') return
     const alreadyOnboarded = Boolean(profile.onboarded || member?.onboarded || hasSeenOnboardingLocal(profileKey))
-    if (!alreadyOnboarded) { router.replace('/wellness/bienvenida'); return }
+    if (!alreadyOnboarded) {
+      // Una sola redirección a la bienvenida por sesión: nunca debe atrapar al usuario en un bucle.
+      let yaRedirigido = false
+      try { yaRedirigido = sessionStorage.getItem('balaria-bienvenida-redirigida') === '1' } catch { /* sin storage */ }
+      if (!yaRedirigido) {
+        try { sessionStorage.setItem('balaria-bienvenida-redirigida', '1') } catch { /* sin storage */ }
+        router.replace('/wellness/bienvenida')
+        return
+      }
+    }
     const previous = Number(localStorage.getItem('balaria-last-visit-' + profileKey) || 0)
     localStorage.setItem('balaria-last-visit-' + profileKey, String(Date.now()))
     if (owned.length && previous && Date.now() - previous > 14 * 86400000) router.replace('/wellness/recompra')
@@ -1404,11 +1413,20 @@ export function WellnessScreen({
             {!demo && member && !profile.onboarded ? (
               <button type="button" className="wellness-button" onClick={completeOnboarding}>Entrar a Hoy</button>
             ) : (
-              <Link className="wellness-button" href={demo ? '/wellness/demo?screen=hoy' : '/wellness'}>
+              <Link
+                className="wellness-button"
+                href={demo ? '/wellness/demo?screen=hoy' : '/wellness'}
+                onClick={() => { if (!demo) markOnboardingSeen(profile.preferences) }}
+              >
                 {demo ? 'Explorar Hoy' : 'Volver a Hoy'}
               </Link>
             )}
             {(demo || !member) && <Link className="wellness-button wellness-button-secondary" href="/wellness/login">Ingresar a mi cuenta</Link>}
+            {!demo && member && (
+              <form action={signOutWellness}>
+                <button type="submit" className="wellness-button wellness-button-secondary">Cerrar sesión</button>
+              </form>
+            )}
           </div>
         </>
       )}

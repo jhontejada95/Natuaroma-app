@@ -40,6 +40,10 @@ export default async function CheckoutFailurePage({
             Ver productos
           </a>
         </div>
+        <p className="text-sm text-foreground/50">
+          ¿Venías de Balaria?{' '}
+          <a href="/wellness" className="underline hover:text-primary">Volver a mi espacio</a>
+        </p>
       </div>
     </div>
   )
