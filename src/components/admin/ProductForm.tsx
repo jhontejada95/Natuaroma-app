@@ -4,6 +4,9 @@ import { useState } from 'react'
 import { useFormStatus } from 'react-dom'
 import { Plus, X } from 'lucide-react'
 import { ProductImagesUploader } from '@/components/admin/ProductImagesUploader'
+import { AiAssistantBlock } from '@/components/admin/AiAssistantBlock'
+import { buildProductoPrompt } from '@/lib/aiPrompts'
+import { parseProductoMd } from '@/lib/mdImport'
 import { slugifyText } from '@/lib/supabase/storageUpload'
 
 const inputClass =
@@ -62,6 +65,13 @@ export function ProductForm({
   const [name, setName] = useState(initial?.name ?? '')
   const [slug, setSlug] = useState(initial?.slug ?? '')
   const [slugTouched, setSlugTouched] = useState(mode === 'edit' || Boolean(initial?.slug))
+  const [shortDescription, setShortDescription] = useState(initial?.short_description ?? '')
+  const [categoryId, setCategoryId] = useState(initial?.category_id ?? '')
+  const [presentation, setPresentation] = useState(initial?.presentation ?? '')
+  const [longDescription, setLongDescription] = useState(initial?.long_description ?? '')
+  const [ingredients, setIngredients] = useState(initial?.ingredients ?? '')
+  const [usage, setUsage] = useState(initial?.usage ?? '')
+  const [warnings, setWarnings] = useState(initial?.warnings ?? '')
   const [benefits, setBenefits] = useState<string[]>(initial?.benefits ?? [])
   const [benefitDraft, setBenefitDraft] = useState('')
   const [uploading, setUploading] = useState(false)
@@ -102,9 +112,69 @@ export function ProductForm({
     ...(benefitDraft.trim() ? [benefitDraft.trim()] : []),
   ].filter(Boolean)
 
+  function hasExistingContent() {
+    return Boolean(
+      name.trim() ||
+        slug.trim() ||
+        shortDescription.trim() ||
+        categoryId ||
+        presentation.trim() ||
+        longDescription.trim() ||
+        ingredients.trim() ||
+        usage.trim() ||
+        warnings.trim() ||
+        benefits.some((b) => b.trim()) ||
+        benefitDraft.trim()
+    )
+  }
+
+  function handleImportMarkdown(text: string) {
+    const result = parseProductoMd(text, {
+      validCategories: categories,
+    })
+
+    if (result.excedeLimite) {
+      return { avisos: result.avisos, excedeLimite: true }
+    }
+
+    setName(result.campos.nombre)
+    if (result.campos.slug) {
+      setSlug(result.campos.slug)
+      setSlugTouched(true)
+    } else if (mode === 'create') {
+      setSlug('')
+      setSlugTouched(false)
+    }
+    setPresentation(result.campos.presentacion)
+    setShortDescription(result.campos.descripcion_corta)
+    if (result.campos.categoria_id) {
+      setCategoryId(result.campos.categoria_id)
+    }
+    setBenefits(result.campos.beneficios)
+    setBenefitDraft('')
+    setLongDescription(result.campos.descripcion_larga)
+    setIngredients(result.campos.ingredientes)
+    setUsage(result.campos.modo_de_uso)
+    setWarnings(result.campos.advertencias)
+
+    return {
+      avisos: result.avisos,
+      imagenBrief: result.campos.imagen_brief,
+    }
+  }
+
   return (
     <form action={action} className="space-y-6">
       <input type="hidden" name="benefits_json" value={JSON.stringify(normalizedBenefits)} />
+
+      {/* Asistente de IA (plegable) */}
+      <AiAssistantBlock
+        getPrompt={() => buildProductoPrompt(categories.map((cat) => cat.name))}
+        hasExistingContent={hasExistingContent}
+        onImportText={handleImportMarkdown}
+        overwriteDescription="Esta ficha de producto ya tiene contenido. Si continúas, se reemplazarán nombre, slug, presentación, categoría, descripción, beneficios, ingredientes, modo de uso y advertencias. Precio, inventario, estado, canales e imágenes no se modifican."
+        importSuccessNote="Solo se actualizaron los textos y categoría de la ficha. Precio, inventario y estado se mantuvieron sin cambios."
+      />
 
       {/* Información básica */}
       <div className="bg-surface rounded-xl border border-outline-variant p-6 space-y-6">
@@ -156,7 +226,8 @@ export function ProductForm({
             id="description"
             name="description"
             rows={3}
-            defaultValue={initial?.short_description ?? ''}
+            value={shortDescription}
+            onChange={(e) => setShortDescription(e.target.value)}
             placeholder="Resumen breve para el catálogo y la cabecera del producto..."
             className={`${inputClass} resize-y`}
           />
@@ -233,7 +304,8 @@ export function ProductForm({
             <select
               id="category_id"
               name="category_id"
-              defaultValue={initial?.category_id ?? ''}
+              value={categoryId}
+              onChange={(e) => setCategoryId(e.target.value)}
               className={inputClass}
             >
               <option value="">Sin categoría</option>
@@ -301,7 +373,8 @@ export function ProductForm({
               type="text"
               id="presentation"
               name="presentation"
-              defaultValue={initial?.presentation ?? ''}
+              value={presentation}
+              onChange={(e) => setPresentation(e.target.value)}
               placeholder="Ej: 250 ml, 5 ml, 400 g"
               className={inputClass}
             />
@@ -316,7 +389,8 @@ export function ProductForm({
             id="long_description"
             name="long_description"
             rows={4}
-            defaultValue={initial?.long_description ?? ''}
+            value={longDescription}
+            onChange={(e) => setLongDescription(e.target.value)}
             placeholder="Historia, perfil sensorial o detalles adicionales del producto..."
             className={`${inputClass} resize-y`}
           />
@@ -330,7 +404,8 @@ export function ProductForm({
             id="ingredients"
             name="ingredients"
             rows={3}
-            defaultValue={initial?.ingredients ?? ''}
+            value={ingredients}
+            onChange={(e) => setIngredients(e.target.value)}
             placeholder="Lista clara de ingredientes botánicos..."
             className={`${inputClass} resize-y`}
           />
@@ -344,7 +419,8 @@ export function ProductForm({
             id="usage"
             name="usage"
             rows={4}
-            defaultValue={initial?.usage ?? ''}
+            value={usage}
+            onChange={(e) => setUsage(e.target.value)}
             placeholder={'Escribe un paso por línea si quieres mostrarlo numerado:\nAgita suavemente antes de usar.\nAplica de 3 a 5 gotas en el difusor.'}
             className={`${inputClass} resize-y`}
           />
@@ -358,7 +434,8 @@ export function ProductForm({
             id="warnings"
             name="warnings"
             rows={3}
-            defaultValue={initial?.warnings ?? ''}
+            value={warnings}
+            onChange={(e) => setWarnings(e.target.value)}
             placeholder="Uso externo únicamente. Mantener fuera del alcance de niños y mascotas..."
             className={`${inputClass} resize-y`}
           />

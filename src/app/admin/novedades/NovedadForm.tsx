@@ -24,6 +24,9 @@ import {
 } from '@/components/wellness/NovedadBodyRenderer'
 import '@/components/wellness/novedad-preview.css'
 import { DeleteNovedadModalButton } from './DeleteNovedadModalButton'
+import { AiAssistantBlock } from '@/components/admin/AiAssistantBlock'
+import { buildNovedadPrompt } from '@/lib/aiPrompts'
+import { parseNovedadMd } from '@/lib/mdImport'
 
 const inputClass =
   'w-full px-4 py-2.5 bg-surface-dim border border-outline-variant rounded-lg focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/10 transition-colors text-sm'
@@ -112,6 +115,7 @@ export interface CatalogProductOption {
   image: string
   isActive: boolean
   detail?: string
+  presentation?: string | null
 }
 
 export interface NovedadFormValues {
@@ -389,6 +393,48 @@ export function NovedadForm({
     [body, previewLinkedProducts]
   )
 
+  function hasExistingContent() {
+    return Boolean(
+      title.trim() ||
+        summary.trim() ||
+        body.trim() ||
+        selectedSlugs.length > 0 ||
+        (mode === 'create' && slug.trim())
+    )
+  }
+
+  function handleImportMarkdown(text: string) {
+    const result = parseNovedadMd(text, {
+      validProductSlugs: catalogProducts.map((p) => p.slug),
+    })
+
+    if (result.excedeLimite) {
+      return { avisos: result.avisos, excedeLimite: true }
+    }
+
+    const nextAvisos = [...result.avisos]
+
+    setTitle(result.campos.titulo)
+    if (mode === 'create') {
+      setSlug(result.campos.slug)
+      setSlugTouched(Boolean(result.campos.slug))
+    } else if (result.campos.slug && result.campos.slug !== slug) {
+      nextAvisos.push(
+        `El slug se mantuvo como "${slug}" porque estás editando una novedad existente.`
+      )
+    }
+    setSummary(result.campos.resumen)
+    setBody(result.campos.cuerpo)
+    setSelectedSlugs(result.campos.productos_relacionados)
+    setBodyTab('preview')
+    setValidationError('')
+
+    return {
+      avisos: nextAvisos,
+      imagenBrief: result.campos.imagen_brief,
+    }
+  }
+
   return (
     <form ref={formRef} action={action} onSubmit={handleFormSubmit} className="space-y-6">
       <input ref={intentRef} type="hidden" name="intent" defaultValue="save" />
@@ -412,6 +458,23 @@ export function NovedadForm({
           {validationError}
         </p>
       )}
+
+      {/* Asistente de IA (plegable) */}
+      <AiAssistantBlock
+        getPrompt={() =>
+          buildNovedadPrompt(
+            catalogProducts.map((p) => ({
+              slug: p.slug,
+              name: p.name,
+              presentation: p.presentation ?? '',
+            }))
+          )
+        }
+        hasExistingContent={hasExistingContent}
+        onImportText={handleImportMarkdown}
+        overwriteDescription="Esta novedad ya tiene contenido. Si continúas, se reemplazarán título, slug (si es nueva), resumen, texto y productos relacionados. La fecha de publicación y la imagen actual no se modifican."
+        importSuccessNote="Se abrió la pestaña Vista previa. La fecha de publicación no se modificó (permanece en borrador si aún no estaba publicada)."
+      />
 
       {/* Contenido principal */}
       <div className="space-y-6 rounded-xl border border-outline-variant bg-surface p-6">
