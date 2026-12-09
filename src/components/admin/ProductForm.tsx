@@ -7,7 +7,7 @@ import { ProductImagesUploader } from '@/components/admin/ProductImagesUploader'
 import { AiAssistantBlock } from '@/components/admin/AiAssistantBlock'
 import { buildProductoPrompt } from '@/lib/aiPrompts'
 import { parseProductoMd } from '@/lib/mdImport'
-import { slugifyText } from '@/lib/supabase/storageUpload'
+import { slugifyText, uploadAdminImage } from '@/lib/supabase/storageUpload'
 
 const inputClass =
   'w-full px-4 py-2.5 bg-surface-dim border border-outline-variant rounded-lg focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/10 transition-colors text-sm'
@@ -23,6 +23,11 @@ export interface ProductFormInitial {
   category_id: string
   visible_natuaroma: boolean
   visible_balaria: boolean
+  visible_catalogo: boolean
+  catalogo_destacado: boolean
+  catalogo_orden: number
+  uso_detallado: string
+  rituals: Array<{ id?: string; titulo: string; texto: string; imagen_url: string | null }>
   images: string[]
   presentation: string
   long_description: string
@@ -75,6 +80,9 @@ export function ProductForm({
   const [benefits, setBenefits] = useState<string[]>(initial?.benefits ?? [])
   const [benefitDraft, setBenefitDraft] = useState('')
   const [uploading, setUploading] = useState(false)
+  const [visibleCatalogo, setVisibleCatalogo] = useState(initial?.visible_catalogo ?? false)
+  const [rituals, setRituals] = useState(initial?.rituals ?? [])
+  const [ritualError, setRitualError] = useState('')
 
   const defaultStatus = mode === 'create' ? 'draft' : (initial?.status || 'draft')
   const defaultVisibleNatuaroma = mode === 'create' ? false : (initial?.visible_natuaroma ?? false)
@@ -166,6 +174,7 @@ export function ProductForm({
   return (
     <form action={action} className="space-y-6">
       <input type="hidden" name="benefits_json" value={JSON.stringify(normalizedBenefits)} />
+      <input type="hidden" name="rituals_json" value={JSON.stringify(rituals)} />
 
       {/* Asistente de IA (plegable) */}
       <AiAssistantBlock
@@ -336,8 +345,39 @@ export function ProductForm({
               />
               <span>Visible en Balaria</span>
             </label>
+            <label className="inline-flex items-center gap-2.5 text-sm text-foreground cursor-pointer">
+              <input type="checkbox" name="visible_catalogo" checked={visibleCatalogo} onChange={(e) => setVisibleCatalogo(e.target.checked)} className="h-4 w-4 accent-primary rounded" />
+              <span>Catálogo web</span>
+            </label>
+            {visibleCatalogo && <div className="flex flex-wrap items-center gap-4 pl-6">
+              <label className="inline-flex items-center gap-2 text-sm"><input type="checkbox" name="catalogo_destacado" defaultChecked={initial?.catalogo_destacado ?? false} className="h-4 w-4 accent-primary" />Destacado</label>
+              <label className="text-sm">Orden <input type="number" name="catalogo_orden" min="0" max="100000" step="1" defaultValue={initial?.catalogo_orden ?? 0} className={`${inputClass} w-28 mt-1`} /></label>
+            </div>}
           </div>
         </div>
+      </div>
+
+      <div className="bg-surface rounded-xl border border-outline-variant p-6 space-y-4">
+        <h2 className="font-display font-semibold text-primary">Contenido del catálogo web</h2>
+        <div><label htmlFor="uso_detallado" className={labelClass}>Uso detallado</label><textarea id="uso_detallado" name="uso_detallado" rows={5} maxLength={10000} defaultValue={initial?.uso_detallado ?? ''} className={inputClass} /></div>
+        <h3 className="font-semibold text-primary">Rituales</h3>
+        {rituals.map((ritual, index) => <div key={ritual.id ?? `new-${index}`} className="rounded-lg border border-outline-variant p-4 space-y-3">
+          <label className={labelClass}>Título <input type="text" maxLength={200} value={ritual.titulo} onChange={(e) => setRituals((old) => old.map((r, i) => i === index ? { ...r, titulo: e.target.value } : r))} className={inputClass} /></label>
+          <label className={labelClass}>Texto <textarea rows={4} maxLength={10000} value={ritual.texto} onChange={(e) => setRituals((old) => old.map((r, i) => i === index ? { ...r, texto: e.target.value } : r))} className={inputClass} /></label>
+          <label className={labelClass}>Imagen opcional (URL) <input type="url" value={ritual.imagen_url ?? ''} onChange={(e) => setRituals((old) => old.map((r, i) => i === index ? { ...r, imagen_url: e.target.value } : r))} className={inputClass} /></label>
+          <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" aria-label={`Subir imagen del ritual ${index + 1}`} onChange={async (e) => {
+            const file = e.target.files?.[0]
+            if (!file) return
+            setUploading(true)
+            const result = await uploadAdminImage({ bucket: 'productos', folder: slug, file, filePrefix: 'ritual' })
+            setUploading(false)
+            if (result.error) setRitualError(result.error)
+            else if (result.publicUrl) setRituals((old) => old.map((r, i) => i === index ? { ...r, imagen_url: result.publicUrl } : r))
+          }} />
+          <button type="button" onClick={() => setRituals((old) => old.filter((_, i) => i !== index))} className="text-sm text-error">Borrar ritual</button>
+        </div>)}
+        {ritualError && <p role="alert" className="text-sm text-error">{ritualError}</p>}
+        <button type="button" onClick={() => setRituals((old) => [...old, { titulo: '', texto: '', imagen_url: null }])} className="inline-flex items-center gap-2 rounded-lg border border-outline-variant px-4 py-2 text-sm"><Plus size={16} />Agregar ritual</button>
       </div>
 
       {/* Imágenes (Supabase Storage) */}

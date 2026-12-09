@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 260" fill="none" role="img" aria-label="Paisaje de montaña cafetera de Salento con neblina">
+  <title>Paisaje de montaña cafetera con neblina</title>
+  <defs>
+    <linearGradient id="mist-band-1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fcf9f4" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#fcf9f4" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#fcf9f4" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="mist-band-2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e8efe9" stop-opacity="0.1"/>
+      <stop offset="50%" stop-color="#fcf9f4" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#e8efe9" stop-opacity="0.1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cordillera lejana en neblina -->
+  <path d="M0 158 C88 124 144 92 224 102 C302 112 362 56 446 66 C530 76 594 114 676 92 C730 78 768 88 800 102 L800 260 L0 260 Z" fill="#b6ccb7" opacity="0.45"/>
+
+  <!-- Primera franja de neblina andina -->
+  <path d="M0 132 C140 116 260 152 410 136 C560 120 680 144 800 126 L800 176 L0 176 Z" fill="url(#mist-band-1)"/>
+
+  <!-- Ladera intermedia cafetera -->
+  <path d="M0 176 C92 146 182 118 286 144 C378 166 448 112 548 124 C644 136 720 156 800 134 L800 260 L0 260 Z" fill="#506352" opacity="0.62"/>
+
+  <!-- Siluetas diminutas de palmas de cera en la cresta -->
+  <g stroke="#223426" stroke-linecap="round" opacity="0.72">
+    <path d="M188 134 L189 96" stroke-width="1.5"/>
+    <path d="M189 97 C182 91 176 91 171 96 M189 97 C196 91 202 91 206 97 M189 97 C188 88 190 83 193 80" stroke-width="1.1"/>
+    <path d="M214 138 L215 108" stroke-width="1.3"/>
+    <path d="M215 109 C209 104 204 105 200 109 M215 109 C221 104 226 105 229 109" stroke-width="1"/>
+    <path d="M538 126 L539 92" stroke-width="1.5"/>
+    <path d="M539 93 C532 87 526 88 521 93 M539 93 C546 87 552 88 556 93 M539 93 C538 84 541 80 544 77" stroke-width="1.1"/>
+    <path d="M562 129 L561 105" stroke-width="1.2"/>
+    <path d="M561 106 C556 102 552 103 548 106 M561 106 C566 102 570 103 573 106" stroke-width="0.95"/>
+  </g>
+
+  <!-- Segunda capa de neblina suave -->
+  <path d="M0 170 C150 154 270 194 420 176 C560 158 670 184 800 164 L800 212 L0 212 Z" fill="url(#mist-band-2)"/>
+
+  <!-- Primer plano: loma verde bosque con curvas de cultivo -->
+  <path d="M0 202 C110 182 215 196 330 214 C465 234 590 184 716 196 C754 200 780 206 800 212 L800 260 L0 260 Z" fill="#223426"/>
+
+  <!-- Líneas editoriales de relieve topográfico -->
+  <g stroke="#d2e8d2" stroke-width="1" stroke-linecap="round" opacity="0.28">
+    <path d="M24 222 C132 204 236 218 352 232 C474 246 602 206 764 218"/>
+    <path d="M84 240 C196 226 306 244 434 248 C550 250 656 224 786 236"/>
+  </g>
+</svg>

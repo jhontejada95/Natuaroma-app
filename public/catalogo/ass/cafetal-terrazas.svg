@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220" fill="none" role="img" aria-label="Cafetal y terrazas de cultivo en la montaña del Quindío">
+  <title>Cafetal y terrazas de cultivo</title>
+  <!-- Colina superior suave -->
+  <path d="M12 96 C94 56 176 52 264 78 C326 96 372 86 408 72 L408 206 L12 206 Z" fill="#e8efe9"/>
+
+  <!-- Terraza media -->
+  <path d="M12 126 C112 92 214 96 312 124 C354 136 384 132 408 124 L408 206 L12 206 Z" fill="#d2e8d2" opacity="0.85"/>
+
+  <!-- Terraza inferior bosque -->
+  <path d="M12 162 C126 134 246 144 352 168 C378 174 394 172 408 168 L408 206 L12 206 Z" fill="#384b3b" opacity="0.18"/>
+
+  <!-- Surcos rítmicos de cafetal en curvas de nivel -->
+  <g stroke="#223426" stroke-linecap="round">
+    <path d="M22 104 C104 68 188 66 276 90 C330 105 372 98 398 86" stroke-width="1.35" opacity="0.55"/>
+    <path d="M20 120 C112 86 202 88 292 114 C340 128 378 122 400 112" stroke-width="1.5" opacity="0.72"/>
+    <path d="M18 138 C118 108 214 112 310 138 C354 150 384 146 402 138" stroke-width="1.6" opacity="0.85"/>
+    <path d="M18 158 C126 132 232 138 334 162 C368 170 390 168 402 162" stroke-width="1.7"/>
+    <path d="M22 180 C138 158 248 164 356 184 C378 188 392 188 402 184" stroke-width="1.4" opacity="0.7"/>
+  </g>
+
+  <!-- Arbustos de café estilizados (trazo herbario) sobre las terrazas -->
+  <g stroke="#223426" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Grupo izquierdo -->
+    <path d="M74 114 C70 105 74 96 82 94 C86 101 82 110 74 114 Z" fill="#fcf9f4"/>
+    <path d="M84 112 C88 103 96 98 103 101 C100 109 92 114 84 112 Z" fill="#fcf9f4"/>
+    <path d="M138 96 C135 88 139 81 146 79 C149 86 145 93 138 96 Z" fill="#fcf9f4"/>
+    <path d="M148 95 C152 88 159 84 165 86 C162 93 155 97 148 95 Z" fill="#fcf9f4"/>
+
+    <!-- Grupo central-derecho -->
+    <path d="M236 132 C232 123 237 114 245 112 C249 120 245 128 236 132 Z" fill="#fcf9f4"/>
+    <path d="M248 130 C252 121 261 117 268 120 C264 128 256 132 248 130 Z" fill="#fcf9f4"/>
+    <path d="M312 152 C308 143 313 135 321 133 C324 140 320 148 312 152 Z" fill="#fcf9f4"/>
+    <path d="M323 150 C328 142 336 138 342 141 C339 149 331 153 323 150 Z" fill="#fcf9f4"/>
+  </g>
+
+  <!-- Cerezas de café en tono ocre tierra -->
+  <g fill="#725b27">
+    <circle cx="80" cy="109" r="2.2"/>
+    <circle cx="85" cy="113" r="1.8"/>
+    <circle cx="144" cy="92" r="2"/>
+    <circle cx="243" cy="127" r="2.3"/>
+    <circle cx="249" cy="131" r="1.9"/>
+    <circle cx="318" cy="147" r="2.1"/>
+  </g>
+
+  <!-- Palma de cera distante en el horizonte derecho -->
+  <g stroke="#384b3b" stroke-linecap="round" opacity="0.65">
+    <path d="M348 84 L349 44" stroke-width="1.6"/>
+    <path d="M349 45 C340 38 332 39 326 45 M349 45 C358 38 366 39 371 45 M349 45 C348 34 352 28 356 25" stroke-width="1.2"/>
+  </g>
+
+  <!-- Marco fino inferior editorial -->
+  <line x1="12" y1="206" x2="408" y2="206" stroke="#725b27" stroke-width="1" opacity="0.55"/>
+</svg>

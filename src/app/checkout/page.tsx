@@ -9,6 +9,7 @@ import { DEPARTMENTS, getShippingCost } from '@/lib/shipping'
 import { getProductImage, PRODUCT_PLACEHOLDER } from '@/lib/productImages'
 import { usePathname } from 'next/navigation'
 import { EmptyBagParticles } from '@/components/EmptyBagParticles'
+import municipios from '@/lib/colombiaMunicipios.json'
 
 
 const inputClass = "w-full min-h-11 bg-transparent border-b-2 border-outline focus:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary py-3 font-body text-on-surface placeholder:text-on-surface-variant transition-colors duration-200"
@@ -29,6 +30,8 @@ export function CheckoutView({ initialEmail = '', initialName = '' }: { initialE
   const search = useSyncExternalStore(() => () => {}, () => window.location.search, () => '')
   const errorMessage = new URLSearchParams(search).get('error')
   const [departamento, setDepartamento] = useState('')
+  const [ciudad, setCiudad] = useState('')
+  const listaMunicipios = (municipios as Record<string, string[]>)[departamento] ?? []
   const [email, setEmail] = useState(initialEmail)
   const [fullName, setFullName] = useState(initialName)
   const emailTouched = useRef(false)
@@ -76,6 +79,7 @@ export function CheckoutView({ initialEmail = '', initialName = '' }: { initialE
 
   const handleSubmit = async (formData: FormData) => {
     formData.append('cartItems', JSON.stringify(items))
+    if (withinWellness) formData.append('origin', 'wellness')
     formData.append('shipping_cost', shippingCost.toString())
     await createOrder(formData)
     clearCart()
@@ -152,7 +156,7 @@ export function CheckoutView({ initialEmail = '', initialName = '' }: { initialE
                       name="departamento"
                       required
                       value={departamento}
-                      onChange={e => setDepartamento(e.target.value)}
+                      onChange={e => { setDepartamento(e.target.value); setCiudad('') }}
                       className="w-full min-h-11 bg-transparent border-b-2 border-outline focus:border-primary py-3 font-body text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-200"
                     >
                       <option value="">Selecciona tu departamento</option>
@@ -165,7 +169,20 @@ export function CheckoutView({ initialEmail = '', initialName = '' }: { initialE
 
                 <div>
                   <label htmlFor="ciudad" className={labelClass}>Ciudad / Municipio</label>
-                  <input type="text" id="ciudad" name="ciudad" required placeholder="Tu ciudad de entrega" className={inputClass} />
+                  <select
+                    id="ciudad"
+                    name="ciudad"
+                    required
+                    value={ciudad}
+                    onChange={e => setCiudad(e.target.value)}
+                    disabled={!departamento}
+                    className="w-full min-h-11 bg-transparent border-b-2 border-outline focus:border-primary py-3 font-body text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-200 disabled:opacity-60"
+                  >
+                    <option value="">{departamento ? 'Selecciona tu municipio' : 'Primero elige tu departamento'}</option>
+                    {listaMunicipios.map(m => (
+                      <option key={m} value={m}>{m}</option>
+                    ))}
+                  </select>
                 </div>
 
                 <div>

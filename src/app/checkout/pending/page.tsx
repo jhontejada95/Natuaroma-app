@@ -4,7 +4,7 @@ import Link from 'next/link'
 export default async function CheckoutPendingPage({
   searchParams,
 }: {
-  searchParams: Promise<{ order?: string }>
+  searchParams: Promise<{ order?: string; from?: string }>
 }) {
   const params = await searchParams
 
@@ -36,7 +36,7 @@ export default async function CheckoutPendingPage({
         </div>
 
         <Link
-          href="/"
+          href={params?.from === 'wellness' ? '/wellness' : '/'}
           className="inline-block py-3 px-8 bg-primary text-surface rounded-xl font-semibold hover:bg-primary-container transition-colors"
         >
           Volver al Inicio

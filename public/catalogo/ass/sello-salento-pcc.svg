@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" role="img" aria-label="Sello Salento, Quindío · Paisaje Cultural Cafetero">
+  <title>Sello Salento, Quindío · Paisaje Cultural Cafetero</title>
+  <defs>
+    <!-- Arco superior para el texto de origen -->
+    <path id="sello-arco-sup" d="M 32,100 A 68,68 0 1,1 168,100"/>
+    <!-- Arco inferior legible de izquierda a derecha -->
+    <path id="sello-arco-inf" d="M 24,100 A 76,76 0 0,0 176,100"/>
+  </defs>
+
+  <!-- Fondo pergamino translúcido suave -->
+  <circle cx="100" cy="100" r="93" fill="#fcf9f4" fill-opacity="0.92"/>
+
+  <!-- Doble anillo exterior de sello editorial -->
+  <circle cx="100" cy="100" r="91" stroke="#223426" stroke-width="1.6"/>
+  <circle cx="100" cy="100" r="85" stroke="#725b27" stroke-width="0.9" stroke-dasharray="2.4 2.4"/>
+  <circle cx="100" cy="100" r="56" stroke="#223426" stroke-width="1.1" opacity="0.75"/>
+
+  <!-- Texto curvo superior -->
+  <text fill="#223426" font-family="Georgia, 'Noto Serif', serif" font-size="11.2" font-weight="600" letter-spacing="2.2">
+    <textPath href="#sello-arco-sup" startOffset="50%" text-anchor="middle">SALENTO, QUINDÍO</textPath>
+  </text>
+
+  <!-- Texto curvo inferior -->
+  <text fill="#384b3b" font-family="Georgia, 'Noto Serif', serif" font-size="8.6" font-weight="600" letter-spacing="1.4">
+    <textPath href="#sello-arco-inf" startOffset="50%" text-anchor="middle">PAISAJE CULTURAL CAFETERO</textPath>
+  </text>
+
+  <!-- Separadores botánicos laterales (granos / hojas) -->
+  <g fill="#725b27">
+    <circle cx="29" cy="100" r="2.2"/>
+    <circle cx="171" cy="100" r="2.2"/>
+  </g>
+
+  <!-- Emblema central: montaña cafetera + palma de cera -->
+  <g stroke="#223426" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Cordillera -->
+    <path d="M56 122 C70 106 82 104 94 114 C106 100 120 102 144 122" stroke-width="1.35" fill="#e8efe9"/>
+    <path d="M62 126 C82 119 118 119 138 126" stroke="#725b27" stroke-width="1.1"/>
+    <!-- Palma de cera estilizada en el centro -->
+    <path d="M100 118 C99.5 104 100.5 92 100 76" stroke-width="2"/>
+    <path d="M100 77 C91 69 82 68 75 74" stroke-width="1.3"/>
+    <path d="M100 77 C109 69 118 68 125 74" stroke-width="1.3"/>
+    <path d="M100 77 C93 64 89 58 84 56" stroke-width="1.15"/>
+    <path d="M100 77 C107 64 111 58 116 56" stroke-width="1.15"/>
+    <path d="M100 76 C99 66 100 58 102 52" stroke-width="1.15"/>
+    <path d="M100 79 C91 79 84 83 80 88" stroke="#384b3b" stroke-width="1.1"/>
+    <path d="M100 79 C109 79 116 83 120 88" stroke="#384b3b" stroke-width="1.1"/>
+  </g>
+
+  <!-- Año de origen -->
+  <text x="100" y="142" text-anchor="middle" fill="#725b27" font-family="Georgia, 'Noto Serif', serif" font-size="9.5" font-style="italic" letter-spacing="1.6">desde 1991</text>
+</svg>

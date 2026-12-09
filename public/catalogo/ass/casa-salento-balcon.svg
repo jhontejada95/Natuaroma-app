@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" fill="none" role="img" aria-label="Casa cafetera típica de Salento con balcón en madera">
+  <title>Casa cafetera típica de Salento con balcón</title>
+  <!-- Línea de calle empedrada y zócalo -->
+  <line x1="20" y1="234" x2="340" y2="234" stroke="#223426" stroke-width="1.4" stroke-linecap="round"/>
+  <rect x="44" y="96" width="272" height="138" fill="#fcf9f4" stroke="#223426" stroke-width="1.6"/>
+
+  <!-- Zócalo tradicional pintado en verde bosque -->
+  <rect x="44" y="198" width="272" height="36" fill="#223426" opacity="0.14"/>
+  <line x1="44" y1="198" x2="316" y2="198" stroke="#223426" stroke-width="1.3"/>
+
+  <!-- Techo a dos aguas con alero amplio de teja de barro -->
+  <path d="M24 98 L58 46 L302 46 L336 98 Z" fill="#725b27" opacity="0.22" stroke="#223426" stroke-width="1.7" stroke-linejoin="round"/>
+  <line x1="58" y1="46" x2="302" y2="46" stroke="#725b27" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Hileras sutiles de teja -->
+  <g stroke="#725b27" stroke-width="1" opacity="0.65">
+    <path d="M46 64 L314 64"/>
+    <path d="M35 80 L325 80"/>
+    <path d="M84 46 L68 98 M116 46 L104 98 M148 46 L140 98 M180 46 L180 98 M212 46 L220 98 M244 46 L256 98 M276 46 L292 98"/>
+  </g>
+  <!-- Canes de madera bajo el alero -->
+  <g stroke="#223426" stroke-width="1.6" stroke-linecap="round">
+    <line x1="58" y1="98" x2="58" y2="105"/>
+    <line x1="92" y1="98" x2="92" y2="105"/>
+    <line x1="126" y1="98" x2="126" y2="105"/>
+    <line x1="160" y1="98" x2="160" y2="105"/>
+    <line x1="194" y1="98" x2="194" y2="105"/>
+    <line x1="228" y1="98" x2="228" y2="105"/>
+    <line x1="262" y1="98" x2="262" y2="105"/>
+    <line x1="296" y1="98" x2="296" y2="105"/>
+  </g>
+
+  <!-- Planta alta: puertas de balcón con postigos de madera -->
+  <g stroke="#223426" stroke-width="1.4" stroke-linejoin="round">
+    <!-- Puerta izquierda -->
+    <rect x="74" y="109" width="38" height="58" fill="#d2e8d2"/>
+    <line x1="93" y1="109" x2="93" y2="167"/>
+    <rect x="79" y="114" width="10" height="22" fill="#fcf9f4" stroke-width="1"/>
+    <rect x="97" y="114" width="10" height="22" fill="#fcf9f4" stroke-width="1"/>
+    <!-- Puerta central -->
+    <rect x="161" y="109" width="38" height="58" fill="#d2e8d2"/>
+    <line x1="180" y1="109" x2="180" y2="167"/>
+    <rect x="166" y="114" width="10" height="22" fill="#fcf9f4" stroke-width="1"/>
+    <rect x="184" y="114" width="10" height="22" fill="#fcf9f4" stroke-width="1"/>
+    <!-- Puerta derecha -->
+    <rect x="248" y="109" width="38" height="58" fill="#d2e8d2"/>
+    <line x1="267" y1="109" x2="267" y2="167"/>
+    <rect x="253" y="114" width="10" height="22" fill="#fcf9f4" stroke-width="1"/>
+    <rect x="271" y="114" width="10" height="22" fill="#fcf9f4" stroke-width="1"/>
+  </g>
+
+  <!-- Balcón corrido tradicional con balaustrada calada -->
+  <rect x="34" y="146" width="292" height="26" fill="#fcf9f4" stroke="#223426" stroke-width="1.5"/>
+  <rect x="30" y="168" width="300" height="6" fill="#725b27" opacity="0.45" stroke="#223426" stroke-width="1.3"/>
+  <!-- Barrotes torneados del balcón -->
+  <g stroke="#223426" stroke-width="1.15">
+    <line x1="48" y1="146" x2="48" y2="168"/>
+    <line x1="62" y1="146" x2="62" y2="168"/>
+    <line x1="76" y1="146" x2="76" y2="168"/>
+    <line x1="90" y1="146" x2="90" y2="168"/>
+    <line x1="104" y1="146" x2="104" y2="168"/>
+    <line x1="118" y1="146" x2="118" y2="168"/>
+    <line x1="132" y1="146" x2="132" y2="168"/>
+    <line x1="146" y1="146" x2="146" y2="168"/>
+    <line x1="160" y1="146" x2="160" y2="168"/>
+    <line x1="174" y1="146" x2="174" y2="168"/>
+    <line x1="188" y1="146" x2="188" y2="168"/>
+    <line x1="202" y1="146" x2="202" y2="168"/>
+    <line x1="216" y1="146" x2="216" y2="168"/>
+    <line x1="230" y1="146" x2="230" y2="168"/>
+    <line x1="244" y1="146" x2="244" y2="168"/>
+    <line x1="258" y1="146" x2="258" y2="168"/>
+    <line x1="272" y1="146" x2="272" y2="168"/>
+    <line x1="286" y1="146" x2="286" y2="168"/>
+    <line x1="300" y1="146" x2="300" y2="168"/>
+    <line x1="314" y1="146" x2="314" y2="168"/>
+  </g>
+  <!-- Ménsulas de soporte bajo el balcón -->
+  <g stroke="#223426" stroke-width="1.3" stroke-linecap="round">
+    <path d="M56 174 L56 184 L48 174"/>
+    <path d="M138 174 L138 184 L130 174"/>
+    <path d="M222 174 L222 184 L214 174"/>
+    <path d="M304 174 L304 184 L296 174"/>
+  </g>
+
+  <!-- Materas colgantes con helechos y geranios en el balcón -->
+  <g stroke="#223426" stroke-width="1.15" stroke-linecap="round">
+    <!-- Matera izq -->
+    <path d="M126 146 C121 138 118 134 114 132 M128 146 C130 137 132 132 136 130 M124 146 C124 139 125 135 126 131" stroke="#384b3b"/>
+    <path d="M119 146 L135 146 L132 154 L122 154 Z" fill="#725b27" opacity="0.65"/>
+    <!-- Matera der -->
+    <path d="M234 146 C229 138 226 134 222 132 M236 146 C238 137 240 132 244 130 M232 146 C232 139 233 135 234 131" stroke="#384b3b"/>
+    <path d="M227 146 L243 146 L240 154 L230 154 Z" fill="#725b27" opacity="0.65"/>
+  </g>
+
+  <!-- Planta baja: portón principal de doble hoja y ventanas con celosía -->
+  <g stroke="#223426" stroke-width="1.4" stroke-linejoin="round">
+    <!-- Portón central -->
+    <rect x="155" y="182" width="50" height="52" fill="#384b3b" opacity="0.24"/>
+    <line x1="180" y1="182" x2="180" y2="234"/>
+    <rect x="161" y="188" width="13" height="17" fill="#fcf9f4" stroke-width="1"/>
+    <rect x="186" y="188" width="13" height="17" fill="#fcf9f4" stroke-width="1"/>
+    <rect x="161" y="211" width="13" height="16" fill="#fcf9f4" stroke-width="1"/>
+    <rect x="186" y="211" width="13" height="16" fill="#fcf9f4" stroke-width="1"/>
+    <!-- Ventana izquierda -->
+    <rect x="74" y="186" width="40" height="32" fill="#e8efe9"/>
+    <line x1="94" y1="186" x2="94" y2="218"/>
+    <line x1="70" y1="218" x2="118" y2="218" stroke-width="1.8"/>
+    <!-- Ventana derecha -->
+    <rect x="246" y="186" width="40" height="32" fill="#e8efe9"/>
+    <line x1="266" y1="186" x2="266" y2="218"/>
+    <line x1="242" y1="218" x2="290" y2="218" stroke-width="1.8"/>
+  </g>
+</svg>

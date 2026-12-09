@@ -1,0 +1,101 @@
+/* Catálogo editorial Natuaroma · Salento, Quindío */
+
+.cat-page {
+  background-color: #fcf9f4;
+  color: #1c1c19;
+}
+
+.cat-page :is(a, button):focus-visible,
+.cat-sheet-panel :is(a, button):focus-visible {
+  outline: 2px solid #223426;
+  outline-offset: 3px;
+}
+
+.cat-dark-surface :is(a, button):focus-visible {
+  outline: 2px solid #fedf9e;
+  outline-offset: 3px;
+}
+
+/* Franja compacta superior del catálogo */
+.cat-hero-strip {
+  background: linear-gradient(180deg, #edf2ea 0%, #f6f3ec 70%, #fcf9f4 100%);
+}
+
+/* Tarjetas interactivas */
+.cat-card {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease;
+  touch-action: manipulation;
+}
+
+.cat-card:active {
+  transform: scale(0.985);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cat-card:hover {
+    transform: translate3d(0, -3px, 0);
+    box-shadow: 0 14px 32px rgba(34, 52, 38, 0.09);
+    border-color: #8ea68e;
+  }
+}
+
+/* Animación suave del bottom sheet (celular) y modal centrado (escritorio) */
+@keyframes cat-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cat-sheet-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes cat-modal-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.cat-modal-backdrop {
+  animation: cat-backdrop-in 190ms ease-out both;
+}
+
+.cat-sheet-panel {
+  animation: cat-sheet-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (min-width: 640px) {
+  .cat-sheet-panel {
+    animation: cat-modal-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cat-page *,
+  .cat-page *::before,
+  .cat-page *::after,
+  .cat-modal-backdrop,
+  .cat-sheet-panel {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

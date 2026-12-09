@@ -22,9 +22,10 @@ export default async function EditProductPage({
   const { error: errorMsg } = await searchParams
   const supabase = createAdminClient()
 
-  const [{ data: product }, { data: categories }] = await Promise.all([
+  const [{ data: product }, { data: categories }, { data: rituals }] = await Promise.all([
     supabase.from('products').select('*').eq('id', id).single(),
     supabase.from('categories').select('id, name').order('name', { ascending: true }),
+    supabase.from('product_rituals').select('id, titulo, texto, imagen_url').eq('product_id', id).order('orden', { ascending: true }).order('created_at', { ascending: true }),
   ])
 
   if (!product) notFound()
@@ -67,6 +68,11 @@ export default async function EditProductPage({
           category_id: product.category_id ?? '',
           visible_natuaroma: product.visible_natuaroma ?? false,
           visible_balaria: product.visible_balaria ?? false,
+          visible_catalogo: product.visible_catalogo ?? false,
+          catalogo_destacado: product.catalogo_destacado ?? false,
+          catalogo_orden: product.catalogo_orden ?? 0,
+          uso_detallado: product.uso_detallado ?? '',
+          rituals: rituals ?? [],
           images: Array.isArray(product.images) ? product.images : [],
           presentation: product.presentation ?? '',
           long_description: product.long_description ?? '',

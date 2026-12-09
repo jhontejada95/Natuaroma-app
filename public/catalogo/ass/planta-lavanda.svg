@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 200" fill="none" role="img" aria-label="Espiga botánica de lavanda">
+  <title>Lavanda</title>
+  <!-- Tallo principal y tallo secundario -->
+  <path d="M58 192 C58 154 60 112 63 32" stroke="#223426" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M59 148 C48 134 39 116 36 86" stroke="#384b3b" stroke-width="1.35" stroke-linecap="round"/>
+
+  <!-- Hojas basales estrechas -->
+  <path d="M58 168 C46 158 38 148 34 136 C44 142 52 152 58 168 Z" fill="#d2e8d2" stroke="#223426" stroke-width="1.1"/>
+  <path d="M59 162 C70 150 79 138 85 124 C75 132 66 144 59 162 Z" fill="#d2e8d2" stroke="#223426" stroke-width="1.1"/>
+  <path d="M59 144 C70 135 78 124 82 112" stroke="#384b3b" stroke-width="1.2" stroke-linecap="round"/>
+
+  <!-- Cáliz y flores de la espiga principal -->
+  <g stroke="#223426" stroke-width="1.15" stroke-linejoin="round">
+    <ellipse cx="63" cy="24" rx="4.2" ry="6.5" fill="#e8efe9"/>
+    <ellipse cx="56" cy="36" rx="4.5" ry="6.2" transform="rotate(-24 56 36)" fill="#d2e8d2"/>
+    <ellipse cx="70" cy="36" rx="4.5" ry="6.2" transform="rotate(24 70 36)" fill="#e8efe9"/>
+    <ellipse cx="54" cy="51" rx="4.8" ry="6.5" transform="rotate(-28 54 51)" fill="#e8efe9"/>
+    <ellipse cx="71" cy="51" rx="4.8" ry="6.5" transform="rotate(28 71 51)" fill="#d2e8d2"/>
+    <ellipse cx="53" cy="67" rx="5" ry="6.8" transform="rotate(-30 53 67)" fill="#d2e8d2"/>
+    <ellipse cx="71" cy="67" rx="5" ry="6.8" transform="rotate(30 71 67)" fill="#e8efe9"/>
+    <ellipse cx="53" cy="84" rx="4.8" ry="6.4" transform="rotate(-28 53 84)" fill="#e8efe9"/>
+    <ellipse cx="70" cy="84" rx="4.8" ry="6.4" transform="rotate(28 70 84)" fill="#d2e8d2"/>
+    <ellipse cx="54" cy="100" rx="4.4" ry="5.8" transform="rotate(-24 54 100)" fill="#d2e8d2"/>
+    <ellipse cx="68" cy="100" rx="4.4" ry="5.8" transform="rotate(24 68 100)" fill="#e8efe9"/>
+  </g>
+
+  <!-- Espiga lateral pequeña -->
+  <g stroke="#384b3b" stroke-width="1.1">
+    <ellipse cx="36" cy="76" rx="3.4" ry="5.2" fill="#e8efe9"/>
+    <ellipse cx="31" cy="88" rx="3.6" ry="5" transform="rotate(-24 31 88)" fill="#d2e8d2"/>
+    <ellipse cx="42" cy="88" rx="3.6" ry="5" transform="rotate(24 42 88)" fill="#e8efe9"/>
+    <ellipse cx="32" cy="101" rx="3.5" ry="4.8" transform="rotate(-24 32 101)" fill="#e8efe9"/>
+    <ellipse cx="43" cy="101" rx="3.5" ry="4.8" transform="rotate(24 43 101)" fill="#d2e8d2"/>
+  </g>
+
+  <!-- Puntos botánicos sutiles de polen en ocre -->
+  <g fill="#725b27" opacity="0.7">
+    <circle cx="63" cy="24" r="1.2"/>
+    <circle cx="56" cy="51" r="1.1"/>
+    <circle cx="70" cy="67" r="1.1"/>
+    <circle cx="36" cy="76" r="1"/>
+  </g>
+</svg>

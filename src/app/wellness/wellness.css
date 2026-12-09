@@ -385,3 +385,30 @@ html[data-balaria-theme-transition]::view-transition-new(root){animation:wellnes
 @keyframes wellness-modal-in{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes wellness-check-draw{to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){.wellness-modal-backdrop,.wellness-modal-card,.wellness-player-script-layer,.wellness-player-script-sheet,.wellness-player-ring,.wellness-player-core{transition:none!important;animation:none!important}.wellness-check-circle,.wellness-check-mark{stroke-dashoffset:0!important;animation:none!important}}
+
+/* Checkout dentro de Balaria en modo oscuro automatico (preferencia del sistema): contraste legible */
+@media (prefers-color-scheme:dark){
+  .wellness-root[data-theme=auto] .wellness-checkout-shell h1,
+  .wellness-root[data-theme=auto] .wellness-checkout-shell h2,
+  .wellness-root[data-theme=auto] .wellness-checkout-shell h3,
+  .wellness-root[data-theme=auto] .wellness-checkout-shell [class*="text-primary"],
+  .wellness-root[data-theme=auto] .wellness-checkout-shell [class*="text-foreground"]{color:var(--ink)!important}
+  .wellness-root[data-theme=auto] .wellness-checkout-shell [class*="text-on-surface"],
+  .wellness-root[data-theme=auto] .wellness-checkout-shell label,
+  .wellness-root[data-theme=auto] .wellness-checkout-shell p{color:var(--muted)!important}
+  .wellness-root[data-theme=auto] .wellness-checkout-shell input,
+  .wellness-root[data-theme=auto] .wellness-checkout-shell select{color:var(--ink)}
+  .wellness-root[data-theme=auto] .wellness-checkout-shell input::placeholder{color:color-mix(in srgb,var(--muted) 70%,transparent)}
+  .wellness-root[data-theme=auto] .wellness-checkout-shell select option{background:#122e24;color:#ede9de}
+}
+/* Mismo refuerzo para el tema oscuro elegido a mano (noche) */
+.wellness-root[data-theme=noche] .wellness-checkout-shell h3,
+.wellness-root[data-theme=noche] .wellness-checkout-shell [class*="text-primary"],
+.wellness-root[data-theme=noche] .wellness-checkout-shell [class*="text-foreground"],
+html[data-balaria-theme=noche] .wellness-root[data-theme=auto] .wellness-checkout-shell h3,
+html[data-balaria-theme=noche] .wellness-root[data-theme=auto] .wellness-checkout-shell [class*="text-primary"],
+html[data-balaria-theme=noche] .wellness-root[data-theme=auto] .wellness-checkout-shell [class*="text-foreground"]{color:var(--ink)!important}
+.wellness-root[data-theme=noche] .wellness-checkout-shell label,
+.wellness-root[data-theme=noche] .wellness-checkout-shell p,
+html[data-balaria-theme=noche] .wellness-root[data-theme=auto] .wellness-checkout-shell label,
+html[data-balaria-theme=noche] .wellness-root[data-theme=auto] .wellness-checkout-shell p{color:var(--muted)!important}

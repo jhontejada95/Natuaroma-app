@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 320" fill="none" role="img" aria-label="Palma de cera del Quindío">
+  <title>Palma de cera del Quindío</title>
+  <!-- Estípite delgado anillado (Ceroxylon quindiuense) -->
+  <path d="M90 314 C89 266 91 218 93 166 C94 134 93 108 91 88" stroke="#223426" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="M91.5 314 C91 266 93 218 94.5 166 C95.5 134 94.5 108 92.5 88" stroke="#725b27" stroke-width="1.3" stroke-linecap="round" opacity="0.55"/>
+  <!-- Anillos característicos del tronco ceroso -->
+  <g stroke="#fcf9f4" stroke-width="1.1" stroke-linecap="round" opacity="0.82">
+    <path d="M87.4 294 L93.2 293.6"/>
+    <path d="M87.5 278 L93.2 277.6"/>
+    <path d="M87.8 262 L93.4 261.6"/>
+    <path d="M88.2 246 L93.7 245.6"/>
+    <path d="M88.6 230 L94.1 229.6"/>
+    <path d="M89.2 214 L94.6 213.6"/>
+    <path d="M89.8 198 L95.1 197.6"/>
+    <path d="M90.3 182 L95.5 181.6"/>
+    <path d="M90.6 166 L95.6 165.6"/>
+    <path d="M90.8 150 L95.5 149.6"/>
+    <path d="M90.6 134 L95.1 133.6"/>
+    <path d="M90.1 118 L94.3 117.6"/>
+    <path d="M89.4 104 L93.4 103.6"/>
+  </g>
+  <!-- Raíces y suelo editorial -->
+  <path d="M62 314 Q90 307 118 314" stroke="#725b27" stroke-width="1.2" stroke-linecap="round" opacity="0.65"/>
+  <path d="M74 316 Q90 312 106 316" stroke="#384b3b" stroke-width="1" stroke-linecap="round" opacity="0.45"/>
+
+  <!-- Corona de frondas pinnadas arqueadas -->
+  <!-- Fronda central erguida -->
+  <path d="M91 88 C90 62 93 36 101 16" stroke="#223426" stroke-width="2" stroke-linecap="round"/>
+  <g stroke="#384b3b" stroke-width="1.25" stroke-linecap="round">
+    <path d="M91 74 C82 66 76 58 73 48"/>
+    <path d="M91.5 64 C83 56 78 46 76 36"/>
+    <path d="M92.5 52 C85 45 81 36 80 26"/>
+    <path d="M94.5 40 C89 34 86 26 86 19"/>
+    <path d="M91 74 C99 66 105 56 109 47"/>
+    <path d="M92 62 C100 54 107 45 111 36"/>
+    <path d="M93.5 50 C101 43 107 35 111 27"/>
+    <path d="M96 38 C102 32 107 26 110 20"/>
+  </g>
+
+  <!-- Fronda izquierda alta -->
+  <path d="M90 88 C74 66 48 52 20 56" stroke="#223426" stroke-width="2" stroke-linecap="round"/>
+  <g stroke="#223426" stroke-width="1.2" stroke-linecap="round">
+    <path d="M78 74 C70 80 64 89 61 98"/>
+    <path d="M68 66 C59 73 52 83 48 93"/>
+    <path d="M56 60 C47 68 40 78 36 89"/>
+    <path d="M44 57 C35 64 29 73 25 83"/>
+    <path d="M32 56 C24 62 19 70 16 78"/>
+    <path d="M74 71 C70 59 64 49 56 41"/>
+    <path d="M62 63 C57 52 50 43 42 36"/>
+    <path d="M49 58 C44 48 37 40 29 36"/>
+    <path d="M36 56 C31 48 25 43 19 41"/>
+  </g>
+
+  <!-- Fronda derecha alta -->
+  <path d="M92 88 C110 66 135 53 162 59" stroke="#223426" stroke-width="2" stroke-linecap="round"/>
+  <g stroke="#223426" stroke-width="1.2" stroke-linecap="round">
+    <path d="M104 75 C112 81 118 90 121 100"/>
+    <path d="M115 67 C124 74 131 84 135 94"/>
+    <path d="M127 61 C136 69 143 79 147 90"/>
+    <path d="M139 58 C147 65 153 74 157 84"/>
+    <path d="M150 58 C157 64 162 71 165 79"/>
+    <path d="M108 72 C113 60 120 50 128 42"/>
+    <path d="M120 64 C126 53 133 45 142 39"/>
+    <path d="M134 59 C140 50 147 43 155 40"/>
+    <path d="M147 58 C152 51 158 46 164 45"/>
+  </g>
+
+  <!-- Fronda izquierda descendente -->
+  <path d="M89 90 C68 85 44 92 22 114" stroke="#384b3b" stroke-width="1.8" stroke-linecap="round"/>
+  <g stroke="#506352" stroke-width="1.1" stroke-linecap="round">
+    <path d="M74 89 C65 98 59 109 56 121"/>
+    <path d="M62 91 C53 101 46 112 43 124"/>
+    <path d="M49 95 C41 104 35 115 32 126"/>
+    <path d="M36 102 C29 110 24 119 22 129"/>
+  </g>
+
+  <!-- Fronda derecha descendente -->
+  <path d="M93 90 C114 86 138 94 159 116" stroke="#384b3b" stroke-width="1.8" stroke-linecap="round"/>
+  <g stroke="#506352" stroke-width="1.1" stroke-linecap="round">
+    <path d="M108 90 C117 99 123 110 126 122"/>
+    <path d="M120 92 C129 102 136 113 139 125"/>
+    <path d="M133 97 C141 106 147 117 150 128"/>
+    <path d="M146 104 C153 112 158 121 160 131"/>
+  </g>
+
+  <!-- Racimo sutil de frutos ocre bajo la corona -->
+  <g fill="#725b27" opacity="0.78">
+    <circle cx="86" cy="98" r="2.2"/>
+    <circle cx="83" cy="103" r="1.9"/>
+    <circle cx="88" cy="104" r="1.8"/>
+    <circle cx="96" cy="99" r="2.1"/>
+    <circle cx="99" cy="104" r="1.7"/>
+  </g>
+</svg>

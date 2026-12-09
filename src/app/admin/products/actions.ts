@@ -2,8 +2,9 @@
 
 import { createAdminClient } from '@/lib/supabase/admin'
 import { requireAdmin } from '@/lib/auth/requireAdmin'
-import { revalidatePath } from 'next/cache'
+import { revalidatePath, revalidateTag } from 'next/cache'
 import { redirect } from 'next/navigation'
+import { parseCatalogoFields, saveProductRituals } from '@/lib/admin/catalogoProductInput'
 
 const SLUG_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 
@@ -52,6 +53,8 @@ export async function deleteProduct(productId: string) {
   revalidatePath('/admin/products')
   revalidatePath('/tienda')
   revalidatePath('/wellness/catalogo')
+  revalidatePath('/catalogo')
+  revalidateTag('catalogo-web', 'max')
   revalidatePath('/')
 }
 
@@ -79,6 +82,9 @@ export async function updateProduct(productId: string, formData: FormData) {
   const images = parseImagesJson(formData.get('images_json'))
   const visible_natuaroma = formData.get('visible_natuaroma') === 'on'
   const visible_balaria = formData.get('visible_balaria') === 'on'
+  let catalogo: ReturnType<typeof parseCatalogoFields>
+  try { catalogo = parseCatalogoFields(formData) }
+  catch (cause) { redirect(`/admin/products/${productId}/edit?error=` + encodeURIComponent(cause instanceof Error ? cause.message : 'Datos de catálogo inválidos.')) }
 
   const presentation = optionalText(formData.get('presentation'))
   const long_description = optionalText(formData.get('long_description'))
@@ -121,6 +127,10 @@ export async function updateProduct(productId: string, formData: FormData) {
       images,
       visible_natuaroma,
       visible_balaria,
+      visible_catalogo: catalogo.visible_catalogo,
+      catalogo_destacado: catalogo.catalogo_destacado,
+      catalogo_orden: catalogo.catalogo_orden,
+      uso_detallado: catalogo.uso_detallado,
       presentation,
       long_description,
       ingredients,
@@ -139,6 +149,12 @@ export async function updateProduct(productId: string, formData: FormData) {
     redirect(`/admin/products/${productId}/edit?error=` + encodeURIComponent(msg))
   }
 
+  try { await saveProductRituals(productId, catalogo.rituals) }
+  catch (cause) {
+    console.error('Error guardando rituales:', cause)
+    redirect(`/admin/products/${productId}/edit?error=` + encodeURIComponent('Producto guardado; no se pudieron guardar los rituales. Revisa la migración del catálogo.'))
+  }
+
   revalidatePath('/admin/products')
   revalidatePath('/tienda')
   revalidatePath(`/productos/${slug}`)
@@ -146,6 +162,8 @@ export async function updateProduct(productId: string, formData: FormData) {
     revalidatePath(`/productos/${existing.slug}`)
   }
   revalidatePath('/wellness/catalogo')
+  revalidatePath('/catalogo')
+  revalidateTag('catalogo-web', 'max')
   revalidatePath('/')
   redirect('/admin/products')
 }

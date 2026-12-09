@@ -3,9 +3,10 @@ import { XCircle, RefreshCw } from 'lucide-react'
 export default async function CheckoutFailurePage({
   searchParams,
 }: {
-  searchParams: Promise<{ order?: string }>
+  searchParams: Promise<{ order?: string; from?: string }>
 }) {
   const params = await searchParams
+  const fromWellness = params?.from === 'wellness'
 
   return (
     <div className="min-h-[80vh] flex items-center justify-center px-6 py-16">
@@ -27,22 +28,26 @@ export default async function CheckoutFailurePage({
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <a
-            href="/checkout"
+            href={fromWellness ? '/wellness/compra' : '/checkout'}
             className="inline-flex items-center justify-center gap-2 py-3 px-8 bg-primary text-surface rounded-xl font-semibold hover:bg-primary-container transition-colors"
           >
             <RefreshCw size={16} />
             Intentar de nuevo
           </a>
           <a
-            href="/tienda"
+            href={fromWellness ? '/wellness/catalogo' : '/tienda'}
             className="py-3 px-8 border border-outline-variant rounded-xl text-foreground/70 hover:text-primary hover:border-primary transition-colors font-medium"
           >
             Ver productos
           </a>
         </div>
+
         <p className="text-sm text-foreground/50">
-          ¿Venías de Balaria?{' '}
-          <a href="/wellness" className="underline hover:text-primary">Volver a mi espacio</a>
+          {fromWellness ? (
+            <a href="/wellness" className="underline hover:text-primary">Volver a mi espacio en Balaria</a>
+          ) : (
+            <>¿Venías de Balaria? <a href="/wellness" className="underline hover:text-primary">Volver a mi espacio</a></>
+          )}
         </p>
       </div>
     </div>

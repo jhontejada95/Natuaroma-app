@@ -9,19 +9,24 @@ import { DEPARTMENTS, getShippingCost } from '@/lib/shipping'
 import { randomBytes } from 'node:crypto'
 import { CHECKOUT_POLICY_VERSION } from '@/lib/legal'
 import { createClient } from '@/lib/supabase/server'
+import municipios from '@/lib/colombiaMunicipios.json'
 import { getMemberBenefit } from '@/lib/memberBenefit'
 
 const MP_ACCESS_TOKEN = process.env.MERCADO_PAGO_ACCESS_TOKEN ?? ''
 
 export async function createOrder(formData: FormData) {
+  // Origen del pedido: dentro de Balaria el flujo (errores y regreso de Mercado Pago) debe volver a Balaria
+  const fromWellness = formData.get('origin') === 'wellness'
+  const back = fromWellness ? '/wellness/compra' : '/checkout'
+  const fromParam = fromWellness ? '&from=wellness' : ''
   if (formData.get('legal_consent') !== 'on') {
-    redirect('/checkout?error=Debes autorizar el tratamiento de datos y aceptar las condiciones de compra')
+    redirect(back + '?error=Debes autorizar el tratamiento de datos y aceptar las condiciones de compra')
   }
   // ── A-01: Rate limiting — máx. 5 intentos/min por IP ────────────────
   const headersList = await headers()
   const ip = headersList.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'anonymous'
   if (await isRateLimited('checkout', ip)) {
-    redirect('/checkout?error=Demasiados intentos. Espera un momento e intenta de nuevo.')
+    redirect(back + '?error=Demasiados intentos. Espera un momento e intenta de nuevo.')
   }
 
   const db = createAdminClient()
@@ -41,12 +46,17 @@ export async function createOrder(formData: FormData) {
 
   const selectedDepartment = DEPARTMENTS.find((dept) => dept.name === departamento)
   if (!selectedDepartment) {
-    redirect('/checkout?error=Selecciona un departamento valido')
+    redirect(back + '?error=Selecciona un departamento valido')
+  }
+
+  const listaMunicipios = (municipios as Record<string, string[]>)[departamento] ?? []
+  if (listaMunicipios.length && !listaMunicipios.includes(ciudad)) {
+    redirect(back + '?error=Selecciona un municipio válido de la lista')
   }
 
   const { zone, cost: shipping_cost } = getShippingCost(departamento)
   if (zone === 'no_coverage') {
-    redirect('/checkout?error=Aun no tenemos cobertura para este departamento. Escribenos por WhatsApp para ayudarte.')
+    redirect(back + '?error=Aun no tenemos cobertura para este departamento. Escribenos por WhatsApp para ayudarte.')
   }
 
   // ── C-03: Parsear y validar cartItems con try-catch ──────────────────
@@ -57,14 +67,14 @@ export async function createOrder(formData: FormData) {
     if (!Array.isArray(parsed) || parsed.length === 0) throw new Error('empty cart')
     cartItems = parsed
   } catch {
-    redirect('/checkout?error=El carrito es inválido, recarga la página')
+    redirect(back + '?error=El carrito es inválido, recarga la página')
   }
 
   // ── C-03: Validar que quantity sea un entero positivo ────────────────
   for (const item of cartItems) {
     const qty = parseInt(String(item.quantity), 10)
     if (!qty || qty < 1 || qty > 99) {
-      redirect('/checkout?error=Cantidad inválida en uno de los productos')
+      redirect(back + '?error=Cantidad inválida en uno de los productos')
     }
     item.quantity = qty // sanitizado
   }
@@ -76,7 +86,7 @@ export async function createOrder(formData: FormData) {
     .in('id', productIds)
 
   if (fetchError || !dbProducts) {
-    redirect('/checkout?error=No se pudieron verificar los productos')
+    redirect(back + '?error=No se pudieron verificar los productos')
   }
 
   const productMap = new Map(dbProducts.map((p) => [p.id, p]))
@@ -84,10 +94,10 @@ export async function createOrder(formData: FormData) {
   for (const item of cartItems) {
     const p = productMap.get(item.id)
     if (!p || p.status !== 'active') {
-      redirect('/checkout?error=Uno o más productos no están disponibles')
+      redirect(back + '?error=Uno o más productos no están disponibles')
     }
     if (p.stock < item.quantity) {
-      redirect('/checkout?error=Stock insuficiente para ' + p.name)
+      redirect(back + '?error=Stock insuficiente para ' + p.name)
     }
   }
 
@@ -98,14 +108,14 @@ export async function createOrder(formData: FormData) {
 
   // ── C-03: Validar que el total sea positivo ──────────────────────────
   if (subtotal <= 0) {
-    redirect('/checkout?error=Total inválido')
+    redirect(back + '?error=Total inválido')
   }
 
   const total = subtotal + shipping_cost
   const order_number = 'NAT-' + randomBytes(6).toString('hex').toUpperCase()
   const return_token = randomBytes(32).toString('hex')
 
-  if (!MP_ACCESS_TOKEN) redirect('/checkout?error=El pago no está disponible en este momento')
+  if (!MP_ACCESS_TOKEN) redirect(back + '?error=El pago no está disponible en este momento')
 
   const { data: order, error: orderError } = await db
     .from('orders')
@@ -131,7 +141,7 @@ export async function createOrder(formData: FormData) {
     } else {
       console.error('[checkout] Error al crear la orden:', orderError?.code)
     }
-    redirect('/checkout?error=No se pudo generar la orden')
+    redirect(back + '?error=No se pudo generar la orden')
   }
 
   const orderItemsData = cartItems.map((item) => {
@@ -149,7 +159,7 @@ export async function createOrder(formData: FormData) {
   if (itemsError) {
     console.error('[checkout] Error insertando order_items:', itemsError)
     await db.from('orders').update({ notes: 'ERROR:order_items_failed' }).eq('id', order.id)
-    redirect('/checkout?error=Error al registrar los productos. Contáctanos con tu número de orden: ' + order_number)
+    redirect(back + '?error=Error al registrar los productos. Contáctanos con tu número de orden: ' + order_number)
   }
 
   // ── Flujo con MercadoPago ────────────────────────────────────────────
@@ -185,8 +195,8 @@ export async function createOrder(formData: FormData) {
       external_reference: order.id,
       back_urls: {
         success: baseUrl + '/checkout/success?token=' + return_token,
-        failure: baseUrl + '/checkout/failure?order=' + order_number + '&token=' + return_token,
-        pending: baseUrl + '/checkout/pending?order=' + order_number + '&token=' + return_token,
+        failure: baseUrl + '/checkout/failure?order=' + order_number + '&token=' + return_token + fromParam,
+        pending: baseUrl + '/checkout/pending?order=' + order_number + '&token=' + return_token + fromParam,
       },
       auto_return: 'approved',
       notification_url: baseUrl + '/api/webhooks/mercadopago',
