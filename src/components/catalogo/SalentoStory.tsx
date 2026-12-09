@@ -4,12 +4,19 @@ import { Reveal } from './Reveal'
 
 // Fotos reales de la reserva PANABÍ (Salento, Quindío)
 const FOTOS = [
-  { src: '/catalogo/finca/palma-de-cera-reserva.webp', alt: 'Palma de cera sobre el bosque de la reserva PANABÍ' },
-  { src: '/catalogo/finca/orquidea.webp', alt: 'Orquídea silvestre de la reserva' },
-  { src: '/catalogo/finca/hierba-manos.webp', alt: 'Manos recogiendo una planta aromática' },
-  { src: '/catalogo/finca/bromelia-roja.webp', alt: 'Bromelia roja en el bosque' },
-  { src: '/catalogo/finca/musgo-helecho.webp', alt: 'Musgo y helechos sobre un tronco' },
-  { src: '/catalogo/finca/bosque-niebla.webp', alt: 'Bosque andino entre la niebla' },
+  { src: '/catalogo/finca/reserva-020.webp', alt: 'Manos sosteniendo una planta aromática de la reserva' },
+  { src: '/catalogo/finca/reserva-024.webp', alt: 'Bromelia de frutos rojos junto a un tronco' },
+  { src: '/catalogo/finca/reserva-035.webp', alt: 'Visitante fotografiando la biodiversidad de la reserva' },
+  { src: '/catalogo/finca/reserva-044.webp', alt: 'Hierba silvestre entre los dedos' },
+  { src: '/catalogo/finca/reserva-046.webp', alt: 'Planta aromática de monte recién recogida' },
+  { src: '/catalogo/finca/reserva-050.webp', alt: 'Recorrido por el sendero de la reserva entre flores moradas' },
+  { src: '/catalogo/finca/reserva-064.webp', alt: 'Pequeña flor amarilla silvestre' },
+  { src: '/catalogo/finca/reserva-091.webp', alt: 'Mano recogiendo un brote de monte' },
+  { src: '/catalogo/finca/reserva-103.webp', alt: 'Hoja de helecho arbóreo' },
+  { src: '/catalogo/finca/reserva-105.webp', alt: 'Musgo y helechos sobre un tronco' },
+  { src: '/catalogo/finca/reserva-115.webp', alt: 'Moras silvestres en la mano' },
+  { src: '/catalogo/finca/reserva-118.webp', alt: 'Orquídea blanca de la reserva' },
+  { src: '/catalogo/finca/reserva-119.webp', alt: 'Orquídeas amarillas' },
 ]
 
 const STATS = [

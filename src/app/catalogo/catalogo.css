@@ -176,7 +176,7 @@
 
 /* Franja de fotos que se desliza */
 .cat-strip { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-.cat-strip-track { display: flex; gap: 12px; width: max-content; margin: 0; padding: 0; list-style: none; animation: cat-marquee 60s linear infinite; }
+.cat-strip-track { display: flex; gap: 12px; width: max-content; margin: 0; padding: 0; list-style: none; animation: cat-marquee 95s linear infinite; }
 .cat-strip:hover .cat-strip-track { animation-play-state: paused; }
 .cat-strip-item { flex: 0 0 auto; width: min(70vw, 380px); height: min(31vw, 168px); overflow: hidden; border-radius: 18px; border: 1px solid rgba(255,255,255,0.18); }
 .cat-strip-item img { transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
