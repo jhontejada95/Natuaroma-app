@@ -1,24 +1,47 @@
 'use client'
 
-import Image from 'next/image'
 import Link from 'next/link'
 import { useCartStore } from '@/lib/store/cartStore'
 import { createOrder } from './actions'
 import { ArrowLeft, ShieldCheck, Leaf, Package, MapPin, AlertTriangle, Recycle, MapPinned, LockKeyhole } from 'lucide-react'
-import { useState, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { DEPARTMENTS, getShippingCost } from '@/lib/shipping'
-import { PRODUCT_PLACEHOLDER } from '@/lib/productImages'
+import { getProductImage, PRODUCT_PLACEHOLDER } from '@/lib/productImages'
+import { usePathname } from 'next/navigation'
+import { EmptyBagParticles } from '@/components/EmptyBagParticles'
 
 
 const inputClass = "w-full min-h-11 bg-transparent border-b-2 border-outline focus:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary py-3 font-body text-on-surface placeholder:text-on-surface-variant transition-colors duration-200"
 const labelClass = "block font-body text-sm font-medium text-on-surface-variant mb-1"
 
-export default function CheckoutPage() {
+function resolveSummaryThumb(imageUrl: string | undefined, name: string): string {
+  const fromLocal = getProductImage(imageUrl ? [imageUrl] : null, name)
+  if (fromLocal !== PRODUCT_PLACEHOLDER) return fromLocal
+  if (imageUrl && (imageUrl.startsWith('https://') || imageUrl.startsWith('/'))) return imageUrl
+  return PRODUCT_PLACEHOLDER
+}
+
+export function CheckoutView({ initialEmail = '', initialName = '' }: { initialEmail?: string; initialName?: string }) {
+  const withinWellness = usePathname().startsWith('/wellness')
+  const catalogHref = withinWellness ? '/wellness/catalogo' : '/tienda'
   const { items, cartTotal, clearCart } = useCartStore()
   const mounted = useSyncExternalStore(() => () => {}, () => true, () => false)
   const search = useSyncExternalStore(() => () => {}, () => window.location.search, () => '')
   const errorMessage = new URLSearchParams(search).get('error')
   const [departamento, setDepartamento] = useState('')
+  const [email, setEmail] = useState(initialEmail)
+  const [fullName, setFullName] = useState(initialName)
+  const emailTouched = useRef(false)
+  const nameTouched = useRef(false)
+
+  useEffect(() => {
+    if (!emailTouched.current && initialEmail) setEmail(initialEmail)
+  }, [initialEmail])
+
+  useEffect(() => {
+    if (!nameTouched.current && initialName) setFullName(initialName)
+  }, [initialName])
+
   const { zone: shippingZone, cost: shippingCost } = departamento ? getShippingCost(departamento) : { zone: null, cost: 0 }
 
   if (!mounted) {
@@ -31,17 +54,18 @@ export default function CheckoutPage() {
 
   if (items.length === 0) {
     return (
-      <div className="storefront store-hero min-h-[70vh] flex flex-col items-center justify-center px-6 text-center space-y-6">
-        <div className="w-24 h-24 rounded-full border border-[#a9c19f] bg-[#294432] flex items-center justify-center">
+      <div className="storefront nat-checkout-empty store-hero relative min-h-[70vh] overflow-hidden flex flex-col items-center justify-center px-6 text-center space-y-6">
+        <EmptyBagParticles />
+        <div className="relative z-10 w-24 h-24 rounded-full border border-[#a9c19f] bg-[#294432] flex items-center justify-center">
           <Package size={36} className="text-[#e5edda]" />
         </div>
-        <div>
-          <h1 className="font-display text-4xl italic text-white mb-2">Tu ritual está vacío</h1>
+        <div className="relative z-10">
+          <h1 className="font-display text-4xl italic text-white mb-2">Tu bolsa está vacía</h1>
           <p className="font-body text-[#e0e9da]">Agrega productos para continuar con el pago.</p>
         </div>
-        <a href="/tienda" className="store-button inline-block bg-[#dce5be] text-[#18301d] rounded-full px-8 py-3 font-body text-sm font-semibold ambient-shadow">
-          Explorar botánicos
-        </a>
+        <Link href={catalogHref} className="store-button relative z-10 inline-block bg-[#dce5be] text-[#18301d] px-8 py-3 font-body text-sm font-semibold ambient-shadow">
+          {withinWellness ? 'Explorar catálogo' : 'Explorar la tienda'}
+        </Link>
       </div>
     )
   }
@@ -58,20 +82,18 @@ export default function CheckoutPage() {
   }
 
   return (
-    <main className="storefront min-h-screen bg-background">
+    <main className={'storefront nat-checkout ' + (withinWellness ? 'wellness-checkout-shell' : 'min-h-screen bg-background')}>
 
-      <div className="max-w-7xl mx-auto px-6 md:px-16 py-12 lg:py-20">
-        <a href="/tienda" className="inline-flex items-center gap-2 font-body text-sm text-on-surface-variant hover:text-primary transition-colors mb-10">
+      <div className={withinWellness ? 'mx-auto w-full py-2 lg:py-4' : 'max-w-7xl mx-auto px-6 md:px-16 py-12 lg:py-20'}>
+        <Link href={catalogHref} className="inline-flex items-center gap-2 font-body text-sm text-on-surface-variant hover:text-primary transition-colors mb-6 lg:mb-8">
           <ArrowLeft size={16} /> Seguir explorando
-        </a>
+        </Link>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_.9fr] gap-10 lg:gap-20">
+        <div className={withinWellness ? 'grid grid-cols-1 lg:grid-cols-[minmax(0,1.2fr)_minmax(300px,.8fr)] gap-8 lg:gap-10 items-start' : 'grid grid-cols-1 lg:grid-cols-[1.1fr_.9fr] gap-10 lg:gap-20'}>
           {/* Formulario */}
           <div className="space-y-8">
             <div>
-              <h1 className="font-display text-5xl md:text-6xl text-primary leading-tight">
-                Finalizar tu compra
-              </h1>
+              <p className="nat-eyebrow">Bolsa / Envío / Pago</p><h1 className={withinWellness ? 'font-display text-4xl md:text-5xl text-primary leading-tight' : 'font-display text-5xl md:text-6xl text-primary leading-tight'}>Ya casi llega <em>a tu puerta.</em></h1><p className="mt-4 text-on-surface-variant">Completa tus datos de entrega. Verás el valor exacto del envío y el total final antes de pasar a Mercado Pago.</p>
             </div>
 
             {errorMessage && <p role="alert" className="rounded-xl border border-error/30 bg-error-container p-4 text-sm text-on-error-container">{errorMessage}</p>}
@@ -79,21 +101,38 @@ export default function CheckoutPage() {
             <form action={handleSubmit} className="space-y-8">
               {/* Datos de contacto */}
               <div className="space-y-4">
-                <h2 className="font-display text-xl text-primary border-b border-outline-variant pb-3">Datos de Contacto</h2>
+                <h2 className="font-display text-xl text-primary border-b border-outline-variant pb-3">Tus datos</h2>
                 <div>
                   <label htmlFor="email" className={labelClass}>Correo Electrónico</label>
-                  <input type="email" id="email" name="email" required placeholder="tu@correo.com" className={inputClass} />
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    value={email}
+                    onChange={e => { emailTouched.current = true; setEmail(e.target.value) }}
+                    placeholder="tu@correo.com"
+                    className={inputClass}
+                  />
                 </div>
               </div>
 
               {/* Información de envío */}
               <div className="space-y-5">
-                <h2 className="font-display text-xl text-primary border-b border-outline-variant pb-3">Información de Envío</h2>
+                <h2 className="font-display text-xl text-primary border-b border-outline-variant pb-3">Dirección de envío</h2>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <label htmlFor="nombre_completo" className={labelClass}>Nombre Completo</label>
-                    <input type="text" id="nombre_completo" name="nombre_completo" required className={inputClass} />
+                    <input
+                      type="text"
+                      id="nombre_completo"
+                      name="nombre_completo"
+                      required
+                      value={fullName}
+                      onChange={e => { nameTouched.current = true; setFullName(e.target.value) }}
+                      className={inputClass}
+                    />
                   </div>
                   <div>
                     <label htmlFor="cedula" className={labelClass}>Cédula</label>
@@ -162,7 +201,7 @@ export default function CheckoutPage() {
               <div className="rounded-xl border border-outline-variant p-5">
                 <label htmlFor="legal_consent" className="flex cursor-pointer items-start gap-3 text-sm leading-6 text-on-surface-variant">
                   <input id="legal_consent" name="legal_consent" type="checkbox" required className="mt-1.5 size-4 shrink-0 accent-primary" />
-                  <span>Autorizo el tratamiento de mis datos personales para gestionar este pedido, conforme a la Ley 1581 de 2012, y acepto la <Link href="/politica-de-datos" className="underline text-primary">política de datos</Link>, los <Link href="/terminos" className="underline text-primary">términos de compra</Link> y las <Link href="/envios-y-devoluciones" className="underline text-primary">condiciones de envíos y devoluciones</Link>. Esta autorización es necesaria para tramitar la compra.</span>
+                  <span>Autorizo el tratamiento de mis datos personales para gestionar este pedido, conforme a la Ley 1581 de 2012, y acepto la <Link href={withinWellness ? '/wellness/privacidad' : '/politica-de-datos'} className="underline text-primary">política de datos</Link>{withinWellness ? '.' : <>, los <Link href="/terminos" className="underline text-primary">términos de compra</Link> y las <Link href="/envios-y-devoluciones" className="underline text-primary">condiciones de envíos y devoluciones</Link>.</>} Esta autorización es necesaria para tramitar la compra.</span>
                 </label>
               </div>
 
@@ -174,7 +213,7 @@ export default function CheckoutPage() {
                   className="flex min-h-12 w-full items-center justify-center gap-3 bg-primary px-5 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-primary-container focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-primary disabled:border disabled:border-outline disabled:bg-surface-container-high disabled:text-on-surface-variant disabled:cursor-not-allowed"
                 >
                   <Leaf size={16} />
-                  Proceder al Pago — ${total.toLocaleString('es-CO')} COP
+                  {departamento ? `Ir a Mercado Pago — $${total.toLocaleString('es-CO')} COP` : 'Elige tu departamento para continuar'}
                 </button>
                 <p className="flex items-center justify-center gap-2 font-body text-xs text-on-surface-variant">
                   <ShieldCheck size={14} />
@@ -187,22 +226,25 @@ export default function CheckoutPage() {
           {/* Resumen */}
           <div className="space-y-6">
             <div className="organic-card-2 bg-surface-container-low p-8 ambient-shadow">
-              <h2 className="font-display text-2xl italic text-primary mb-6">Tu Pedido</h2>
+              <h2 className="font-display text-2xl italic text-primary mb-6">Resumen de tu pedido</h2>
               <div className="space-y-5 mb-8">
                 {items.map((item) => (
                   <div key={item.id} className="flex items-center gap-4">
-                    <div className="relative w-16 h-16 rounded-xl overflow-hidden flex-shrink-0 bg-surface-dim">
-                      <Image
-                        src={item.image_url && (item.image_url.startsWith('https://') || item.image_url.startsWith('/products/')) ? item.image_url : PRODUCT_PLACEHOLDER}
-                        alt={item.name} fill className="object-cover" unoptimized
+                    <div className="w-16 h-16 p-1.5 rounded-xl bg-[#f6f3ea] border border-outline-variant/40 flex items-center justify-center flex-shrink-0 overflow-hidden">
+                      <img
+                        src={resolveSummaryThumb(item.image_url, item.name)}
+                        alt={item.name}
+                        className="w-full h-full object-contain"
+                        onError={event => {
+                          if (!event.currentTarget.src.endsWith(PRODUCT_PLACEHOLDER)) {
+                            event.currentTarget.src = PRODUCT_PLACEHOLDER
+                          }
+                        }}
                       />
-                      <span className="absolute -top-1.5 -right-1.5 bg-primary text-surface text-[10px] w-5 h-5 flex items-center justify-center rounded-full font-semibold">
-                        {item.quantity}
-                      </span>
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="font-body font-semibold text-sm text-on-surface truncate">{item.name}</p>
-                      <p className="font-body text-xs text-on-surface-variant mt-0.5">${item.price.toLocaleString('es-CO')} c/u</p>
+                      <p className="font-body text-xs text-on-surface-variant mt-0.5">${item.price.toLocaleString('es-CO')} c/u · Cantidad: {item.quantity}</p>
                     </div>
                     <p className="font-display font-semibold text-sm text-primary flex-shrink-0">
                       ${(item.price * item.quantity).toLocaleString('es-CO')}
@@ -227,7 +269,7 @@ export default function CheckoutPage() {
                 </div>
                 <div className="flex justify-between font-display text-xl text-primary border-t border-outline-variant pt-4">
                   <span>Total</span>
-                  <span>${total.toLocaleString('es-CO')} COP</span>
+                  <span>{departamento && !noCoverage ? `$${total.toLocaleString('es-CO')} COP` : 'Pendiente de envío'}</span>
                 </div>
               </div>
             </div>
@@ -250,4 +292,8 @@ export default function CheckoutPage() {
       </div>
     </main>
   )
+}
+
+export default function CheckoutPage() {
+  return <CheckoutView />
 }

@@ -28,6 +28,7 @@ export const useCartStore = create<CartState>()(
       isOpen: false,
       
       addItem: (product) => {
+        if (product.price <= 0) return
         set((state) => {
           const existingItem = state.items.find((item) => item.id === product.id);
           if (existingItem) {
@@ -35,11 +36,12 @@ export const useCartStore = create<CartState>()(
               items: state.items.map((item) =>
                 item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
               ),
-              isOpen: true, // Auto-open cart when adding
+              isOpen: state.isOpen,
             };
           }
-          return { items: [...state.items, { ...product, quantity: 1 }], isOpen: true };
+          return { items: [...state.items, { ...product, quantity: 1 }] };
         });
+        if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('natuaroma:cart-added', { detail: product.name }))
       },
       
       removeItem: (id) => {

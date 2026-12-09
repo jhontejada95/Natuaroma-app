@@ -1,46 +1,40 @@
 import { notFound } from 'next/navigation'
+import Image from 'next/image'
 import { createClient } from '@/lib/supabase/server'
 import { AddToCartButton } from '@/components/AddToCartButton'
 import { ArrowLeft, Leaf, HandHeart, MapPin } from 'lucide-react'
 import type { Metadata } from 'next'
 import { getProductImage } from '@/lib/productImages'
 import { ProductGallery } from '@/components/ProductGallery'
-import { safeProductDescription } from '@/lib/productCopy'
+import { findHookProduct, safeProductDescription } from '@/lib/productCopy'
+import { isDesignPreview, previewProducts } from '@/lib/storePreview'
+import { catalogFallback, catalogItemFor } from '@/lib/catalogContent'
+import { momentForProduct } from '@/lib/storeMoments'
 
-export const revalidate = 3600
+export const dynamic = 'force-dynamic'
 
 export async function generateStaticParams() {
-  // Usar cliente base sin SSR/cookies — generateStaticParams corre en build time
-  const { createClient } = await import('@supabase/supabase-js')
-  const supabase = createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-  )
-  const { data } = await supabase.from('products').select('slug').eq('status', 'active')
-  return (data ?? []).map((p: { slug: string }) => ({ slug: p.slug }))
+  return []
 }
 
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
-  const supabase = await createClient()
-  const { data: product } = await supabase
-    .from('products')
-    .select('name, short_description, images, categories(name)')
-    .eq('slug', slug)
-    .eq('status', 'active')
-    .single()
+  const preview = isDesignPreview('diseno') ? previewProducts.find(p => p.slug === slug) : undefined
+  const catalogItem = catalogItemFor(slug)
+  const product = preview ?? (catalogItem ? catalogFallback(catalogItem) : (await (await createClient()).from('products').select('name, short_description, images, categories(name)').eq('slug', slug).eq('status', 'active').eq('visible_natuaroma', true).single()).data)
 
   if (!product) return { title: 'Producto no encontrado — Natuaroma' }
 
+  const editorial = findHookProduct(slug, product.name)
   const image = getProductImage(product.images, slug + ' ' + product.name)
 
   return {
-    title: product.name + ' — Natuaroma',
-    description: safeProductDescription(product.name),
+    title: editorial?.meta_title ?? `${product.name} | Natuaroma`,
+    description: editorial?.meta_description ?? catalogItem?.es.frase_gancho ?? safeProductDescription(product.name, slug),
     openGraph: {
       title: product.name,
-      description: safeProductDescription(product.name),
+      description: editorial?.meta_description ?? catalogItem?.es.frase_gancho ?? safeProductDescription(product.name, slug),
       images: [{ url: image, width: 900, height: 900, alt: product.name }],
       type: 'website',
     },
@@ -53,20 +47,17 @@ export default async function ProductPage({
   params: Promise<{ slug: string }>
 }) {
   const { slug } = await params
-  const supabase = await createClient()
-
-  const { data: product } = await supabase
-    .from('products')
-    .select('*, categories(name, slug)')
-    .eq('slug', slug)
-    .eq('status', 'active')
-    .single()
+  const preview = isDesignPreview('diseno') ? previewProducts.find(p => p.slug === slug) : undefined
+  const catalogItem = catalogItemFor(slug)
+  const product = preview ?? (isDesignPreview('diseno') && catalogItem ? catalogFallback(catalogItem) : (await (await createClient()).from('products').select('*, categories(name, slug)').eq('slug', slug).eq('status', 'active').eq('visible_natuaroma', true).single()).data ?? (catalogItem ? catalogFallback(catalogItem) : null))
 
   if (!product) notFound()
+  const editorial = findHookProduct(slug, product.name)
+  const productMoment = momentForProduct(slug)
 
   const category = product.categories as { name?: string } | null
   const imageUrl = getProductImage(product.images, slug + ' ' + product.name)
-  const gallery = imageUrl === '/products/ambientador-siete-yerbas.webp'
+  const gallery = /siete-yerbas/.test(slug)
     ? [imageUrl, '/products/ambientador-siete-yerbas-lateral.webp', '/products/ambientador-siete-yerbas-trasera.webp']
     : [imageUrl]
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.natuaroma.shop'
@@ -74,7 +65,7 @@ export default async function ProductPage({
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: product.name,
-    description: safeProductDescription(product.name),
+    description: editorial?.descripcion_corta ?? safeProductDescription(product.name, slug),
     image: [new URL(imageUrl, siteUrl).toString()],
     sku: product.id,
     brand: { '@type': 'Brand', name: 'Natuaroma' },
@@ -88,17 +79,37 @@ export default async function ProductPage({
   }
 
   const aroma = /cipr[eé]s/i.test(product.name) ? 'Ciprés' : /limoncillo/i.test(product.name) ? 'Limoncillo' : /romero/i.test(product.name) ? 'Romero' : /siete yerbas/i.test(product.name) ? 'Siete yerbas' : null
+  const companionSlug = /siete yerbas/i.test(product.name)
+    ? 'aceite-esencial-lavanda'
+    : /lavanda/i.test(product.name)
+      ? 'crema-miorrelajante'
+      : /shampoo/i.test(product.name)
+        ? 'aceite-esencial-romero'
+        : /crema.*mior/i.test(product.name)
+          ? 'aceite-esencial-eucalipto'
+          : /brillador/i.test(product.name)
+            ? 'ambientador-brisas-andinas'
+            : /arom[aá]tica/i.test(product.name)
+              ? 'aceite-esencial-limoncillo'
+              : 'ambientador-siete-yerbas'
+  const companionHook = findHookProduct(companionSlug)
+  const companion = {
+    slug: companionSlug,
+    name: companionHook?.nombre_comercial ?? 'Ambientador Siete Yerbas',
+    description: companionHook?.descripcion_corta ?? safeProductDescription(companionSlug, companionSlug),
+    image: getProductImage(null, `${companionSlug} ${companionHook?.nombre_comercial ?? ''}`),
+  }
 
   return (
     <main className="storefront min-h-screen bg-background overflow-x-hidden">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd).replace(/</g, '\\u003c') }} />
-      <div className="mx-auto max-w-[1500px] px-6 pt-8 sm:px-12 lg:px-[clamp(3rem,7vw,8rem)]">
+      {!preview && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd).replace(/</g, '\\u003c') }} />}
+      <div className="nat-product-page mx-auto max-w-[1500px] px-6 pt-8 sm:px-12 lg:px-[clamp(3rem,7vw,8rem)]">
         <a
           href="/tienda"
           className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline"
         >
           <ArrowLeft size={14} />
-          Volver al catalogo
+          Volver al catálogo
         </a>
       </div>
 
@@ -109,7 +120,7 @@ export default async function ProductPage({
           <ProductGallery name={product.name} images={gallery} />
 
           {/* Right: info */}
-          <div className="space-y-7 lg:sticky lg:top-24 lg:pt-8" data-reveal="pending">
+          <div className="space-y-7 lg:sticky lg:top-24 lg:pt-8">
             {category?.name && (
               <p className="text-sm font-medium text-on-surface-variant">
                 {category.name}
@@ -121,24 +132,27 @@ export default async function ProductPage({
             </h1>
 
               <p className="max-w-xl text-lg text-on-surface-variant leading-8">
-                {safeProductDescription(product.name)}
+                {editorial?.descripcion_corta ?? catalogItem?.es.descripcion ?? safeProductDescription(product.name, slug)}
               </p>
 
             {aroma && <p className="border-l-2 border-primary pl-4 text-sm text-on-surface-variant">Nota protagonista <strong className="ml-2 font-medium text-primary">{aroma}</strong></p>}
             <div className="grid gap-4 border-y border-outline-variant py-5 text-sm text-on-surface-variant sm:grid-cols-2">
-              <div><h2 className="font-semibold text-primary">Perfil y uso</h2><p className="mt-2 leading-6">{aroma ? `Perfil aromático de ${aroma.toLowerCase()}. Consulta la etiqueta para las indicaciones de uso de esta referencia.` : 'Consulta la etiqueta para las indicaciones de uso de esta referencia.'}</p></div>
-              <div><h2 className="font-semibold text-primary">Ingredientes</h2><p className="mt-2 leading-6">La composición detallada no está publicada en esta ficha. Consúltala en la etiqueta o escríbenos antes de comprar.</p></div>
+              <div><h2 className="font-semibold text-primary">Perfil y uso</h2><p className="mt-2 leading-6">{catalogItem?.es.notas_aromaticas ?? 'Consulta la etiqueta para las indicaciones de uso de esta referencia.'}</p></div>
+              <div><h2 className="font-semibold text-primary">Ingredientes</h2><p className="mt-2 leading-6">{catalogItem?.es.ingredientes ?? 'Consulta la etiqueta o escríbenos antes de comprar.'}</p></div>
             </div>
+            {catalogItem && <div className="border-b border-outline-variant pb-5 text-sm text-on-surface-variant"><h2 className="font-semibold text-primary">Cómo usarlo</h2><ol className="mt-2 list-decimal space-y-1 pl-5">{catalogItem.es.como_usarlo.map(step => <li key={step}>{step}</li>)}</ol><p className="mt-3">{catalogItem.es.precauciones}</p></div>}
             {/* Price */}
             <div className="flex items-baseline gap-3 py-5 border-y border-outline-variant">
               <span className="font-display text-3xl text-primary">
-                ${product.price.toLocaleString('es-CO')}
+                {product.price > 0 ? `$${product.price.toLocaleString('es-CO')}` : 'Precio según catálogo'}
               </span>
-              <span className="text-sm text-on-surface-variant">COP</span>
+              {product.price > 0 && <span className="text-sm text-on-surface-variant">COP</span>}
             </div>
 
             {/* Stock */}
-            {product.stock > 0 ? (
+            {product.price <= 0 ? (
+              <p className="font-body text-sm text-on-surface-variant">Consulta disponibilidad</p>
+            ) : product.stock > 0 ? (
               <div className="flex items-center gap-2 font-body text-sm">
                 <div className="w-2 h-2 bg-green-500 rounded-full" />
                 <span className="text-on-surface-variant">
@@ -155,15 +169,16 @@ export default async function ProductPage({
             )}
 
             {/* CTA */}
-            <AddToCartButton
+            {product.price <= 0 ? <p className="border border-outline-variant bg-surface-container-low px-5 py-4 text-sm font-semibold text-primary">Consultar disponibilidad</p> : <AddToCartButton
               product={{ id: product.id, name: product.name, price: product.price, image_url: imageUrl }}
-              disabled={product.stock === 0}
-            />
+              disabled={product.stock === 0 || product.price <= 0}
+              disabledLabel={product.price <= 0 ? 'Consulta precio y disponibilidad' : 'Agotado'}
+            />}
 
             {/* Story box */}
             <div className="border-t border-outline-variant pt-6 space-y-3">
               <p className="font-display text-sm italic text-primary">Alma botánica</p>
-              <p className="font-body text-sm text-on-surface-variant leading-relaxed">Consulta la etiqueta para los detalles específicos de esta referencia. Si necesitas más información sobre su composición o uso, escríbenos antes de comprar.</p>
+              <p className="font-body text-sm text-on-surface-variant leading-relaxed">{editorial?.descripcion_larga ?? catalogItem?.es.frase_gancho ?? 'Consulta la etiqueta para conocer los detalles de esta referencia.'}</p>
             </div>
 
             {/* Trust badges */}
@@ -185,6 +200,9 @@ export default async function ProductPage({
           </div>
         </div>
       </div>
+      {productMoment && <section className="nat-product-moment" aria-labelledby="product-moment-title"><div><p className="nat-eyebrow">Momentos Natuaroma</p><h2 id="product-moment-title">Mira cómo se vive</h2><p>{productMoment.caption}</p><a className="nat-link" href="/momentos">Ver todos los momentos ↗</a></div><video src={productMoment.src} poster={productMoment.poster} controls muted playsInline preload="none" aria-label={`Mira cómo se vive: ${productMoment.title}`} /></section>}
+      <section className="nat-companion" aria-labelledby="companion-title"><div className="nat-companion-image"><Image src={companion.image} alt={companion.name} fill sizes="(max-width: 900px) 100vw, 40vw" className="object-contain"/></div><div><p className="nat-eyebrow">Para explorar juntos</p><h2 id="companion-title">También puedes conocer <em>{companion.name}.</em></h2><p>{companion.description}</p><a className="nat-link" href={`/productos/${companion.slug}`}>Ver producto ↗</a></div></section>
+      <section className="nat-product-after" aria-labelledby="product-after-title"><div><p className="nat-eyebrow">Más allá del producto</p><h2 id="product-after-title">Una elección que <em>acompaña tu espacio.</em></h2><p>Consulta la etiqueta para conocer el uso de esta referencia. Si necesitas un detalle que aún no aparece en la ficha, escríbenos antes de comprar.</p></div><div className="nat-product-after-links"><a href="/tienda">Seguir explorando la colección ↗</a><a href="/nosotros#experto">Conocer a quien está detrás ↗</a><a href="/envios-y-devoluciones">Envíos y devoluciones ↗</a></div></section>
     </main>
   )
 }

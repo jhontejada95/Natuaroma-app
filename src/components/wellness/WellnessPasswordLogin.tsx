@@ -1,16 +1,18 @@
 'use client'
 
 import { useState } from 'react'
+import type { SupabaseClient } from '@supabase/supabase-js'
 import { createClient } from '@/lib/supabase/client'
-import { Eye, EyeOff } from 'lucide-react'
+import { BalariaIcon } from '@/components/balaria/BalariaIcon'
 
 interface Props {
   next: string
   email?: string
   welcome?: boolean
+  src?: string
 }
 
-export function WellnessPasswordLogin({ next, email = '', welcome = false }: Props) {
+export function WellnessPasswordLogin({ next, email = '', welcome = false, src = '' }: Props) {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [showPassword, setShowPassword] = useState(false)
@@ -26,11 +28,23 @@ export function WellnessPasswordLogin({ next, email = '', welcome = false }: Pro
     const password = (form.elements.namedItem('password') as HTMLInputElement).value
 
     const supabase = createClient()
-    const { error: authError } = await supabase.auth.signInWithPassword({ email: emailVal, password })
+    const { data: signInData, error: authError } = await supabase.auth.signInWithPassword({ email: emailVal, password })
 
     if (authError) {
       setError('Correo o contraseña incorrectos.')
       setLoading(false)
+      return
+    }
+
+    const meta = (signInData.user?.user_metadata || {}) as Record<string, unknown>
+    const metaQr = typeof meta.balaria_acceso_src === 'string' && meta.balaria_acceso_src === 'qr'
+    const isQr = src === 'qr' || /[?&]src=qr(?:&|$)/.test(next) || metaQr
+    const { data: estado, error: rpcError } = await (supabase as unknown as SupabaseClient).rpc('balaria_resolver_acceso', {
+      src: isQr ? 'qr' : null,
+    })
+
+    if (!rpcError && typeof estado === 'string' && estado !== 'activo') {
+      window.location.href = isQr ? '/wellness/acceso?src=qr' : '/wellness/acceso'
       return
     }
 
@@ -97,7 +111,7 @@ export function WellnessPasswordLogin({ next, email = '', welcome = false }: Pro
               aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
               className="absolute right-3 top-1/2 -translate-y-1/2 text-[#DDE8DE] hover:text-[#F6F3EA] transition-colors p-1"
             >
-              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              <BalariaIcon name={showPassword ? 'ojoCerrado' : 'ojo'} size={20} />
             </button>
           </div>
         </div>
@@ -110,14 +124,9 @@ export function WellnessPasswordLogin({ next, email = '', welcome = false }: Pro
         </button>
       </form>
 
-      <div className="text-center pt-1">
-        <p className="text-[#C8D8CA] text-xs">
-          ¿Olvidaste tu contraseña?{' '}
-          <a href="/wellness/activar" className="text-[#E7D7C6] font-medium hover:underline underline-offset-4">
-            Reactiva tu código
-          </a>
-        </p>
-      </div>
+      <p className="border-t border-[#DDE8DE]/12 pt-4 text-center text-[12px] leading-relaxed text-[#C8D8CA]" style={{ fontFamily: 'var(--font-balaria-body), Inter, sans-serif' }}>
+        Balaria · versión alfa 0.1. Esta aplicación está en proceso experimental: puede presentar fallos e irá cambiando con el tiempo.
+      </p>
     </div>
   )
 }

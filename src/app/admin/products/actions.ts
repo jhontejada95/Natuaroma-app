@@ -32,6 +32,8 @@ export async function updateProduct(productId: string, formData: FormData) {
   const status = formData.get('status') as string
   const description = formData.get('description') as string
   const image_url = formData.get('image_url') as string
+  const visible_natuaroma = formData.get('visible_natuaroma') === 'on'
+  const visible_balaria = formData.get('visible_balaria') === 'on'
 
   const { error } = await supabase
     .from('products')
@@ -44,6 +46,8 @@ export async function updateProduct(productId: string, formData: FormData) {
       status,
       short_description: description || null,
       images: image_url ? [image_url] : [],
+      visible_natuaroma,
+      visible_balaria,
     })
     .eq('id', productId)
 
@@ -54,6 +58,7 @@ export async function updateProduct(productId: string, formData: FormData) {
 
   revalidatePath('/admin/products')
   revalidatePath('/tienda')
+  revalidatePath('/wellness/catalogo')
   revalidatePath('/')
   redirect('/admin/products')
 }

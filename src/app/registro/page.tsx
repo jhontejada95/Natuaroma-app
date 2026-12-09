@@ -2,6 +2,10 @@ import { createClient } from '@/lib/supabase/server'
 import { submitPhysicalRegistration } from './actions'
 import { Leaf, CheckCircle, MapPin } from 'lucide-react'
 import { APP_NAME } from '@/lib/brand'
+import { balariaBody } from '@/lib/balaria-fonts'
+
+const ACCESS_WAIT_NOTICE =
+  'Tu enlace de acceso puede tardar entre 24 y 48 horas en llegar a tu correo. Si hoy no alcanzamos a enviarlo, saldrá en la siguiente tanda.'
 
 const LOCATION_LABELS: Record<string, string> = {
   salento:    'Tienda Salento',
@@ -22,6 +26,7 @@ export default async function RegistroPage({
     .from('products')
     .select('id, name')
     .eq('status', 'active')
+    .eq('visible_natuaroma', true)
     .order('name')
 
   if (params.success) {
@@ -35,6 +40,9 @@ export default async function RegistroPage({
             <h1 className="font-display text-3xl italic text-primary mb-3">¡Solicitud enviada!</h1>
             <p className="font-body text-on-surface-variant leading-relaxed">
               Recibimos tu registro. Nuestro equipo revisará la solicitud y te escribirá si se aprueba el acceso a {APP_NAME}.
+            </p>
+            <p className={`${balariaBody.className} mt-3 text-[13px] leading-relaxed text-on-surface-variant`}>
+              {ACCESS_WAIT_NOTICE}
             </p>
           </div>
           <div className="bg-primary-fixed/30 rounded-2xl p-5">
@@ -164,8 +172,8 @@ export default async function RegistroPage({
             Enviar solicitud
           </button>
 
-          <p className="text-center font-body text-xs text-outline">
-            Recibirás un correo de confirmación una vez que aprobemos tu registro.
+          <p className={`${balariaBody.className} text-center text-[13px] leading-relaxed text-on-surface-variant`}>
+            {ACCESS_WAIT_NOTICE}
           </p>
         </form>
       </div>

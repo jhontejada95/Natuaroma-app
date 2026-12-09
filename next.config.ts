@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   compress: true,
+  allowedDevOrigins: ["jhon-pc.cetacean-altair.ts.net", "127.0.0.1", "localhost", "100.71.244.44"],
   poweredByHeader: false,
 
   // ── A-03: Headers de seguridad HTTP ──────────────────────────────────

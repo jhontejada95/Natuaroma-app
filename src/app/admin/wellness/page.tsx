@@ -107,7 +107,7 @@ export default async function AdminWellnessPage({
         <div className="px-6 py-4 border-b border-outline-variant flex items-center gap-2">
           <UserPlus size={16} className="text-primary" />
           <h2 className="font-semibold text-primary">Crear invitacion</h2>
-          <span className="text-xs text-outline ml-2">Para pruebas, beta testers o invitados especiales</span>
+          <span className="text-xs text-outline ml-2">Para invitaciones y accesos especiales</span>
         </div>
         {invError && (
           <div className="mx-6 mt-4 p-3 bg-error-container text-on-error-container rounded-xl text-sm">
@@ -126,7 +126,7 @@ export default async function AdminWellnessPage({
             <div>
               <label className="block text-xs font-semibold text-on-surface-variant uppercase tracking-wider mb-1.5">Correo</label>
               <input
-                type="email" name="inv_email" required placeholder="correo@ejemplo.com"
+                type="email" name="inv_email" required placeholder="tu@correo.com"
                 className="w-full px-3 py-2.5 bg-surface-dim border border-outline-variant rounded-lg text-sm focus:outline-none focus:border-primary transition-colors"
               />
             </div>

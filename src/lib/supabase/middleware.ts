@@ -1,5 +1,7 @@
 import { createServerClient } from '@supabase/ssr'
+import type { SupabaseClient } from '@supabase/supabase-js'
 import { NextResponse, type NextRequest } from 'next/server'
+import { resolveServerBalariaAcceso } from '@/lib/balariaAcceso'
 
 export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request })
@@ -48,17 +50,51 @@ export async function updateSession(request: NextRequest) {
   }
 
   // Proteger /wellness — rutas publicas excluidas
-  if (
-    request.nextUrl.pathname.startsWith('/wellness') &&
-    !request.nextUrl.pathname.startsWith('/wellness/activar') &&
-    !request.nextUrl.pathname.startsWith('/wellness/login') &&
-    !request.nextUrl.pathname.startsWith('/wellness/forgot-password') &&
-    !request.nextUrl.pathname.startsWith('/wellness/reset-password')
-  ) {
+  const pathname = request.nextUrl.pathname
+  const isWellnessRoute = pathname.startsWith('/wellness')
+  const isPublicWellness =
+    pathname.startsWith('/wellness/activar') ||
+    pathname.startsWith('/wellness/login') ||
+    pathname.startsWith('/wellness/forgot-password') ||
+    pathname.startsWith('/wellness/reset-password') ||
+    pathname.startsWith('/wellness/demo') ||
+    pathname.startsWith('/wellness/producto/') ||
+    pathname.startsWith('/wellness/registro') ||
+    pathname.startsWith('/wellness/privacidad') ||
+    pathname.startsWith('/wellness/acceso')
+
+  if (isWellnessRoute && !isPublicWellness) {
     if (!user) {
       const url = request.nextUrl.clone()
       url.pathname = '/wellness/login'
-      url.searchParams.set('next', request.nextUrl.pathname)
+      url.searchParams.set('next', pathname)
+      return NextResponse.redirect(url)
+    }
+
+    const srcParam = request.nextUrl.searchParams.get('src')
+    const { estado, schemaMissing } = await resolveServerBalariaAcceso(
+      supabase as unknown as SupabaseClient,
+      user.id,
+      srcParam
+    )
+    if (!schemaMissing && estado !== 'activo') {
+      const url = request.nextUrl.clone()
+      url.pathname = '/wellness/acceso'
+      url.search = ''
+      return NextResponse.redirect(url)
+    }
+  } else if (isWellnessRoute && user && pathname.startsWith('/wellness/producto/')) {
+    const srcParam = request.nextUrl.searchParams.get('src')
+    const { estado, schemaMissing } = await resolveServerBalariaAcceso(
+      supabase as unknown as SupabaseClient,
+      user.id,
+      srcParam,
+      srcParam === 'qr'
+    )
+    if (!schemaMissing && estado !== 'activo') {
+      const url = request.nextUrl.clone()
+      url.pathname = '/wellness/acceso'
+      url.search = ''
       return NextResponse.redirect(url)
     }
   }

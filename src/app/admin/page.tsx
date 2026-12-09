@@ -49,7 +49,7 @@ export default async function AdminDashboard() {
     {
       label: 'Pendientes de Pago',
       value: pending.length,
-      sub: 'por confirmar',
+      sub: 'pendientes de revisión',
       icon: Clock,
       color: 'text-error',
       bg: 'bg-error-container',
@@ -206,7 +206,7 @@ export default async function AdminDashboard() {
           </div>
           <div>
             <p className="font-semibold text-sm text-primary group-hover:underline">Pedidos Pendientes</p>
-            <p className="text-xs text-on-surface-variant">{pending.length} por confirmar</p>
+            <p className="text-xs text-on-surface-variant">{pending.length} pendientes de revisión</p>
           </div>
         </Link>
       </div>

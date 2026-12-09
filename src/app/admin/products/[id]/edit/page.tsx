@@ -113,7 +113,7 @@ export default async function EditProductPage({
               <label htmlFor="status" className={labelClass}>Estado</label>
               <select id="status" name="status" defaultValue={product.status ?? 'active'} className={inputClass}>
                 <option value="active">Activo — visible en tienda</option>
-                <option value="draft">Borrador — oculto</option>
+                <option value="draft">Sin publicar — oculto</option>
               </select>
             </div>
           </div>
@@ -136,6 +136,29 @@ export default async function EditProductPage({
                 <option key={cat.id} value={cat.id}>{cat.name}</option>
               ))}
             </select>
+          </div>
+          <div className="flex flex-col gap-3">
+            <span className="block text-sm font-semibold text-foreground">Visibilidad</span>
+            <div className="flex flex-wrap gap-6">
+              <label className="inline-flex items-center gap-2.5 text-sm text-foreground cursor-pointer">
+                <input
+                  type="checkbox"
+                  name="visible_natuaroma"
+                  defaultChecked={product.visible_natuaroma ?? true}
+                  className="h-4 w-4 accent-primary rounded"
+                />
+                <span>Visible en Natuaroma</span>
+              </label>
+              <label className="inline-flex items-center gap-2.5 text-sm text-foreground cursor-pointer">
+                <input
+                  type="checkbox"
+                  name="visible_balaria"
+                  defaultChecked={product.visible_balaria ?? true}
+                  className="h-4 w-4 accent-primary rounded"
+                />
+                <span>Visible en Balaria</span>
+              </label>
+            </div>
           </div>
         </div>
 

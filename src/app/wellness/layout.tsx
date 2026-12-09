@@ -1,141 +1,68 @@
 import type { Metadata, Viewport } from 'next'
-import Image from 'next/image'
-import { createClient } from '@/lib/supabase/server'
-import { createAdminClient } from '@/lib/supabase/admin'
-import { redirect } from 'next/navigation'
 import { headers } from 'next/headers'
-import { LogOut } from 'lucide-react'
-import { APP_NAME } from '@/lib/brand'
-import { balariaFontClasses } from '@/lib/balaria-fonts'
-import { BalariaIcon, type BalariaIconName } from '@/components/balaria/BalariaIcon'
-import { BalariaHeader } from '@/components/balaria/BalariaHeader'
-import { BalariaFooter } from '@/components/balaria/BalariaFooter'
+import { createClient } from '@/lib/supabase/server'
+import type { SupabaseClient } from '@supabase/supabase-js'
+import { redirect } from 'next/navigation'
+import { WellnessShell } from '@/components/wellness/WellnessApp'
+import './wellness.css'
+import { getMemberBenefit } from '@/lib/memberBenefit'
+import { resolveServerBalariaAcceso } from '@/lib/balariaAcceso'
 
-const PUBLIC_WELLNESS = [
-  '/wellness/login',
-  '/wellness/activar',
-  '/wellness/forgot-password',
-  '/wellness/reset-password',
-]
-
-export const viewport: Viewport = {
-  themeColor: '#0F2D23',
-  width: 'device-width',
-  initialScale: 1,
-}
-
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#0F2D23' }
 export const metadata: Metadata = {
-  title: `${APP_NAME} — Tu espacio personal`,
-  description: `${APP_NAME}: tu espacio personal para cultivar equilibrio y vitalidad a tu ritmo.`,
+  title: 'Balaria',
+  manifest: '/manifest.webmanifest',
+  appleWebApp: { capable: true, statusBarStyle: 'black-translucent', title: 'Balaria' },
   icons: {
-    icon: '/balaria/logos/isotipo-principal.svg',
-    apple: '/balaria/pwa/icon-192-any.png',
-  },
-  appleWebApp: {
-    capable: true,
-    statusBarStyle: 'black-translucent',
-    title: APP_NAME,
+    icon: [
+      { url: '/balaria/pwa/icon-any.svg', type: 'image/svg+xml' },
+      { url: '/balaria/pwa/icon-192-any.png', sizes: '192x192', type: 'image/png' },
+    ],
+    shortcut: '/balaria/pwa/icon-any.svg',
+    apple: [
+      { url: '/balaria/pwa/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+    ],
   },
 }
-
-const NAV_ITEMS: Array<{ href: string; icon: BalariaIconName; label: string }> = [
-  { href: '/wellness', icon: 'inicio', label: 'Inicio' },
-  { href: '/wellness/biblioteca', icon: 'diario', label: 'Biblioteca' },
-  { href: '/wellness/habitos', icon: 'habito', label: 'Hábitos' },
-]
 
 export default async function WellnessLayout({ children }: { children: React.ReactNode }) {
-  const headersList = await headers()
-  const pathname = headersList.get('x-pathname') ?? ''
-
-  if (pathname === '/wellness/demo' || PUBLIC_WELLNESS.some((p) => pathname.startsWith(p))) {
-    return (
-      <div className={`${balariaFontClasses} balaria-theme balaria-shell-dark min-h-screen flex flex-col`}>
-        <BalariaHeader variant="auth" />
-        <main className="flex-1">{children}</main>
-        <BalariaFooter compact />
-      </div>
-    )
+  const path = (await headers()).get('x-pathname') ?? ''
+  let publicPage = ['/wellness/login', '/wellness/activar', '/wellness/forgot-password', '/wellness/reset-password', '/wellness/demo', '/wellness/registro', '/wellness/acceso'].some(p => path.startsWith(p))
+  const optionalAuthPage = path.startsWith('/wellness/producto/') || path.startsWith('/wellness/privacidad')
+  let member: { id: string; email: string; createdAt: string; firstName?: string; lastName?: string; fullName?: string; onboarded?: boolean } | null = null
+  if (!publicPage || optionalAuthPage) {
+    const auth = await createClient()
+    const { data: { user } } = await auth.auth.getUser()
+    if (!user && !optionalAuthPage) redirect('/wellness/login')
+    if (user) {
+      const meta = (user.user_metadata || {}) as Record<string, unknown>
+      const metaQr = typeof meta.balaria_acceso_src === 'string' && meta.balaria_acceso_src === 'qr'
+      const { estado, schemaMissing } = await resolveServerBalariaAcceso(
+        auth as unknown as SupabaseClient,
+        user.id,
+        metaQr ? 'qr' : null
+      )
+      const isActive = schemaMissing || estado === 'activo'
+      if (!isActive && !path.startsWith('/wellness/privacidad')) {
+        redirect('/wellness/acceso')
+      }
+      if (isActive) {
+        member = {
+          id: user.id,
+          email: user.email || '',
+          createdAt: user.created_at,
+          firstName: typeof meta.first_name === 'string' ? meta.first_name : '',
+          lastName: typeof meta.last_name === 'string' ? meta.last_name : '',
+          fullName: typeof meta.full_name === 'string' ? meta.full_name : typeof meta.name === 'string' ? meta.name : '',
+          onboarded: Boolean(meta.balaria_onboarded),
+        }
+      }
+    }
+    if (optionalAuthPage) publicPage = !member
   }
-
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) redirect('/wellness/login')
-
-  // Usar admin client para verificar acceso sin restricciones de RLS
-  const adminDb = createAdminClient()
-  const { data: access } = await adminDb
-    .from('wellness_access')
-    .select('id, activated_at, expires_at, code')
-    .eq('user_id', user.id)
-    .not('activated_at', 'is', null)
-    .order('created_at', { ascending: false })
-    .limit(1)
-    .maybeSingle()
-
-  if (!access) {
-    redirect('/wellness/activar')
-  }
-
-  return (
-    <div className={`${balariaFontClasses} balaria-theme min-h-screen bg-[#F6F3EA] text-[#0F2D23] flex flex-col`}>
-      <header className="balaria-dark bg-[#0F2D23] text-[#F6F3EA] sticky top-0 z-50">
-        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-          <a href="/wellness" className="flex items-center gap-2.5">
-            <Image
-              src="/balaria/logos/horizontal-negativo.svg"
-              alt={APP_NAME}
-              width={150}
-              height={26}
-              className="h-6 w-auto"
-            />
-          </a>
-          <nav className="hidden md:flex items-center gap-1" aria-label={`Navegación de ${APP_NAME}`}>
-            {NAV_ITEMS.map(({ href, icon, label }) => (
-              <a
-                key={href}
-                href={href}
-                className="flex items-center gap-2 px-4 py-2 rounded-2xl text-[#DDE8DE] hover:text-[#F6F3EA] hover:bg-white/10 transition-colors text-sm font-medium"
-              >
-                <BalariaIcon name={icon} size={16} />
-                {label}
-              </a>
-            ))}
-          </nav>
-          <form action="/auth/signout" method="POST">
-            <button
-              type="submit"
-              className="flex items-center gap-2 px-3 py-2 rounded-2xl text-[#DDE8DE] hover:text-[#F6F3EA] hover:bg-white/10 transition-colors text-sm"
-            >
-              <LogOut size={15} aria-hidden="true" />
-              <span className="hidden sm:inline">Salir</span>
-            </button>
-          </form>
-        </div>
-      </header>
-
-      <nav
-        className="balaria-dark md:hidden fixed bottom-0 inset-x-0 bg-[#0F2D23] border-t border-[#DDE8DE]/15 z-50 flex"
-        aria-label={`Navegación móvil de ${APP_NAME}`}
-      >
-        {NAV_ITEMS.map(({ href, icon, label }) => (
-          <a
-            key={href}
-            href={href}
-            className="flex-1 flex flex-col items-center justify-center py-3 text-[#DDE8DE] hover:text-[#F6F3EA] transition-colors"
-          >
-            <BalariaIcon name={icon} size={20} />
-            <span className="text-[11px] mt-1">{label}</span>
-          </a>
-        ))}
-      </nav>
-
-      <main className="flex-1">{children}</main>
-      <div className="pb-16 md:pb-0">
-        <BalariaFooter compact />
-      </div>
-    </div>
-  )
+  const benefit = await getMemberBenefit()
+  return <>
+    <script dangerouslySetInnerHTML={{ __html: "try{document.documentElement.dataset.balariaTheme=localStorage.getItem('balaria-theme')||'automatico'}catch{}" }} />
+    <WellnessShell publicPage={publicPage} benefit={benefit} member={member}>{children}</WellnessShell>
+  </>
 }

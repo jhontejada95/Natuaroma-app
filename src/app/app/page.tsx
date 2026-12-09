@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
+import { BookOpen, Droplets, Leaf, Wind } from 'lucide-react'
 import { APP_NAME } from '@/lib/brand'
 import { BalariaIcon } from '@/components/balaria/BalariaIcon'
 import { BalariaReveal } from '@/components/balaria/BalariaReveal'
@@ -11,17 +12,20 @@ import { BalariaParticleField } from '@/components/balaria/BalariaParticleField'
 import { BalariaHeroScene } from '@/components/balaria/BalariaHeroScene'
 import { BalariaJourney } from '@/components/balaria/BalariaJourney'
 import { BalariaPointerMotion } from '@/components/balaria/BalariaPointerMotion'
+import { BalariaVideoBanner } from '@/components/balaria/BalariaVideoBanner'
 
 const pageTitle = `${APP_NAME} — Tu pausa empieza aquí`
-const description = `${APP_NAME} es tu espacio personal para cultivar equilibrio y vitalidad a tu ritmo, con respiración guiada, hábitos, aromas y descanso.`
+const description = `${APP_NAME} es tu espacio personal para cultivar equilibrio y vitalidad a tu ritmo, con respiración guiada, guías de lectura, aromas y descanso.`
 
 export const metadata: Metadata = {
+  manifest: '/manifest.webmanifest',
+  other: { 'apple-mobile-web-app-capable': 'yes' },
   title: pageTitle,
   description,
   alternates: { canonical: '/app' },
   icons: {
     icon: '/balaria/logos/isotipo-principal.svg',
-    apple: '/balaria/pwa/icon-192-any.png',
+    apple: '/balaria/pwa/apple-touch-icon.png',
   },
   appleWebApp: {
     capable: true,
@@ -52,16 +56,23 @@ export const metadata: Metadata = {
   },
 }
 
-const ACTIVATION_STEPS = [
+const MOBILE_FEATURES = [
+  { icon: Droplets, text: 'Tu botica con tus aromas Natuaroma' },
+  { icon: BookOpen, text: 'Check-in diario y guías de lectura' },
+  { icon: Wind, text: 'Respiración guiada y audios breves' },
+  { icon: Leaf, text: 'Recetas, novedades y NUBARIA' },
+] as const
+
+const ACCESS_STEPS = [
   {
     number: '01',
-    title: 'Recibe tu código',
-    text: 'Llega incluido con tus compras en Natuaroma o tras vivir una experiencia en NUBARIA. Si compraste en punto físico, puedes solicitarlo escaneando el QR.',
+    title: 'Compra en web o punto de venta',
+    text: 'Tu acceso viene incluido con tus compras en natuaroma.shop. Si compraste en un punto de venta físico, escanea el QR de la tienda.',
   },
   {
     number: '02',
-    title: 'Activa tu espacio',
-    text: 'Ingresa tu código y tu correo electrónico, elige tu contraseña personal y entra directo en menos de un minuto.',
+    title: 'Entra con tu correo',
+    text: 'Si compraste en la web, entra a Balaria con el mismo correo de tu compra. Si vienes de punto físico, regístrate desde el QR y elige tu contraseña.',
   },
   {
     number: '03',
@@ -72,12 +83,12 @@ const ACTIVATION_STEPS = [
 
 const FAQS = [
   {
-    question: '¿Cómo obtengo mi código de acceso?',
-    answer: `Tu código de acceso a ${APP_NAME} llega con compras en la tienda Natuaroma, tras vivir una experiencia en NUBARIA at PANABI o por invitación. Si compraste en un punto físico, puedes solicitar tu acceso mediante el registro con QR.`,
+    question: `¿Cómo obtengo acceso a ${APP_NAME}?`,
+    answer: `Tu acceso a ${APP_NAME} viene incluido al comprar en la tienda web de Natuaroma (entras con el mismo correo de tu compra) o al comprar en un punto de venta físico registrándote mediante el QR.`,
   },
   {
-    question: 'Ya tengo mi código, ¿qué hago ahora?',
-    answer: 'Toca «Activar con mi código», escribe el código junto con el correo asociado y define tu contraseña. A partir de ahí entras directamente con tu cuenta.',
+    question: 'Ya compré un producto Natuaroma, ¿cómo entro?',
+    answer: 'Si compraste en natuaroma.shop, toca «Entrar a Balaria» e ingresa con el mismo correo de tu compra. Si compraste en punto de venta físico, completa tu registro desde el enlace QR.',
   },
   {
     question: '¿Tengo que descargarla desde una tienda de aplicaciones?',
@@ -97,12 +108,12 @@ export default function AppLandingPage() {
   return (
     <div className="app-landing overflow-x-clip bg-[#F6F3EA] text-[#0F2D23]">
       <BalariaPointerMotion />
+
       {/* 1. HERO MONUMENTAL (pantalla completa en Bosque profundo) */}
       <section
         aria-labelledby="balaria-hero-title"
         className="balaria-dark balaria-grain relative isolate flex min-h-[100svh] items-center overflow-hidden bg-[#0F2D23] pb-16 pt-28 text-[#F6F3EA] sm:pb-24 sm:pt-32 lg:pb-20 lg:pt-28"
       >
-        {/* Atmósfera luminosa y patrón vivo del brandbook */}
         <div
           aria-hidden="true"
           className="balaria-mist-float pointer-events-none absolute -right-24 top-10 h-[440px] w-[440px] rounded-full bg-[#7EA681]/22 blur-3xl lg:h-[600px] lg:w-[600px]"
@@ -124,7 +135,6 @@ export default function AppLandingPage() {
           />
         </div>
 
-        {/* Wordmark gráfico arquitectónico de fondo (BALARIA Sans solo decorativo) */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -bottom-3 inset-x-0 z-0 select-none px-4"
@@ -139,12 +149,12 @@ export default function AppLandingPage() {
           />
         </div>
 
-        <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-14 px-6 sm:px-8 lg:grid-cols-[.9fr_1.1fr] lg:gap-8">
+        <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-10 px-6 sm:px-8 lg:grid-cols-[.9fr_1.1fr] lg:gap-10">
           {/* Columna editorial principal */}
           <div className="max-w-[640px]">
             <h1
               id="balaria-hero-title"
-              className="balaria-hero-lead font-display text-[clamp(3.25rem,7.2vw,5.85rem)] font-normal leading-[0.96] tracking-[-0.028em] text-[#F6F3EA]"
+              className="balaria-hero-lead font-display text-[clamp(3.1rem,7.2vw,5.85rem)] font-normal leading-[0.96] tracking-[-0.028em] text-[#F6F3EA]"
             >
               Tu pausa{' '}
               <em className="block font-normal italic text-[#E7D7C6]">
@@ -152,29 +162,52 @@ export default function AppLandingPage() {
               </em>
             </h1>
 
-            <p className="balaria-hero-support mt-7 max-w-[50ch] text-base leading-[1.75] text-[#DDE8DE] sm:text-lg">
-              Un espacio personal para volver a ti y cultivar equilibrio y vitalidad a tu ritmo, mediante respiración, hábitos, aromas y descanso.
+            <p className="balaria-hero-support mt-6 max-w-[50ch] text-base leading-[1.75] text-[#DDE8DE] sm:mt-7 sm:text-lg">
+              Un espacio personal para volver a ti y cultivar equilibrio y vitalidad a tu ritmo, mediante respiración, guías de lectura, audios y tus productos Natuaroma.
             </p>
 
-            <div className="balaria-hero-cta mt-9 flex flex-col gap-3.5 sm:flex-row sm:items-center">
-              <Link
-                href="/wellness/activar"
-                className="app-button bg-[#E7D7C6] font-semibold text-[#0F2D23] hover:bg-[#F6F3EA]"
-              >
-                <span>Activar con mi código</span>
-                <span aria-hidden="true">→</span>
-              </Link>
-              <Link
-                href="/wellness/login"
-                className="app-button border border-[#DDE8DE]/40 bg-transparent text-[#F6F3EA] hover:border-[#F6F3EA] hover:bg-white/8"
-              >
-                Ingresar a mi espacio
-              </Link>
-              <Link href="/wellness/demo" className="app-button border border-[#E7D7C6]/60 text-[#F6F3EA]">Explorar la demo ↗</Link>
+            {/* Móvil: un botón principal 'Entrar a Balaria' y dos enlaces pequeños debajo; Escritorio: botones horizontales */}
+            <div className="balaria-hero-cta mt-8 sm:mt-9">
+              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                <Link
+                  href="/wellness/login"
+                  className="app-button w-full bg-[#E7D7C6] font-semibold text-[#0F2D23] hover:bg-[#F6F3EA] sm:w-auto"
+                >
+                  <span>Entrar a {APP_NAME}</span>
+                </Link>
+                <Link
+                  href="/wellness/demo"
+                  className="app-button hidden border border-[#E7D7C6]/60 bg-transparent text-[#F6F3EA] hover:border-[#F6F3EA] hover:bg-white/8 sm:inline-flex"
+                >
+                  Conocer {APP_NAME}
+                </Link>
+                <Link
+                  href="/registro"
+                  className="app-button hidden border border-[#DDE8DE]/40 bg-transparent text-[#F6F3EA] hover:border-[#F6F3EA] hover:bg-white/8 sm:inline-flex"
+                >
+                  Compra en punto físico (QR)
+                </Link>
+              </div>
+
+              {/* Enlaces pequeños debajo SOLO en móvil */}
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-[#DDE8DE] sm:hidden">
+                <Link
+                  href="/wellness/demo"
+                  className="inline-flex min-h-10 items-center underline decoration-[#E7D7C6]/65 underline-offset-4 hover:text-[#F6F3EA]"
+                >
+                  Conocer {APP_NAME}
+                </Link>
+                <span aria-hidden="true" className="opacity-45">·</span>
+                <Link
+                  href="/registro"
+                  className="inline-flex min-h-10 items-center underline decoration-[#DDE8DE]/55 underline-offset-4 hover:text-[#F6F3EA]"
+                >
+                  Punto de venta (QR)
+                </Link>
+              </div>
             </div>
 
-            {/* Pista editorial discreta y señal vertical de descenso estilo NUBARIA */}
-            <div className="balaria-hero-deco mt-12 flex items-center justify-between gap-6 border-t border-[#DDE8DE]/15 pt-7">
+            <div className="balaria-hero-deco mt-10 flex items-center justify-between gap-6 border-t border-[#DDE8DE]/15 pt-6 sm:mt-12 sm:pt-7">
               <p className="max-w-md text-sm leading-6 text-[#C8D8CA]">
                 Una pausa serena creada como puente cotidiano entre{' '}
                 <Link
@@ -209,10 +242,79 @@ export default function AppLandingPage() {
         </div>
       </section>
 
-      <div className="balaria-marquee" aria-hidden="true"><div className="balaria-marquee-track">{Array.from({ length: 2 }, (_, i) => <span key={i}>RESPIRA A TU RITMO ✧ VUELVE A TI ✧ CADA MOMENTO CUENTA ✧ </span>)}</div></div>
+      {/* CONOCE BALARIA: versión corta con íconos en móvil, completa en escritorio */}
+      <BalariaReveal>
+        <section className="balaria-intro-pair bg-[#F6F3EA] px-6 py-14 text-[#0F2D23] sm:px-8 sm:py-20 lg:py-28" aria-labelledby="conoce-balaria-title">
+          <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <p className="text-sm font-medium tracking-wide text-[#365246]">Conoce {APP_NAME}</p>
+              <h2 id="conoce-balaria-title" className="mt-3 font-display text-[clamp(2.2rem,4.6vw,4.5rem)] leading-[1.08] sm:mt-4">
+                Tu botica en casa, <em>en una app serena.</em>
+              </h2>
+              <p className="mt-4 max-w-xl text-sm leading-7 text-[#284036] sm:mt-6 sm:text-base sm:leading-8">
+                {APP_NAME} es la aplicación web de bienestar cotidiano de Natuaroma, pensada para transformar tus aromas en pausas reales desde el celular, sin descargas pesadas.
+              </p>
+
+              {/* Móvil: versión corta con íconos, una línea por función */}
+              <ul className="mt-6 space-y-3 border-t border-[#0F2D23]/12 pt-5 md:hidden">
+                {MOBILE_FEATURES.map((item) => {
+                  const FeatureIcon = item.icon
+                  return (
+                    <li key={item.text} className="flex items-center gap-3 text-[13.5px] font-medium leading-snug text-[#0F2D23]">
+                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#0F2D23]/14 bg-[#E6EFE4] text-[#0F2D23] shadow-[0_2px_6px_rgba(15,45,35,0.06)]">
+                        <FeatureIcon size={18} strokeWidth={1.8} aria-hidden="true" />
+                      </span>
+                      <span className="min-w-0">{item.text}</span>
+                    </li>
+                  )
+                })}
+              </ul>
+
+              {/* Escritorio: lista completa intacta */}
+              <dl className="mt-8 hidden gap-4 border-t border-[#0F2D23]/12 pt-6 md:grid sm:grid-cols-2">
+                <div>
+                  <dt className="text-sm font-semibold text-[#0F2D23]">Tu botica en casa</dt>
+                  <dd className="mt-1 text-sm leading-6 text-[#365246]">Guarda los aceites, brumas y productos que ya tienes para consultarlos en un toque.</dd>
+                </div>
+                <div>
+                  <dt className="text-sm font-semibold text-[#0F2D23]">Rituales según tus productos</dt>
+                  <dd className="mt-1 text-sm leading-6 text-[#365246]">Sugerencias prácticas de difusión, ducha o cierre del día adaptadas a tu colección.</dd>
+                </div>
+                <div>
+                  <dt className="text-sm font-semibold text-[#0F2D23]">Experiencias guiadas</dt>
+                  <dd className="mt-1 text-sm leading-6 text-[#365246]">Respiraciones y audios cortos para bajar el ritmo a tu manera cuando lo necesites.</dd>
+                </div>
+                <div>
+                  <dt className="text-sm font-semibold text-[#0F2D23]">Novedades del ecosistema</dt>
+                  <dd className="mt-1 text-sm leading-6 text-[#365246]">Recetas botánicas, nuevos lanzamientos y el recorrido hacia NUBARIA at PANABI.</dd>
+                </div>
+              </dl>
+
+              <Link
+                href="/wellness/demo?screen=hoy"
+                className="app-button mt-7 border border-[#0F2D23] bg-transparent text-[#0F2D23] hover:bg-[#0F2D23] hover:text-[#F6F3EA] sm:mt-8"
+              >
+                Explorar la app
+              </Link>
+            </div>
+            <div className="overflow-hidden rounded-[24px] bg-[#dbe8df] shadow-[0_24px_60px_rgba(15,45,35,0.12)]">
+              <Image
+                src="/images/conoce-balaria-v2.webp"
+                alt="Dos teléfonos reales mostrando la aplicación Balaria: pantalla Hoy y sesión de respiración guiada"
+                width={1440}
+                height={804}
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="h-auto w-full object-cover"
+              />
+            </div>
+          </div>
+        </section>
+      </BalariaReveal>
+
+      <BalariaVideoBanner />
       <BalariaJourney />
 
-      {/* 2. RITUAL EN TRES MOMENTOS (SomniQ + NUBARIA luz del día) */}
+      {/* 2. RITUAL EN TRES MOMENTOS */}
       <BalariaReveal>
         <BalariaRitualMoments />
       </BalariaReveal>
@@ -222,7 +324,7 @@ export default function AppLandingPage() {
         <BalariaBreathingLibrary />
       </BalariaReveal>
 
-      {/* 4. HÁBITOS Y PROGRESO SIN PRESIÓN */}
+      {/* 4. PRÁCTICA DIARIA SIN PRESIÓN */}
       <BalariaReveal>
         <BalariaHabitsShowcase />
       </BalariaReveal>
@@ -236,6 +338,9 @@ export default function AppLandingPage() {
         aria-labelledby="puente-title"
         className="balaria-dark balaria-grain relative overflow-hidden bg-[#0F2D23] pb-24 pt-12 text-[#F6F3EA] sm:pb-32 lg:pb-36 lg:pt-16"
       >
+        <div className="balaria-bridge-waves" aria-hidden="true">
+          <Image src="/balaria/patrones/fluidez.svg" alt="" fill className="object-cover" />
+        </div>
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-[0.06]"
@@ -263,7 +368,7 @@ export default function AppLandingPage() {
 
           {/* Diagrama orbital de intersección + paneles editoriales */}
           <BalariaReveal delayMs={80}>
-            <div className="mt-16 grid items-center gap-8 lg:mt-20 lg:grid-cols-[minmax(0,1fr)_288px_minmax(0,1fr)] lg:gap-14">
+            <div className="mt-16 grid items-center gap-10 lg:mt-20 lg:grid-cols-[minmax(0,1fr)_288px_minmax(0,1fr)] lg:gap-14">
               {/* Mundo 1: Natuaroma */}
               <article className="balaria-bridge-card flex flex-col justify-between border-t border-[#DDE8DE]/22 pt-7">
                 <div>
@@ -280,30 +385,29 @@ export default function AppLandingPage() {
                 <div className="mt-7">
                   <Link
                     href="/tienda"
-                    className="inline-flex min-h-[44px] items-center gap-2 border-b border-[#E7D7C6]/65 pb-1 text-sm font-medium text-[#E7D7C6] transition-colors duration-200 hover:border-[#F6F3EA] hover:text-[#F6F3EA]"
+                    className="app-button border border-[#E7D7C6]/65 bg-transparent px-5 py-2.5 text-sm font-medium text-[#E7D7C6] hover:border-[#F6F3EA] hover:bg-white/8 hover:text-[#F6F3EA]"
                   >
-                    <span>Encuentra algo para tu próximo ritual</span>
-                    <span aria-hidden="true">↗</span>
+                    Explorar la tienda
                   </Link>
                 </div>
               </article>
 
-              {/* Centro orbital: Balaria */}
-              <div className="relative mx-auto flex h-64 w-64 items-center justify-center sm:h-72 sm:w-72">
+              {/* Centro orbital: Balaria (centrado exacto en móvil y escritorio) */}
+              <div className="relative mx-auto grid h-64 w-64 shrink-0 place-items-center sm:h-72 sm:w-72">
                 <BalariaParticleField />
-                <div className="pointer-events-none relative z-10 flex flex-col items-center text-center">
+                <div className="pointer-events-none relative z-10 flex flex-col items-center justify-center gap-1.5 px-4 text-center">
                   <Image
                     src="/balaria/logos/isotipo-negativo.svg"
                     alt=""
                     aria-hidden="true"
                     width={54}
                     height={46}
-                    className="h-11 w-auto"
+                    className="mx-auto block h-11 w-auto"
                   />
-                  <span className="mt-3 font-display text-2xl font-normal text-[#F6F3EA]">
+                  <span className="font-display text-2xl font-normal leading-none text-[#F6F3EA]">
                     {APP_NAME}
                   </span>
-                  <span className="mt-1 max-w-28 text-[10px] leading-tight tracking-[0.02em] text-[#C8D8CA] sm:text-[11px]">
+                  <span className="text-[11px] leading-tight tracking-[0.04em] text-[#C8D8CA]">
                     Tu práctica diaria
                   </span>
                 </div>
@@ -327,10 +431,9 @@ export default function AppLandingPage() {
                     href="https://nubaria.natuaroma.shop"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center gap-2 border-b border-[#E7D7C6]/65 pb-1 text-sm font-medium text-[#E7D7C6] transition-colors duration-200 hover:border-[#F6F3EA] hover:text-[#F6F3EA]"
+                    className="app-button border border-[#E7D7C6]/65 bg-transparent px-5 py-2.5 text-sm font-medium text-[#E7D7C6] hover:border-[#F6F3EA] hover:bg-white/8 hover:text-[#F6F3EA]"
                   >
-                    <span>Conocer el santuario</span>
-                    <span aria-hidden="true">↗</span>
+                    Conocer el santuario
                   </a>
                 </div>
               </article>
@@ -339,7 +442,7 @@ export default function AppLandingPage() {
         </div>
       </section>
 
-      {/* 6. CÓMO SE ACTIVA CON EL CÓDIGO DEL PRODUCTO + PWA EN TU CELULAR */}
+      {/* 6. CÓMO ENTRAS CON TU COMPRA + PWA EN TU CELULAR (sin referencias a código de producto) */}
       <section
         id="activar"
         aria-labelledby="activar-title"
@@ -361,18 +464,18 @@ export default function AppLandingPage() {
           <BalariaReveal>
             <div className="max-w-2xl">
               <h2 id="activar-title" className="app-heading text-[#0F2D23]">
-                Cómo se activa con <em className="italic">tu código de producto.</em>
+                Cómo entras con <em className="italic">tu compra Natuaroma.</em>
               </h2>
               <p className="app-lead mt-5 text-[#284036]">
-                Sin trámites largos ni suscripciones escondidas. El acceso llega con tu ritual y queda listo en tu celular en menos de un minuto.
+                Sin trámites largos ni suscripciones escondidas. El acceso llega con tu compra en línea o en punto de venta físico, listo en tu celular en menos de un minuto.
               </p>
             </div>
           </BalariaReveal>
 
-          {/* Secuencia 01 -> 02 -> 03 (el orden lleva información real) */}
+          {/* Secuencia 01 -> 02 -> 03 */}
           <BalariaReveal delayMs={60}>
             <ol className="balaria-stagger mt-12 grid gap-8 border-y border-[#0F2D23]/15 py-10 md:grid-cols-3 md:gap-10">
-              {ACTIVATION_STEPS.map((step) => (
+              {ACCESS_STEPS.map((step) => (
                 <li key={step.number} className="flex flex-col">
                   <span className="balaria-tabular font-display text-4xl font-normal text-[#0F2D23]">
                     {step.number}
@@ -386,10 +489,9 @@ export default function AppLandingPage() {
             </ol>
           </BalariaReveal>
 
-          {/* Artefacto de tarjeta de código + guía PWA */}
+          {/* Tarjeta de acceso por compra (web / QR) + guía PWA */}
           <BalariaReveal delayMs={100}>
             <div className="mt-14 grid items-stretch gap-8 lg:grid-cols-[.95fr_1.05fr] lg:gap-12">
-              {/* Tarjeta física ilustrativa de código */}
               <div className="balaria-dark relative flex flex-col justify-between overflow-hidden rounded-[28px] bg-[#0F2D23] p-7 text-[#F6F3EA] sm:p-9">
                 <Image
                   src="/balaria/patrones/petalos.svg"
@@ -407,30 +509,37 @@ export default function AppLandingPage() {
                     className="h-5 w-auto"
                   />
                   <span className="rounded-full border border-[#DDE8DE]/25 px-3 py-1 text-xs text-[#DDE8DE]">
-                    Acceso incluido
+                    Acceso por compra
                   </span>
                 </div>
 
-                <div className="relative z-10 my-9 border-y border-[#DDE8DE]/18 py-6">
-                  <p className="text-xs text-[#C8D8CA]">Ejemplo de código en tu correo o tarjeta</p>
-                  <p className="balaria-tabular mt-2 font-mono text-2xl tracking-[0.22em] text-[#E7D7C6] sm:text-3xl">
-                    NAT-48291A
-                  </p>
+                <div className="relative z-10 my-8 divide-y divide-[#DDE8DE]/18 border-y border-[#DDE8DE]/18">
+                  <div className="py-4">
+                    <p className="text-sm font-semibold text-[#E7D7C6]">Compra en natuaroma.shop</p>
+                    <p className="mt-1 text-sm leading-6 text-[#DDE8DE]">
+                      Entra a {APP_NAME} con el mismo correo electrónico que usaste en tu compra.
+                    </p>
+                  </div>
+                  <div className="py-4">
+                    <p className="text-sm font-semibold text-[#E7D7C6]">Compra en punto de venta físico</p>
+                    <p className="mt-1 text-sm leading-6 text-[#DDE8DE]">
+                      Escanea el QR del punto físico o regístrate desde el formulario para habilitar tu acceso.
+                    </p>
+                  </div>
                 </div>
 
-                <div className="relative z-10 flex flex-col items-start gap-3">
+                <div className="relative z-10 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                   <Link
-                    href="/wellness/activar"
-                    className="app-button shrink-0 whitespace-nowrap bg-[#E7D7C6] font-semibold text-[#0F2D23] hover:bg-[#F6F3EA]"
+                    href="/wellness/login"
+                    className="app-button w-full shrink-0 whitespace-nowrap bg-[#E7D7C6] font-semibold text-[#0F2D23] hover:bg-[#F6F3EA] sm:w-auto"
                   >
-                    <span>Activar con mi código</span>
-                    <span aria-hidden="true">→</span>
+                    <span>Entrar a {APP_NAME}</span>
                   </Link>
                   <Link
                     href="/registro"
-                    className="inline-flex min-h-[44px] items-center text-xs font-medium text-[#DDE8DE] underline decoration-[#DDE8DE]/45 underline-offset-4 transition-colors hover:text-[#F6F3EA]"
+                    className="app-button w-full border border-[#DDE8DE]/45 bg-transparent text-[#F6F3EA] hover:border-[#F6F3EA] hover:bg-white/8 sm:w-auto"
                   >
-                    ¿Compraste en punto físico? Solicita acceso con QR
+                    Registro con QR
                   </Link>
                 </div>
               </div>
@@ -471,7 +580,7 @@ export default function AppLandingPage() {
                 </div>
 
                 <p className="mt-5 text-xs leading-5 text-[#233C32]">
-                  El texto exacto puede variar según tu navegador. Requiere conexión para explorar la biblioteca y guardar tus hábitos.
+                  El texto exacto puede variar según tu navegador. Requiere conexión para explorar la biblioteca y guardar tu práctica.
                 </p>
               </div>
             </div>
@@ -480,98 +589,101 @@ export default function AppLandingPage() {
       </section>
 
       {/* 7. PREGUNTAS FRECUENTES */}
-      <section
-        id="preguntas"
-        aria-labelledby="faq-title"
-        className="border-t border-[#0F2D23]/12 bg-[#F6F3EA] py-20 text-[#0F2D23] sm:py-28 lg:py-32"
-      >
-        <div className="mx-auto grid max-w-7xl gap-12 px-6 sm:px-8 lg:grid-cols-[.78fr_1.22fr] lg:gap-20">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <h2 id="faq-title" className="app-heading text-[#0F2D23]">
-              Lo esencial, <em className="italic">con claridad.</em>
-            </h2>
-            <p className="mt-4 max-w-sm text-sm leading-7 text-[#284036]">
-              Respuestas breves sobre tu acceso, tu código y cómo usar {APP_NAME} a tu ritmo.
-            </p>
-          </div>
+      <BalariaReveal>
+        <section
+          id="preguntas"
+          aria-labelledby="faq-title"
+          className="border-t border-[#0F2D23]/12 bg-[#F6F3EA] py-20 text-[#0F2D23] sm:py-28 lg:py-32"
+        >
+          <div className="mx-auto grid max-w-7xl gap-12 px-6 sm:px-8 lg:grid-cols-[.78fr_1.22fr] lg:gap-20">
+            <div className="lg:sticky lg:top-28 lg:self-start">
+              <h2 id="faq-title" className="app-heading text-[#0F2D23]">
+                Lo esencial, <em className="italic">con claridad.</em>
+              </h2>
+              <p className="mt-4 max-w-sm text-sm leading-7 text-[#284036]">
+                Respuestas breves sobre tu acceso por compra, registro QR y cómo usar {APP_NAME} a tu ritmo.
+              </p>
+            </div>
 
-          <div className="divide-y divide-[#0F2D23]/15 border-y border-[#0F2D23]/15">
-            {FAQS.map((faq) => (
-              <details key={faq.question} className="group py-6">
-                <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 font-display text-2xl font-normal leading-snug text-[#0F2D23] marker:content-none sm:text-[1.65rem]">
-                  <span>{faq.question}</span>
-                  <span
-                    aria-hidden="true"
-                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#0F2D23]/20 text-lg font-body text-[#0F2D23] transition-transform duration-200 group-open:rotate-45"
-                  >
-                    +
-                  </span>
-                </summary>
-                <p className="max-w-2xl pb-1 pt-4 text-sm leading-7 text-[#284036] sm:text-base sm:leading-7">
-                  {faq.answer}
-                </p>
-              </details>
-            ))}
+            <div className="divide-y divide-[#0F2D23]/15 border-y border-[#0F2D23]/15">
+              {FAQS.map((faq) => (
+                <details key={faq.question} className="group py-6">
+                  <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 font-display text-2xl font-normal leading-snug text-[#0F2D23] marker:content-none sm:text-[1.65rem]">
+                    <span>{faq.question}</span>
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#0F2D23]/20 text-lg font-body text-[#0F2D23] transition-transform duration-200 group-open:rotate-45"
+                    >
+                      +
+                    </span>
+                  </summary>
+                  <p className="max-w-2xl pb-1 pt-4 text-sm leading-7 text-[#284036] sm:text-base sm:leading-7">
+                    {faq.answer}
+                  </p>
+                </details>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </BalariaReveal>
 
       {/* 8. CTA FINAL MONUMENTAL */}
-      <section
-        aria-labelledby="final-title"
-        className="balaria-dark balaria-grain relative overflow-hidden bg-[#0F2D23] py-24 text-center text-[#F6F3EA] sm:py-32 lg:py-40"
-      >
-        <div
-          aria-hidden="true"
-          className="balaria-mist-float pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#7EA681]/18 blur-3xl lg:h-[580px] lg:w-[580px]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-16 -top-12 h-80 w-80 opacity-[0.11] lg:h-[420px] lg:w-[420px]"
+      <BalariaReveal>
+        <section
+          aria-labelledby="final-title"
+          className="balaria-dark balaria-grain relative overflow-hidden bg-[#0F2D23] py-24 text-center text-[#F6F3EA] sm:py-32 lg:py-40"
         >
-          <Image
-            src="/balaria/patrones/petalos.svg"
-            alt=""
-            fill
-            className="balaria-ambient-drift object-contain"
-          />
-        </div>
-
-        <div className="relative z-10 mx-auto max-w-3xl px-6 sm:px-8">
-          <Image
-            src="/balaria/logos/isotipo-negativo.svg"
-            alt=""
+          <div
             aria-hidden="true"
-            width={64}
-            height={54}
-            className="mx-auto h-12 w-auto"
+            className="balaria-mist-float pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#7EA681]/18 blur-3xl lg:h-[580px] lg:w-[580px]"
           />
-          <h2
-            id="final-title"
-            className="mt-8 font-display text-[clamp(2.85rem,6.5vw,5.2rem)] font-normal leading-[1.02] tracking-[-0.025em] text-[#F6F3EA]"
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-16 -top-12 h-80 w-80 opacity-[0.11] lg:h-[420px] lg:w-[420px]"
           >
-            Hoy elegiste <em className="italic text-[#E7D7C6]">cuidarte.</em>
-          </h2>
-          <p className="mx-auto mt-5 max-w-xl text-base leading-7 text-[#DDE8DE] sm:text-lg">
-            Activa tu código o ingresa a tu espacio personal. Tu pausa empieza aquí.
-          </p>
-          <div className="mt-10 flex flex-col justify-center gap-3.5 sm:flex-row">
-            <Link
-              href="/wellness/activar"
-              className="app-button bg-[#E7D7C6] font-semibold text-[#0F2D23] hover:bg-[#F6F3EA]"
-            >
-              <span>Activar con mi código</span>
-              <span aria-hidden="true">→</span>
-            </Link>
-            <Link
-              href="/wellness/login"
-              className="app-button border border-[#DDE8DE]/40 bg-transparent text-[#F6F3EA] hover:border-[#F6F3EA] hover:bg-white/8"
-            >
-              Ingresar
-            </Link>
+            <Image
+              src="/balaria/patrones/petalos.svg"
+              alt=""
+              fill
+              className="balaria-ambient-drift object-contain"
+            />
           </div>
-        </div>
-      </section>
+
+          <div className="relative z-10 mx-auto max-w-3xl px-6 sm:px-8">
+            <Image
+              src="/balaria/logos/isotipo-negativo.svg"
+              alt=""
+              aria-hidden="true"
+              width={64}
+              height={54}
+              className="mx-auto h-12 w-auto"
+            />
+            <h2
+              id="final-title"
+              className="mt-8 font-display text-[clamp(2.85rem,6.5vw,5.2rem)] font-normal leading-[1.02] tracking-[-0.025em] text-[#F6F3EA]"
+            >
+              Hoy elegiste <em className="italic text-[#E7D7C6]">cuidarte.</em>
+            </h2>
+            <p className="mx-auto mt-5 max-w-xl text-base leading-7 text-[#DDE8DE] sm:text-lg">
+              Entra con el correo de tu compra o registra tu compra en punto físico. Tu pausa empieza aquí.
+            </p>
+            <div className="mt-10 flex flex-col justify-center gap-3.5 sm:flex-row">
+              <Link
+                href="/wellness/login"
+                className="app-button bg-[#E7D7C6] font-semibold text-[#0F2D23] hover:bg-[#F6F3EA]"
+              >
+                <span>Entrar a {APP_NAME}</span>
+              </Link>
+              <Link
+                href="/registro"
+                className="app-button border border-[#DDE8DE]/40 bg-transparent text-[#F6F3EA] hover:border-[#F6F3EA] hover:bg-white/8"
+              >
+                Registro en punto físico (QR)
+              </Link>
+            </div>
+          </div>
+        </section>
+      </BalariaReveal>
     </div>
   )
 }

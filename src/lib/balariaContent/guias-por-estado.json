@@ -1,0 +1,497 @@
+{
+  "version": "2026-12-08",
+  "app": "Balaria",
+  "marca": "Natuaroma",
+  "idioma": "es-CO",
+  "formato": "texto_guiado_sin_audio",
+  "nota_editorial": "Actividades breves en texto (2 a 5 minutos) basadas en literatura verificable de psicología del bienestar, respiración, atención plena y ambientación sensorial. Sin afirmaciones médicas ni promesas terapéuticas; el aroma de apoyo es siempre opcional y de uso seguro.",
+  "guias": [
+    {
+      "slug": "sereno-manana-luz-natural-primera-intencion",
+      "estado": "sereno",
+      "momento": "manana",
+      "titulo": "Luz natural y primera intención",
+      "minutos": 3,
+      "pasos": [
+        "Acércate a una ventana o abre las cortinas para recibir la luz natural de la mañana durante un minuto, sin mirar todavía mensajes ni pendientes.",
+        "Apoya ambos pies en el suelo y realiza cuatro respiraciones nasales lentas: toma aire en 4 segundos y suéltalo con suavidad en 6 segundos. Esta pausa puede ayudarte a sostener la calma con la que amaneciste.",
+        "Elige una intención breve y realista para tu mañana —por ejemplo, responder con paciencia o concentrarte en una sola tarea primero— y repítela mentalmente en una frase corta.",
+        "Observa el espacio donde vas a empezar el día. Cuando quieras, vuelve a tu rutina conservando este ritmo sin prisa."
+      ],
+      "producto_slug": "aceite-esencial-naranja",
+      "aroma_apoyo": "Opcional · Aceite Esencial de Naranja: muchas personas usan notas cítricas en difusor (2 a 3 gotas en agua) o 1 gota en un pañuelo apartado del rostro para acompañar la luz de la mañana. Uso externo y ambiental únicamente; no ingerir y mantener lejos de niños y mascotas.",
+      "fuentes": [
+        "Blume, C., Garbazza, C., & Spitschan, M. (2019). Effects of light on human circadian rhythms, sleep and mood. Somnologie, 23(3), 147–156. https://doi.org/10.1007/s11818-019-00215-x (PMID: 31534436)",
+        "Zaccaro, A. et al. (2018). How Breath-Control Can Change Your Life: A Systematic Review on Psycho-Physiological Correlates of Slow Breathing. Frontiers in Human Neuroscience, 12, 353. https://doi.org/10.3389/fnhum.2018.00353 (PMID: 30245648)",
+        "Gollwitzer, P. M. (1999). Implementation intentions: Strong effects of simple plans. American Psychologist, 54(7), 493–503. https://doi.org/10.1037/0003-066X.54.7.493",
+        "NCCIH / NIH. Aromatherapy: What You Need To Know. https://www.nccih.nih.gov/health/aromatherapy"
+      ]
+    },
+    {
+      "slug": "sereno-manana-saborear-taza-sin-pantalla",
+      "estado": "sereno",
+      "momento": "manana",
+      "titulo": "Saborear una taza tibia sin pantalla",
+      "minutos": 4,
+      "pasos": [
+        "Prepara tu bebida favorita de la mañana y deja el teléfono boca abajo durante cuatro minutos.",
+        "Sostén la taza entre ambas manos y nota su temperatura antes de beber. Detenerte a saborear algo cotidiano puede ayudarte a prolongar la sensación de bienestar.",
+        "Acerca la taza despacio y percibe el aroma en dos respiraciones tranquilas, sin evaluar ni buscar nada especial.",
+        "Toma los primeros tres sorbos más lento de lo habitual, prestando atención al sabor, la textura y el paso tibio del líquido.",
+        "Antes de levantarte, guarda en la memoria un detalle agradable de este momento y sigue con tu mañana a tu ritmo."
+      ],
+      "producto_slug": "aromatica-limoncillo",
+      "aroma_apoyo": "Opcional · Aromática Orgánica de Limoncillo: muchas personas usan una taza tibia (o vaso frío) de panela orgánica con limoncillo como ritual sencillo para abrir la mañana. Producto alimenticio; manipula el agua caliente con precaución y conserva el empaque bien cerrado en un lugar fresco y seco.",
+      "fuentes": [
+        "Smith, J. L., & Bryant, F. B. (2017). Savoring and Well-Being: Mapping the Cognitive-Emotional Terrain of the Happy Mind. En The Happy Mind: Cognitive Contributions to Well-Being (pp. 139–156). Springer. https://doi.org/10.1007/978-3-319-58763-9_8",
+        "Nelson, J. B. (2017). Mindful Eating: The Art of Presence While You Eat. Diabetes Spectrum, 30(3), 171–174. https://doi.org/10.2337/ds17-0015 (PMID: 28848310)",
+        "Goes, T. C. et al. (2015). Effect of Lemongrass Aroma on Experimental Anxiety in Humans. Journal of Alternative and Complementary Medicine, 21(12), 766–773. https://doi.org/10.1089/acm.2015.0099 (PMID: 26366471)"
+      ]
+    },
+    {
+      "slug": "sereno-tarde-mirar-el-verde-cuarenta-segundos",
+      "estado": "sereno",
+      "momento": "tarde",
+      "titulo": "Mirar el verde durante cuarenta segundos",
+      "minutos": 3,
+      "pasos": [
+        "Aparta la mirada de tus pantallas y busca una ventana, una planta cercana, un árbol o el horizonte lejano.",
+        "Deja descansar la vista en ese punto durante al menos 40 segundos, parpadeando con naturalidad. Las pausas visuales breves mirando naturaleza o puntos lejanos pueden ayudarte a sostener la atención durante la tarde.",
+        "Nota tres matices de luz o color en lo que estás mirando mientras haces tres exhalaciones suaves y sin apuro.",
+        "Mueve los hombros hacia atrás una sola vez en un rango cómodo y regresa a tu actividad."
+      ],
+      "producto_slug": "aceite-esencial-eucalipto",
+      "aroma_apoyo": "Opcional · Aceite Esencial de Eucalipto: muchas personas usan su perfil herbal y fresco en un difusor (2 a 3 gotas en agua) o sobre un algodón en el escritorio para ambientar una pausa de media tarde. Uso externo únicamente; no ingerir, evitar ojos y mantener lejos de niños y mascotas.",
+      "fuentes": [
+        "Lee, K. E., Williams, K. J. H., Sargent, L. D., Williams, N. S. G., & Johnson, K. A. (2015). 40-second green roof views sustain attention: The role of micro-breaks in attention restoration. Journal of Environmental Psychology, 42, 182–189. https://doi.org/10.1016/j.jenvp.2015.04.003",
+        "Albulescu, P. et al. (2022). 'Give me a break!' A systematic review and meta-analysis on the efficacy of micro-breaks for increasing well-being and performance. PLOS ONE, 17(8), e0272460. https://doi.org/10.1371/journal.pone.0272460 (PMID: 36044424)",
+        "American Academy of Ophthalmology (AAO). Eye Strain: How to Prevent Discomfort (Regla 20-20-20). https://www.aao.org/eye-health/tips-prevention/eye-strain-prevent-discomfort"
+      ]
+    },
+    {
+      "slug": "sereno-tarde-pausa-de-mesa-atencion-plena",
+      "estado": "sereno",
+      "momento": "tarde",
+      "titulo": "Pausa de mesa y atención plena",
+      "minutos": 4,
+      "pasos": [
+        "Si vas a almorzar o tomar una merienda salada, siéntate con la espalda cómoda y aparta pantallas o papeles de la mesa por unos minutos.",
+        "Antes del primer bocado, mira los colores del plato y percibe su aroma durante dos respiraciones lentas.",
+        "Lleva los primeros bocados despacio, dejando el cubierto sobre el plato entre uno y otro para notar mejor la textura y el sabor.",
+        "Toma un pequeño sorbo de agua y registra cómo se siente tu cuerpo al comer sin prisa; esta pausa breve puede ayudarte a volver a la tarde con más presencia.",
+        "Termina con una respiración tranquila y continúa tu comida o tu jornada a tu ritmo."
+      ],
+      "producto_slug": "aceite-oregano",
+      "aroma_apoyo": "Opcional · Aceite de Oliva con Orégano: muchas personas usan un chorrito en crudo sobre ensaladas, pan tibio o vegetales asados para disfrutar un aroma herbal y cálido en la mesa. Producto alimenticio de uso culinario; consérvalo bien cerrado y protegido de la luz directa.",
+      "fuentes": [
+        "Nelson, J. B. (2017). Mindful Eating: The Art of Presence While You Eat. Diabetes Spectrum, 30(3), 171–174. https://doi.org/10.2337/ds17-0015 (PMID: 28848310)",
+        "Albulescu, P. et al. (2022). 'Give me a break!' A systematic review and meta-analysis on the efficacy of micro-breaks for increasing well-being and performance. PLOS ONE, 17(8), e0272460. https://doi.org/10.1371/journal.pone.0272460 (PMID: 36044424)",
+        "Herz, R. S. (2016). The Role of Odor-Evoked Memory in Psychological and Physiological Health. Brain Sciences, 6(3), 22. https://doi.org/10.3390/brainsci6030022 (PMID: 27447673)"
+      ]
+    },
+    {
+      "slug": "sereno-noche-tres-momentos-para-guardar",
+      "estado": "sereno",
+      "momento": "noche",
+      "titulo": "Tres momentos sencillos que quieras guardar",
+      "minutos": 4,
+      "pasos": [
+        "Ponte cómodo para cerrar la jornada y haz dos exhalaciones suaves por la boca, dejando descansar los hombros.",
+        "Recuerda tres cosas pequeñas que salieron bien hoy —una conversación, una comida agradable o una tarea terminada— sin exigirte buscar algo extraordinario.",
+        "Para cada una, pregúntate brevemente por qué ocurrió o qué hiciste tú o alguien más para que pasara. Anotar o repasar tres detalles positivos al cerrar el día puede ayudarte a cultivar bienestar sostenido.",
+        "Quédate unos segundos con esa sensación serena antes de dejar el celular a un lado y prepararte para descansar."
+      ],
+      "producto_slug": "aceite-esencial-lavanda",
+      "aroma_apoyo": "Opcional · Aceite Esencial de Lavanda: muchas personas usan 2 a 3 gotas en difusor o 1 gota en un pañuelo junto a la mesa de noche como señal ambiental de cierre del día. Uso externo únicamente; no ingerir, diluir si toca la piel y mantener lejos de niños y mascotas.",
+      "fuentes": [
+        "Seligman, M. E. P., Steen, T. A., Park, N., & Peterson, C. (2005). Positive Psychology Progress: Empirical Validation of Interventions. American Psychologist, 60(5), 410–421. https://doi.org/10.1037/0003-066X.60.5.410 (PMID: 16045394)",
+        "Emmons, R. A., & McCullough, M. E. (2003). Counting blessings versus burdens: An experimental investigation of gratitude and subjective well-being in daily life. Journal of Personality and Social Psychology, 84(2), 377–389. https://doi.org/10.1037/0022-3514.84.2.377 (PMID: 12585811)",
+        "Moss, M., Cook, J., Wesnes, K., & Duckett, P. (2003). Aromas of rosemary and lavender essential oils differentially affect cognition and mood in healthy adults. International Journal of Neuroscience, 113(1), 15–38. https://doi.org/10.1080/00207450390161903 (PMID: 12690999)"
+      ]
+    },
+    {
+      "slug": "sereno-noche-renovar-aire-bajar-luces",
+      "estado": "sereno",
+      "momento": "noche",
+      "titulo": "Renovar el aire y bajar las luces",
+      "minutos": 3,
+      "pasos": [
+        "Si el clima lo permite, abre una ventana durante un minuto para renovar el aire de tu habitación y cierra despacio.",
+        "Cambia las luces fuertes del techo por una lámpara cálida o más baja; reducir la luz intensa en la noche puede ayudarte a preparar el ritmo natural de descanso.",
+        "Recorre el cuarto con la mirada y haz un gesto pequeño de orden: acomoda un cojín, guarda un objeto o dobla una cobija.",
+        "Realiza tres respiraciones tranquilas sintiendo el aire renovado del espacio y sigue con tu rutina nocturna."
+      ],
+      "producto_slug": "ambientador-siete-yerbas",
+      "aroma_apoyo": "Opcional · Ambientador Siete Yerbas: muchas personas usan dos atomizaciones suaves hacia el centro de la habitación o a 30 cm sobre cortinas y ropa de cama para crear una señal aromática de descanso. Uso ambiental y en textiles; no ingerir, evitar ojos, rostro y superficies delicadas.",
+      "fuentes": [
+        "Blume, C., Garbazza, C., & Spitschan, M. (2019). Effects of light on human circadian rhythms, sleep and mood. Somnologie, 23(3), 147–156. https://doi.org/10.1007/s11818-019-00215-x (PMID: 31534436)",
+        "Herz, R. S. (2016). The Role of Odor-Evoked Memory in Psychological and Physiological Health. Brain Sciences, 6(3), 22. https://doi.org/10.3390/brainsci6030022 (PMID: 27447673)",
+        "Saxbe, D. E., & Repetti, R. (2010). No place like home: home tours correlate with daily patterns of mood and cortisol. Personality and Social Psychology Bulletin, 36(1), 71–81. https://doi.org/10.1177/0146167209352864 (PMID: 19934011)"
+      ]
+    },
+    {
+      "slug": "con-energia-manana-plan-sencillo-si-entonces",
+      "estado": "con_energia",
+      "momento": "manana",
+      "titulo": "Plan sencillo para enfocar tu impulso",
+      "minutos": 3,
+      "pasos": [
+        "Aprovecha tu energía de la mañana haciendo cuatro ciclos de respiración cuadrada: inhala en 4 segundos, sostén en 4, exhala en 4 y espera 4 segundos antes de volver a empezar.",
+        "Elige la tarea más importante de las próximas dos horas y déjala claramente separada de todo lo demás.",
+        "Formula una frase breve del tipo 'cuando termine mi café, trabajaré 25 minutos en esto antes de revisar mensajes'. Crear un plan concreto de situación y acción puede ayudarte a transformar el impulso en avance real sin dispersarte.",
+        "Toma una respiración profunda, sonríe ligeramente y da el primer paso ahora."
+      ],
+      "producto_slug": "aceite-esencial-romero",
+      "aroma_apoyo": "Opcional · Aceite Esencial de Romero: muchas personas usan notas herbales de romero en difusor (2 a 3 gotas en agua) o 1 gota en un algodón cerca del espacio de trabajo para acompañar bloques de concentración. Uso externo únicamente; no ingerir, diluir antes de cualquier contacto con piel y mantener lejos de niños y mascotas.",
+      "fuentes": [
+        "Gollwitzer, P. M. (1999). Implementation intentions: Strong effects of simple plans. American Psychologist, 54(7), 493–503. https://doi.org/10.1037/0003-066X.54.7.493",
+        "Balban, M. Y. et al. (2023). Brief structured respiration practices enhance mood and reduce physiological arousal. Cell Reports Medicine, 4(1), 100895. https://doi.org/10.1016/j.xcrm.2022.100895 (PMID: 36630953)",
+        "Moss, M., Cook, J., Wesnes, K., & Duckett, P. (2003). Aromas of rosemary and lavender essential oils differentially affect cognition and mood in healthy adults. International Journal of Neuroscience, 113(1), 15–38. https://doi.org/10.1080/00207450390161903 (PMID: 12690999)"
+      ]
+    },
+    {
+      "slug": "con-energia-manana-despejar-superficie-antes-empezar",
+      "estado": "con_energia",
+      "momento": "manana",
+      "titulo": "Despejar una superficie antes de empezar",
+      "minutos": 4,
+      "pasos": [
+        "Elige una sola superficie clave de tu mañana: tu escritorio, la mesa de trabajo o tus gafas y pantalla.",
+        "Retira los objetos que no necesitas en este bloque y déjalos en su lugar durante un minuto.",
+        "Limpia con calma la superficie o tus gafas usando un paño limpio de microfibra. Percibir un espacio despejado y cuidado puede ayudarte a sostener un mejor estado de ánimo durante el día.",
+        "Coloca solo lo necesario para tu primera tarea y observa cómo cambió el lugar.",
+        "Haz dos respiraciones lentas y comienza con foco."
+      ],
+      "producto_slug": "brillador-multiusos",
+      "aroma_apoyo": "Opcional · Brillador Multiusos: muchas personas usan este limpiador de notas cítricas para dejar impecables gafas, escritorios o pantallas antes de trabajar. Aplica siempre primero sobre un paño limpio de microfibra (nunca directo a pantallas), no ingerir ni aplicar sobre la piel y mantén lejos de niños y mascotas.",
+      "fuentes": [
+        "Saxbe, D. E., & Repetti, R. (2010). No place like home: home tours correlate with daily patterns of mood and cortisol. Personality and Social Psychology Bulletin, 36(1), 71–81. https://doi.org/10.1177/0146167209352864 (PMID: 19934011)",
+        "Albulescu, P. et al. (2022). 'Give me a break!' A systematic review and meta-analysis on the efficacy of micro-breaks for increasing well-being and performance. PLOS ONE, 17(8), e0272460. https://doi.org/10.1371/journal.pone.0272460 (PMID: 36044424)",
+        "Herz, R. S. (2009). Aromatherapy facts and fictions: a scientific analysis of olfactory effects on mood, physiology and behavior. International Journal of Neuroscience, 119(2), 263–290. https://doi.org/10.1080/00207450802333953 (PMID: 19125379)"
+      ]
+    },
+    {
+      "slug": "con-energia-tarde-pausa-enfoque-tres-pasos",
+      "estado": "con_energia",
+      "momento": "tarde",
+      "titulo": "Pausa de enfoque en tres pasos",
+      "minutos": 3,
+      "pasos": [
+        "Paso 1 (Observar · 1 min): siéntate con la espalda erguida y cómoda. Pregúntate qué hay en tu mente y en tu cuerpo justo ahora, sin intentar cambiarlo.",
+        "Paso 2 (Reunir la atención · 1 min): lleva tu atención únicamente al movimiento del aire al entrar y salir por la nariz. Si la mente se va a otra tarea, vuelve con suavidad al siguiente respiro.",
+        "Paso 3 (Expandir · 1 min): amplía tu atención hacia tu postura completa, tus hombros, tu expresión facial y tus pies apoyados en el piso.",
+        "Elige el único asunto con el que vas a continuar los próximos 30 minutos; este breve cambio de ritmo puede ayudarte a mantener tu energía ordenada sin acelerarte."
+      ],
+      "producto_slug": "aceite-esencial-romero",
+      "aroma_apoyo": "Opcional · Aceite Esencial de Romero: muchas personas usan su aroma limpio en difusor o en un pañuelo junto al teclado para marcar el inicio del segundo bloque de la tarde. Uso externo únicamente; no ingerir y mantener fuera del alcance de niños y mascotas.",
+      "fuentes": [
+        "Segal, Z. V., Williams, J. M. G., & Teasdale, J. D. (2013). Mindfulness-Based Cognitive Therapy for Depression (2nd ed.) — Práctica del espacio de respiración de 3 minutos. Guilford Press.",
+        "Albulescu, P. et al. (2022). 'Give me a break!' A systematic review and meta-analysis on the efficacy of micro-breaks for increasing well-being and performance. PLOS ONE, 17(8), e0272460. https://doi.org/10.1371/journal.pone.0272460 (PMID: 36044424)",
+        "Moss, M., Cook, J., Wesnes, K., & Duckett, P. (2003). Aromas of rosemary and lavender essential oils differentially affect cognition and mood in healthy adults. International Journal of Neuroscience, 113(1), 15–38. https://doi.org/10.1080/00207450390161903 (PMID: 12690999)"
+      ]
+    },
+    {
+      "slug": "con-energia-tarde-caminata-breve-observacion",
+      "estado": "con_energia",
+      "momento": "tarde",
+      "titulo": "Caminata breve de observación",
+      "minutos": 4,
+      "pasos": [
+        "Ponte de pie y estira suavemente los brazos hacia arriba o hacia los lados, solo dentro de un rango cómodo.",
+        "Camina despacio durante dos minutos por tu casa, oficina o pasillo sin llevar el teléfono en la mano.",
+        "Presta atención al contacto de cada pie con el suelo y elige tres detalles visuales del entorno que normalmente pasas por alto (una sombra, una textura o una planta).",
+        "Al detenerte, toma un vaso de agua y haz dos exhalaciones largas para estabilizar tu ritmo.",
+        "Una micro-pausa en movimiento puede ayudarte a sostener tu vitalidad durante el resto de la tarde sin agotar tu atención."
+      ],
+      "producto_slug": "aceite-esencial-naranja",
+      "aroma_apoyo": "Opcional · Aceite Esencial de Naranja: muchas personas usan notas cítricas en difusor ambiental para dar un aire luminoso al espacio al retomar la tarde. Uso externo únicamente; no ingerir, evitar exposición solar directa por 12 horas si se aplica diluido en piel y mantener lejos de niños y mascotas.",
+      "fuentes": [
+        "Albulescu, P. et al. (2022). 'Give me a break!' A systematic review and meta-analysis on the efficacy of micro-breaks for increasing well-being and performance. PLOS ONE, 17(8), e0272460. https://doi.org/10.1371/journal.pone.0272460 (PMID: 36044424)",
+        "Lee, K. E., Williams, K. J. H., Sargent, L. D., Williams, N. S. G., & Johnson, K. A. (2015). 40-second green roof views sustain attention: The role of micro-breaks in attention restoration. Journal of Environmental Psychology, 42, 182–189. https://doi.org/10.1016/j.jenvp.2015.04.003",
+        "Goes, T. C., Antunes, F. D., Alves, P. B., & Teixeira-Silva, F. (2012). Effect of sweet orange aroma on experimental anxiety in humans. Journal of Alternative and Complementary Medicine, 18(8), 798–804. https://doi.org/10.1089/acm.2011.0551 (PMID: 22849536)"
+      ]
+    },
+    {
+      "slug": "con-energia-noche-aterrizar-energia-exhalacion-larga",
+      "estado": "con_energia",
+      "momento": "noche",
+      "titulo": "Aterrizar la energía con exhalación larga",
+      "minutos": 4,
+      "pasos": [
+        "Si llegaste a la noche todavía con mucha actividad mental, siéntate en un lugar tranquilo con luces suaves.",
+        "Apoya una mano sobre el abdomen y comienza a respirar lento por la nariz: inhala en 4 segundos y exhala en 6 segundos.",
+        "Mantén esta cadencia durante 8 a 10 ciclos sin forzar el aire; alargar con suavidad la exhalación puede ayudarte a pasar del ritmo activo del día a una calma más propicia para la noche.",
+        "Al terminar, suelta las manos sobre las piernas y nota si tus hombros y mandíbula están un poco más relajados.",
+        "Quédate veinte segundos en silencio antes de continuar con tu cierre nocturno."
+      ],
+      "producto_slug": "aceite-esencial-lavanda",
+      "aroma_apoyo": "Opcional · Aceite Esencial de Lavanda: muchas personas usan 2 a 3 gotas en difusor o 1 gota en un algodón apartado del rostro para acompañar la transición nocturna hacia el descanso. Uso externo únicamente; no ingerir y mantener lejos de niños y mascotas.",
+      "fuentes": [
+        "Zaccaro, A. et al. (2018). How Breath-Control Can Change Your Life: A Systematic Review on Psycho-Physiological Correlates of Slow Breathing. Frontiers in Human Neuroscience, 12, 353. https://doi.org/10.3389/fnhum.2018.00353 (PMID: 30245648)",
+        "Fincham, G. W., Strauss, C., Montero-Marin, J., & Cavanagh, K. (2023). Effect of breathwork on stress and mental health: A meta-analysis of randomised-controlled trials. Scientific Reports, 13, 432. https://doi.org/10.1038/s41598-022-27247-y (PMID: 36624160)",
+        "Moss, M., Cook, J., Wesnes, K., & Duckett, P. (2003). Aromas of rosemary and lavender essential oils differentially affect cognition and mood in healthy adults. International Journal of Neuroscience, 113(1), 15–38. https://doi.org/10.1080/00207450390161903 (PMID: 12690999)"
+      ]
+    },
+    {
+      "slug": "con-energia-noche-escribir-tres-tareas-para-manana",
+      "estado": "con_energia",
+      "momento": "noche",
+      "titulo": "Dejar tres tareas escritas para mañana",
+      "minutos": 4,
+      "pasos": [
+        "Toma una hoja de papel o tu cuaderno antes de acostarte; si todavía tienes muchas ideas activas, sacarlas de la mente puede ayudarte a descansar mejor.",
+        "Escribe de forma concreta tres tareas específicas que quieras atender mañana (por ejemplo: 'enviar el correo a las 9:00' en lugar de 'ordenar pendientes').",
+        "Lee la lista una vez, cierra el cuaderno y déjalo en un lugar visible para el día siguiente como señal de que ya está a salvo.",
+        "Haz tres respiraciones tranquilas reconociendo lo que sí avanzaste hoy y date permiso de bajar el ritmo."
+      ],
+      "producto_slug": "aromatica-limoncillo",
+      "aroma_apoyo": "Opcional · Aromática Orgánica de Limoncillo: muchas personas disfrutan una taza tibia y aromática mientras cierran su libreta de la noche como gesto tranquilo antes de dormir. Producto alimenticio; manipula el agua caliente con cuidado.",
+      "fuentes": [
+        "Scullin, M. K., Krueger, M. L., Ballard, H. K., Pruett, N., & Bliwise, D. L. (2018). The effects of bedtime writing on difficulty falling asleep: A polysomnographic study comparing to-do lists and completed activity lists. Journal of Experimental Psychology: General, 147(1), 139–146. https://doi.org/10.1037/xge0000374 (PMID: 29058955)",
+        "Goes, T. C. et al. (2015). Effect of Lemongrass Aroma on Experimental Anxiety in Humans. Journal of Alternative and Complementary Medicine, 21(12), 766–773. https://doi.org/10.1089/acm.2015.0099 (PMID: 26366471)"
+      ]
+    },
+    {
+      "slug": "cargado-manana-suspiro-doble-cinco-ciclos",
+      "estado": "cargado",
+      "momento": "manana",
+      "titulo": "Suspiro doble en cinco ciclos",
+      "minutos": 3,
+      "pasos": [
+        "Siéntate o ponte de pie con los hombros sueltos. Si sientes la mañana pesada desde temprano, no necesitas resolver todo en este minuto.",
+        "Inhala profundo por la nariz hasta llenar casi del todo tus pulmones; sin soltar el aire, haz una segunda inhalación corta y suave por la nariz para completar.",
+        "Exhala muy lento y largo por la boca, dejando que los hombros caigan de forma natural.",
+        "Repite este suspiro doble entre 5 y 8 veces a un ritmo cómodo y sin apresurarte. Esta práctica breve con énfasis en la exhalación puede ayudarte a disminuir la sensación de activación y mejorar el ánimo.",
+        "Vuelve a tu respiración normal durante treinta segundos antes de retomar tu mañana."
+      ],
+      "producto_slug": "aceite-esencial-eucalipto",
+      "aroma_apoyo": "Opcional · Aceite Esencial de Eucalipto: muchas personas usan 2 a 3 gotas en difusor o 1 gota en un pañuelo a distancia cómoda para acompañar respiraciones despejadas por la mañana. Uso externo únicamente; no ingerir, evitar ojos y mantener lejos de niños y mascotas.",
+      "fuentes": [
+        "Balban, M. Y. et al. (2023). Brief structured respiration practices enhance mood and reduce physiological arousal. Cell Reports Medicine, 4(1), 100895. https://doi.org/10.1016/j.xcrm.2022.100895 (PMID: 36630953)",
+        "Fincham, G. W., Strauss, C., Montero-Marin, J., & Cavanagh, K. (2023). Effect of breathwork on stress and mental health: A meta-analysis of randomised-controlled trials. Scientific Reports, 13, 432. https://doi.org/10.1038/s41598-022-27247-y (PMID: 36624160)",
+        "NCCIH / NIH. Aromatherapy: What You Need To Know. https://www.nccih.nih.gov/health/aromatherapy"
+      ]
+    },
+    {
+      "slug": "cargado-manana-ponerle-nombre-simple",
+      "estado": "cargado",
+      "momento": "manana",
+      "titulo": "Ponerle nombre simple a lo que sientes",
+      "minutos": 3,
+      "pasos": [
+        "Detente tres minutos lejos de notificaciones y haz dos respiraciones profundas.",
+        "Resume en una o dos palabras exactas lo que sientes ahora —por ejemplo: 'saturado', 'apurado' o 'inquieto'— y repítelo en voz baja o escríbelo en una nota. Poner en palabras simples lo que sientes puede ayudarte a bajar la intensidad emocional del momento.",
+        "De todo lo que ocupa tu cabeza, elige un solo paso pequeño que sí esté bajo tu control en la próxima hora y deja lo demás en pausa por ahora.",
+        "Haz una exhalación larga y retoma con ese único paso."
+      ],
+      "producto_slug": "ambientador-siete-yerbas",
+      "aroma_apoyo": "Opcional · Ambientador Siete Yerbas: muchas personas ventilan un minuto y aplican dos atomizaciones suaves al aire para marcar un reinicio sereno en el espacio. Uso ambiental y en textiles; no ingerir ni aplicar cerca de ojos o rostro.",
+      "fuentes": [
+        "Lieberman, M. D. et al. (2007). Putting Feelings Into Words: Affect Labeling Disrupts Amygdala Activity in Response to Affective Stimuli. Psychological Science, 18(5), 421–428. https://doi.org/10.1111/j.1467-9280.2007.01916.x (PMID: 17576282)",
+        "Gollwitzer, P. M. (1999). Implementation intentions: Strong effects of simple plans. American Psychologist, 54(7), 493–503. https://doi.org/10.1037/0003-066X.54.7.493",
+        "Herz, R. S. (2016). The Role of Odor-Evoked Memory in Psychological and Physiological Health. Brain Sciences, 6(3), 22. https://doi.org/10.3390/brainsci6030022 (PMID: 27447673)"
+      ]
+    },
+    {
+      "slug": "cargado-tarde-anclaje-sensorial-54321",
+      "estado": "cargado",
+      "momento": "tarde",
+      "titulo": "Anclaje sensorial 5 · 4 · 3 · 2 · 1",
+      "minutos": 4,
+      "pasos": [
+        "Cuando la tarde se sienta saturada, apoya los pies en el suelo y haz una respiración lenta. Este recorrido por los sentidos puede ayudarte a volver al momento presente.",
+        "Vista (5): nombra mentalmente cinco objetos reales que ves ahora mismo a tu alrededor.",
+        "Tacto (4): siente cuatro sensaciones físicas concretas, como la silla en tu espalda, la tela de tu ropa o el peso de tus pies.",
+        "Oído (3): identifica tres sonidos cercanos o lejanos sin juzgarlos.",
+        "Olfato (2): percibe dos aromas del lugar, o acerca con suavidad un aroma cotidiano que te resulte agradable.",
+        "Cierre (1): elige un detalle sencillo que aprecies en este instante, toma una exhalación larga y continúa a tu ritmo."
+      ],
+      "producto_slug": "aceite-esencial-naranja",
+      "aroma_apoyo": "Opcional · Aceite Esencial de Naranja: muchas personas usan 1 gota en un algodón o 2 a 3 gotas en difusor como ancla olfativa cálida y cítrica durante el paso del olfato. Uso externo únicamente; no ingerir, evitar sol directo por 12 horas si se aplica diluido en piel y mantener lejos de niños y mascotas.",
+      "fuentes": [
+        "University of Rochester Medical Center (URMC). 5-4-3-2-1 Coping Technique for Anxiety. https://www.urmc.rochester.edu/encyclopedia/content.aspx?contenttypeid=1&contentid=4511",
+        "Mayo Clinic Health System. 5, 4, 3, 2, 1: Countdown to take control of anxiety. https://www.mayoclinichealthsystem.org/hometown-health/speaking-of-health/5-4-3-2-1-countdown-to-take-control-of-anxiety",
+        "Goes, T. C., Antunes, F. D., Alves, P. B., & Teixeira-Silva, F. (2012). Effect of sweet orange aroma on experimental anxiety in humans. Journal of Alternative and Complementary Medicine, 18(8), 798–804. https://doi.org/10.1089/acm.2011.0551 (PMID: 22849536)"
+      ]
+    },
+    {
+      "slug": "cargado-tarde-despejar-mesa-tres-minutos",
+      "estado": "cargado",
+      "momento": "tarde",
+      "titulo": "Despejar tu mesa en tres minutos",
+      "minutos": 3,
+      "pasos": [
+        "Haz una pausa breve en lo que estás haciendo y mira el desorden acumulado frente a ti sin criticarte.",
+        "Durante dos minutos, retira papeles sueltos, tazas vacías o cables que no necesitas ahora y pasa un paño limpio por tu escritorio o tus gafas.",
+        "Mantener despejado tu campo visual inmediato puede ayudarte a disminuir la sensación de saturación y retomar la tarde con más claridad.",
+        "Al terminar, deja las manos quietas sobre la mesa, exhala lento tres veces y elige solo una cosa para continuar."
+      ],
+      "producto_slug": "brillador-multiusos",
+      "aroma_apoyo": "Opcional · Brillador Multiusos: muchas personas usan este limpiador de notas cítricas sobre un paño limpio de microfibra para refrescar escritorios, espejos o pantallas en un corte de media tarde. Aplicar primero sobre el paño y nunca directo a equipos electrónicos; no ingerir ni aplicar en piel.",
+      "fuentes": [
+        "Saxbe, D. E., & Repetti, R. (2010). No place like home: home tours correlate with daily patterns of mood and cortisol. Personality and Social Psychology Bulletin, 36(1), 71–81. https://doi.org/10.1177/0146167209352864 (PMID: 19934011)",
+        "Albulescu, P. et al. (2022). 'Give me a break!' A systematic review and meta-analysis on the efficacy of micro-breaks for increasing well-being and performance. PLOS ONE, 17(8), e0272460. https://doi.org/10.1371/journal.pone.0272460 (PMID: 36044424)"
+      ]
+    },
+    {
+      "slug": "cargado-noche-soltar-mandibula-hombros-manos",
+      "estado": "cargado",
+      "momento": "noche",
+      "titulo": "Soltar mandíbula, hombros y manos",
+      "minutos": 5,
+      "pasos": [
+        "Siéntate o recuéstate en una posición cómoda. Realiza cada gesto de forma suave y detente si algo incomoda.",
+        "Manos: cierra los puños con una tensión moderada durante 3 segundos mientras inhalas y ábrelos por completo al exhalar, notando la diferencia durante 10 segundos.",
+        "Hombros: súbelos suavemente hacia las orejas 3 segundos al tomar aire y déjalos caer al soltarlo. Repite una vez más sin forzar.",
+        "Rostro y mandíbula: separa levemente los dientes dejando descansar la lengua en el paladar inferior, y suaviza el entrecejo mientras haces dos exhalaciones largas.",
+        "Alternar tensión suave y liberación por grupos musculares puede ayudarte a descargar el ritmo acumulado del día antes de dormir. Quédate unos instantes sintiendo el apoyo de tu cuerpo."
+      ],
+      "producto_slug": "aceite-esencial-lavanda",
+      "aroma_apoyo": "Opcional · Aceite Esencial de Lavanda: muchas personas usan 2 a 3 gotas en difusor o 1 gota en un pañuelo apartado del rostro para acompañar la relajación nocturna. Uso externo únicamente; no ingerir, diluir antes de tocar la piel y mantener lejos de niños y mascotas.",
+      "fuentes": [
+        "Toussaint, L. et al. (2021). Effectiveness of Progressive Muscle Relaxation, Deep Breathing, and Guided Imagery in Promoting Psychological and Physiological States of Relaxation. Evidence-Based Complementary and Alternative Medicine, 2021, 5924040. https://doi.org/10.1155/2021/5924040 (PMID: 34306146)",
+        "Moss, M., Cook, J., Wesnes, K., & Duckett, P. (2003). Aromas of rosemary and lavender essential oils differentially affect cognition and mood in healthy adults. International Journal of Neuroscience, 113(1), 15–38. https://doi.org/10.1080/00207450390161903 (PMID: 12690999)"
+      ]
+    },
+    {
+      "slug": "cargado-noche-vaciar-pendientes-en-papel",
+      "estado": "cargado",
+      "momento": "noche",
+      "titulo": "Vaciar pendientes en papel para cerrar el día",
+      "minutos": 4,
+      "pasos": [
+        "Toma un papel y escribe durante dos minutos los asuntos que siguen dando vueltas en tu cabeza, sin preocuparte por la redacción ni el orden.",
+        "Subraya únicamente los dos puntos que atenderás mañana primero y ponles un horario aproximado.",
+        "Anota al final una palabra que describa cómo te sientes ahora al verlos fuera de tu mente; trasladar pendientes al papel puede ayudarte a conciliar el descanso con menos rumiación.",
+        "Dobla la hoja, apaga o baja una luz cercana como gesto claro de cierre de la jornada.",
+        "Haz tres exhalaciones largas y permite que el día termine aquí."
+      ],
+      "producto_slug": "ambientador-siete-yerbas",
+      "aroma_apoyo": "Opcional · Ambientador Siete Yerbas: muchas personas aplican dos atomizaciones suaves al ambiente después de guardar su cuaderno como señal sensorial de que la jornada terminó. Uso ambiental y en textiles; no ingerir, evitar ojos, rostro y superficies delicadas.",
+      "fuentes": [
+        "Scullin, M. K., Krueger, M. L., Ballard, H. K., Pruett, N., & Bliwise, D. L. (2018). The effects of bedtime writing on difficulty falling asleep: A polysomnographic study comparing to-do lists and completed activity lists. Journal of Experimental Psychology: General, 147(1), 139–146. https://doi.org/10.1037/xge0000374 (PMID: 29058955)",
+        "Lieberman, M. D. et al. (2007). Putting Feelings Into Words: Affect Labeling Disrupts Amygdala Activity in Response to Affective Stimuli. Psychological Science, 18(5), 421–428. https://doi.org/10.1111/j.1467-9280.2007.01916.x (PMID: 17576282)",
+        "Herz, R. S. (2016). The Role of Odor-Evoked Memory in Psychological and Physiological Health. Brain Sciences, 6(3), 22. https://doi.org/10.3390/brainsci6030022 (PMID: 27447673)"
+      ]
+    },
+    {
+      "slug": "cansado-manana-despertar-despacio-luz-aire",
+      "estado": "cansado",
+      "momento": "manana",
+      "titulo": "Despertar despacio con luz y aire fresco",
+      "minutos": 3,
+      "pasos": [
+        "Si amaneciste con poca energía, empieza con un gesto mínimo: abre una cortina o ventana para dejar entrar luz natural y aire fresco.",
+        "Toma un vaso de agua despacio antes de abrir correos o redes sociales.",
+        "Haz cuatro respiraciones nasales cómodas, alargando suavemente la inhalación sin forzarte; exponerte a luz de día al despertar puede ayudarte a acompañar el ritmo natural de vigilia.",
+        "Date permiso de empezar la primera hora a un ritmo amable, paso a paso."
+      ],
+      "producto_slug": "aceite-esencial-eucalipto",
+      "aroma_apoyo": "Opcional · Aceite Esencial de Eucalipto: muchas personas usan 2 gotas en difusor o 1 gota en un pañuelo a distancia segura para disfrutar un aroma fresco y despejado al abrir la mañana. Uso externo únicamente; no ingerir, evitar ojos y mantener lejos de niños y mascotas.",
+      "fuentes": [
+        "Blume, C., Garbazza, C., & Spitschan, M. (2019). Effects of light on human circadian rhythms, sleep and mood. Somnologie, 23(3), 147–156. https://doi.org/10.1007/s11818-019-00215-x (PMID: 31534436)",
+        "Zaccaro, A. et al. (2018). How Breath-Control Can Change Your Life: A Systematic Review on Psycho-Physiological Correlates of Slow Breathing. Frontiers in Human Neuroscience, 12, 353. https://doi.org/10.3389/fnhum.2018.00353 (PMID: 30245648)",
+        "NCCIH / NIH. Aromatherapy: What You Need To Know. https://www.nccih.nih.gov/health/aromatherapy"
+      ]
+    },
+    {
+      "slug": "cansado-manana-micro-pausa-amable-sin-prisa",
+      "estado": "cansado",
+      "momento": "manana",
+      "titulo": "Micro-pausa amable para empezar sin prisa",
+      "minutos": 3,
+      "pasos": [
+        "Siéntate tres minutos sin exigirte productividad inmediata y apoya bien la espalda.",
+        "Sostén una bebida tibia o fresca entre las manos y respira con suavidad mientras decides cuál es la única tarea pequeña y suficiente para comenzar tu mañana.",
+        "Acordar un primer paso concreto y breve —y aplazar lo no urgente— puede ayudarte a cuidar tu energía cuando el cansancio está presente.",
+        "Haz una última respiración tranquila y avanza sin presionarte."
+      ],
+      "producto_slug": "aromatica-limoncillo",
+      "aroma_apoyo": "Opcional · Aromática Orgánica de Limoncillo: muchas personas usan una taza tibia o vaso frío de panela orgánica con limoncillo para acompañarse con un aroma cítrico y suave en mañanas de poco ritmo. Producto alimenticio; manipula el agua caliente con precaución.",
+      "fuentes": [
+        "Albulescu, P. et al. (2022). 'Give me a break!' A systematic review and meta-analysis on the efficacy of micro-breaks for increasing well-being and performance. PLOS ONE, 17(8), e0272460. https://doi.org/10.1371/journal.pone.0272460 (PMID: 36044424)",
+        "Gollwitzer, P. M. (1999). Implementation intentions: Strong effects of simple plans. American Psychologist, 54(7), 493–503. https://doi.org/10.1037/0003-066X.54.7.493",
+        "Goes, T. C. et al. (2015). Effect of Lemongrass Aroma on Experimental Anxiety in Humans. Journal of Alternative and Complementary Medicine, 21(12), 766–773. https://doi.org/10.1089/acm.2015.0099 (PMID: 26366471)"
+      ]
+    },
+    {
+      "slug": "cansado-tarde-descanso-visual-20-20-20-ampliado",
+      "estado": "cansado",
+      "momento": "tarde",
+      "titulo": "Descanso visual 20 · 20 · 20 ampliado",
+      "minutos": 2,
+      "pasos": [
+        "Separa los ojos de la pantalla y busca un objeto que esté al menos a seis metros de distancia o mira por una ventana durante 20 segundos.",
+        "Parpadea lentamente cinco veces y cierra los ojos sin apretarlos durante otros 20 segundos. Esta pausa breve puede ayudarte a aliviar la fatiga visual y recuperar sensación de descanso.",
+        "Gira la cabeza con suavidad hacia un lado y hacia el otro solo dentro de un rango cómodo, y deja caer los hombros.",
+        "Abre los ojos despacio, bebe un sorbo de agua y retoma a un ritmo más ligero."
+      ],
+      "producto_slug": "aceite-esencial-romero",
+      "aroma_apoyo": "Opcional · Aceite Esencial de Romero: muchas personas usan 1 gota en un pañuelo o 2 gotas en difusor sobre el escritorio para acompañar con un aroma herbal limpio los cortes de media tarde. Uso externo únicamente; no ingerir, evitar ojos y mantener lejos de niños y mascotas.",
+      "fuentes": [
+        "American Academy of Ophthalmology (AAO). Eye Strain: How to Prevent Discomfort (Regla 20-20-20). https://www.aao.org/eye-health/tips-prevention/eye-strain-prevent-discomfort",
+        "Albulescu, P. et al. (2022). 'Give me a break!' A systematic review and meta-analysis on the efficacy of micro-breaks for increasing well-being and performance. PLOS ONE, 17(8), e0272460. https://doi.org/10.1371/journal.pone.0272460 (PMID: 36044424)",
+        "Moss, M., Cook, J., Wesnes, K., & Duckett, P. (2003). Aromas of rosemary and lavender essential oils differentially affect cognition and mood in healthy adults. International Journal of Neuroscience, 113(1), 15–38. https://doi.org/10.1080/00207450390161903 (PMID: 12690999)"
+      ]
+    },
+    {
+      "slug": "cansado-tarde-bocado-pausado-recuperar-ritmo",
+      "estado": "cansado",
+      "momento": "tarde",
+      "titulo": "Bocado pausado para recuperar el ritmo",
+      "minutos": 4,
+      "pasos": [
+        "Si el cansancio de la tarde te pide un respiro, toma cuatro minutos reales para tu merienda o comida lejos de la pantalla.",
+        "Antes de probar el primer bocado, huele despacio los alimentos y suelta el aire con tranquilidad.",
+        "Mastica sin apuro los primeros tres bocados notando temperatura y sabor; comer con presencia breve puede ayudarte a transformar una pausa rutinaria en un verdadero descanso.",
+        "Toma un poco de agua, respira hondo una vez y vuelve a tu tarde solo cuando termines esta pausa."
+      ],
+      "producto_slug": "aceite-oregano",
+      "aroma_apoyo": "Opcional · Aceite de Oliva con Orégano: muchas personas añaden un chorrito en crudo sobre pan artesanal, galletas saladas o vegetales tibios para hacer de una merienda sencilla un momento más aromático y disfrutable. Producto alimenticio de uso culinario; conservar bien cerrado lejos de la luz directa.",
+      "fuentes": [
+        "Nelson, J. B. (2017). Mindful Eating: The Art of Presence While You Eat. Diabetes Spectrum, 30(3), 171–174. https://doi.org/10.2337/ds17-0015 (PMID: 28848310)",
+        "Albulescu, P. et al. (2022). 'Give me a break!' A systematic review and meta-analysis on the efficacy of micro-breaks for increasing well-being and performance. PLOS ONE, 17(8), e0272460. https://doi.org/10.1371/journal.pone.0272460 (PMID: 36044424)"
+      ]
+    },
+    {
+      "slug": "cansado-noche-recorrido-apoyos-antes-dormir",
+      "estado": "cansado",
+      "momento": "noche",
+      "titulo": "Recorrido de apoyos antes de dormir",
+      "minutos": 5,
+      "pasos": [
+        "Recuéstate o siéntate cómodamente y deja el teléfono en silencio. Esta guía no busca que hagas esfuerzo alguno.",
+        "Lleva la atención a tus pies y piernas, notando cómo el colchón o la silla sostienen su peso mientras haces dos exhalaciones suaves.",
+        "Sube la atención a tu espalda y hombros; imagina que se hunden un milímetro más en el apoyo con cada exhalación.",
+        "Pasa por las manos, el cuello y la frente, aflojando cualquier gesto sin forzar. Recorrer las sensaciones del cuerpo con respiración pausada puede ayudarte a entrar en un estado más relajado al final del día.",
+        "Quédate simplemente descansando en el ritmo natural de tu respiración todo el tiempo que necesites."
+      ],
+      "producto_slug": "aceite-esencial-lavanda",
+      "aroma_apoyo": "Opcional · Aceite Esencial de Lavanda: muchas personas usan 2 a 3 gotas en difusor o 1 gota en un algodón junto a la mesa de noche para ambientar un descanso tranquilo. Uso externo únicamente; no ingerir, evitar ojos y mantener lejos de niños y mascotas.",
+      "fuentes": [
+        "Toussaint, L. et al. (2021). Effectiveness of Progressive Muscle Relaxation, Deep Breathing, and Guided Imagery in Promoting Psychological and Physiological States of Relaxation. Evidence-Based Complementary and Alternative Medicine, 2021, 5924040. https://doi.org/10.1155/2021/5924040 (PMID: 34306146)",
+        "Zaccaro, A. et al. (2018). How Breath-Control Can Change Your Life: A Systematic Review on Psycho-Physiological Correlates of Slow Breathing. Frontiers in Human Neuroscience, 12, 353. https://doi.org/10.3389/fnhum.2018.00353 (PMID: 30245648)",
+        "Herz, R. S. (2009). Aromatherapy facts and fictions: a scientific analysis of olfactory effects on mood, physiology and behavior. International Journal of Neuroscience, 119(2), 263–290. https://doi.org/10.1080/00207450802333953 (PMID: 19125379)"
+      ]
+    },
+    {
+      "slug": "cansado-noche-cierre-gratitud-una-linea",
+      "estado": "cansado",
+      "momento": "noche",
+      "titulo": "Cierre de gratitud en una sola línea",
+      "minutos": 2,
+      "pasos": [
+        "Cuando el cansancio no da para rutinas largas, respira hondo una vez y suelta el aire despacio.",
+        "Piensa —o anota en una sola línea— una pequeña cosa que agradeces hoy, por sencilla que sea: haber llegado a casa, una cama cómoda o un momento de silencio. Reconocer algo bueno al cerrar el día puede ayudarte a despedir la jornada con más amabilidad.",
+        "Haz dos exhalaciones suaves y permítete descansar sin pendientes."
+      ],
+      "producto_slug": "ambientador-siete-yerbas",
+      "aroma_apoyo": "Opcional · Ambientador Siete Yerbas: muchas personas rocían dos atomizaciones suaves al aire o a 30 cm sobre cortinas antes de apagar la luz para cerrar el día con una estela herbal y cítrica ligera. Uso ambiental y en textiles; no ingerir ni aplicar cerca del rostro o los ojos.",
+      "fuentes": [
+        "Emmons, R. A., & McCullough, M. E. (2003). Counting blessings versus burdens: An experimental investigation of gratitude and subjective well-being in daily life. Journal of Personality and Social Psychology, 84(2), 377–389. https://doi.org/10.1037/0022-3514.84.2.377 (PMID: 12585811)",
+        "Seligman, M. E. P., Steen, T. A., Park, N., & Peterson, C. (2005). Positive Psychology Progress: Empirical Validation of Interventions. American Psychologist, 60(5), 410–421. https://doi.org/10.1037/0003-066X.60.5.410 (PMID: 16045394)",
+        "Herz, R. S. (2016). The Role of Odor-Evoked Memory in Psychological and Physiological Health. Brain Sciences, 6(3), 22. https://doi.org/10.3390/brainsci6030022 (PMID: 27447673)"
+      ]
+    }
+  ]
+}

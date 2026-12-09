@@ -1,6 +1,12 @@
 import type { Metadata } from 'next'
-import { BalariaDemo } from '@/components/balaria/BalariaDemo'
+import { WellnessScreen } from '@/components/wellness/WellnessApp'
+import { getBienvenidaPreviews } from '@/lib/wellnessProducts'
 
-export const metadata: Metadata = { title: 'Explora Balaria · Modo demo', robots: { index: false, follow: false } }
+export const metadata: Metadata = { title: 'Recorrido de bienvenida · Balaria', robots: { index: false, follow: false } }
 
-export default function Page() { return <BalariaDemo /> }
+export default async function Page({ searchParams }: { searchParams: Promise<{ screen?: string; slug?: string }> }) {
+  const params = await searchParams
+  const screen = params.screen || 'demo'
+  const bienvenidaPreviews = screen === 'bienvenida' ? getBienvenidaPreviews() : undefined
+  return <WellnessScreen screen={screen} slug={params.slug} demo bienvenidaPreviews={bienvenidaPreviews} />
+}

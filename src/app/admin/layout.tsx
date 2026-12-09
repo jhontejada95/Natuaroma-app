@@ -1,5 +1,5 @@
 import { createClient } from '@/lib/supabase/server'
-import { LayoutDashboard, Package, ShoppingCart, Leaf, LogOut } from 'lucide-react'
+import { LayoutDashboard, Package, ShoppingCart, Leaf, LogOut, ShieldCheck, Newspaper } from 'lucide-react'
 import Link from 'next/link'
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -34,6 +34,15 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <a href="/admin/wellness" className="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors font-medium text-sm">
             <Leaf size={18} /> Wellness
           </a>
+          <Link href="/admin/benefit" className="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors font-medium text-sm">
+            <Leaf size={18} /> Beneficio clientes
+          </Link>
+          <Link href="/admin/acceso" className="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors font-medium text-sm">
+            <ShieldCheck size={18} /> Acceso Balaria
+          </Link>
+          <Link href="/admin/novedades" className="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors font-medium text-sm">
+            <Newspaper size={18} /> Novedades Balaria
+          </Link>
         </nav>
 
         <div className="p-4 border-t border-outline-variant">

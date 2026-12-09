@@ -41,6 +41,39 @@ export type Database = {
         }
         Relationships: []
       }
+      novedades: {
+        Row: {
+          body: string | null
+          created_at: string
+          id: string
+          image_url: string | null
+          published_at: string | null
+          slug: string
+          summary: string | null
+          title: string
+        }
+        Insert: {
+          body?: string | null
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          published_at?: string | null
+          slug: string
+          summary?: string | null
+          title: string
+        }
+        Update: {
+          body?: string | null
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          published_at?: string | null
+          slug?: string
+          summary?: string | null
+          title?: string
+        }
+        Relationships: []
+      }
       order_items: {
         Row: {
           created_at: string | null
@@ -163,6 +196,8 @@ export type Database = {
           slug: string
           status: string | null
           stock: number
+          visible_balaria: boolean
+          visible_natuaroma: boolean
         }
         Insert: {
           benefits?: string[] | null
@@ -178,6 +213,8 @@ export type Database = {
           slug: string
           status?: string | null
           stock?: number
+          visible_balaria?: boolean
+          visible_natuaroma?: boolean
         }
         Update: {
           benefits?: string[] | null
@@ -193,6 +230,8 @@ export type Database = {
           slug?: string
           status?: string | null
           stock?: number
+          visible_balaria?: boolean
+          visible_natuaroma?: boolean
         }
         Relationships: [
           {

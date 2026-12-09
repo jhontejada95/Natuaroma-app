@@ -42,6 +42,7 @@ export function BalariaFooter({ compact = false }: BalariaFooterProps) {
               Contacto
             </a>
             <span>© {year} {APP_NAME}</span>
+            <span>Desarrollado por Xcala Labs</span>
           </div>
         </div>
       </footer>
@@ -95,12 +96,12 @@ export function BalariaFooter({ compact = false }: BalariaFooterProps) {
               </li>
               <li>
                 <a href="#activar" className="transition-colors duration-200 hover:text-[#F6F3EA] hover:underline underline-offset-4">
-                  Cómo activar tu código
+                  Cómo acceder con tu compra
                 </a>
               </li>
               <li>
-                <Link href="/wellness/activar" className="transition-colors duration-200 hover:text-[#F6F3EA] hover:underline underline-offset-4">
-                  Activar acceso
+                <Link href="/wellness/registro" className="transition-colors duration-200 hover:text-[#F6F3EA] hover:underline underline-offset-4">
+                  Crear cuenta
                 </Link>
               </li>
               <li>
@@ -165,6 +166,7 @@ export function BalariaFooter({ compact = false }: BalariaFooterProps) {
         <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-[#DDE8DE]/15 pt-7 text-xs text-[#C8D8CA] sm:flex-row sm:items-center">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <span>© {year} {APP_NAME}. Todos los derechos reservados.</span>
+            <span>Desarrollado por Xcala Labs</span>
             <Link href="/politica-de-datos" className="transition-colors hover:text-[#F6F3EA] hover:underline underline-offset-4">
               Política de datos
             </Link>

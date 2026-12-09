@@ -1,0 +1,385 @@
+.wellness-root{font-family:var(--font-balaria-body),Arial,sans-serif}
+.wellness-root{--bg:#f6f3ea;--surface:#fbf9f4;--ink:#0f2d23;--muted:#425b4c;--line:#d6dfd3;--soft:#dde8de;--sand:#efe8dc;--cta:#0f2d23;--cta-ink:#f6f3ea;min-height:100dvh;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+.wellness-root[data-theme=noche]{--bg:#0b221a;--surface:#122e24;--ink:#ede9de;--muted:#bfd0c2;--line:#345044;--soft:#183b2e;--sand:#183b2e;--cta:#e7d7c6;--cta-ink:#0f2d23}
+html[data-balaria-theme=noche] .wellness-root[data-theme=auto]{--bg:#0b221a;--surface:#122e24;--ink:#ede9de;--muted:#bfd0c2;--line:#345044;--soft:#183b2e;--sand:#183b2e;--cta:#e7d7c6;--cta-ink:#0f2d23}
+@media(prefers-color-scheme:dark){.wellness-root[data-theme=auto]{--bg:#0b221a;--surface:#122e24;--ink:#ede9de;--muted:#bfd0c2;--line:#345044;--soft:#183b2e;--sand:#183b2e;--cta:#e7d7c6;--cta-ink:#0f2d23}}
+.wellness-root *{box-sizing:border-box}.wellness-root a{color:inherit;text-decoration:none}.wellness-root button,.wellness-root input,.wellness-root textarea{font:inherit}.wellness-root button{cursor:pointer}.wellness-root button,.wellness-root a{touch-action:manipulation}.wellness-root button:active,.wellness-root a:active{transform:scale(.98)}.wellness-root h1,.wellness-root h2,.wellness-root h3,.wellness-root p{margin:0}.wellness-root h1,.wellness-root h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500}.wellness-root h1{font-size:42px;line-height:.98;letter-spacing:-.025em}.wellness-root h2{font-size:29px;line-height:1.06}.wellness-root h3{font-size:16px;line-height:1.3}.wellness-root p{line-height:1.6}.wellness-header{height:72px;padding:env(safe-area-inset-top) 20px 0;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:30}.wellness-brand{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;letter-spacing:.21em}.wellness-brand img{height:31px;width:31px}.wellness-icon-button{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--soft)}.wellness-main{width:100%;min-height:calc(100dvh - 72px)}.wellness-page{width:min(100%,720px);margin:auto;padding:30px 20px calc(110px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:22px}.wellness-title{display:grid;gap:8px}.wellness-title>p:last-child{color:var(--muted);font-size:14px}.wellness-eyebrow{font-size:11px!important;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--muted)}.wellness-card{padding:22px;border:1px solid var(--line);border-radius:24px;background:var(--surface);display:grid;gap:14px}.wellness-card p{font-size:14px;color:var(--muted)}.wellness-hero{background:var(--soft);min-height:265px;align-content:center;padding:28px}.wellness-hero>span,.wellness-experience-hero>span{font-size:13px;color:var(--muted)}.wellness-orb{width:80px;height:80px;border-radius:46% 54% 59% 41%;display:grid;place-items:center;background:#9db5a0;color:#0f2d23;box-shadow:0 0 0 14px rgba(126,166,129,.16);margin:10px 0 22px}.wellness-button{border:0;border-radius:999px;min-height:50px;padding:13px 22px;background:var(--cta);color:var(--cta-ink)!important;font-weight:600;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:9px;align-self:flex-start}.wellness-text-button{border:0;background:none;color:var(--ink);min-height:44px;text-decoration:underline!important;text-underline-offset:4px;align-self:flex-start;padding:10px}.wellness-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.wellness-section-head a{font-size:12px;text-decoration:underline}.wellness-moods{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.wellness-moods button{border:1px solid var(--line);background:var(--surface);border-radius:17px;min-height:85px;padding:9px 3px;font-size:11px;display:grid;place-items:center;gap:4px;color:var(--ink)}.wellness-moods button.selected{border-color:var(--ink);background:var(--soft)}.wellness-mood{width:26px;height:26px;background:#7ea681;border-radius:43% 57% 54% 46%}.mood-1{background:#c58a6b;border-radius:50% 20% 50% 20%}.mood-2{background:#2e473d;border-radius:20% 50% 20% 50%}.mood-3{background:#9db5a0;border-radius:50% 50% 10% 10%}.wellness-feedback{font-size:13px;color:var(--muted)}.wellness-row{width:100%;min-height:72px;padding:13px 16px;border:1px solid var(--line);border-radius:17px;background:var(--surface);display:flex;align-items:center;gap:13px;color:var(--ink);text-align:left}.wellness-row>span:last-child{margin-left:auto}.wellness-row strong{display:block;font-size:14px}.wellness-row small{display:block;font-size:12px;color:var(--muted);margin-top:5px}.wellness-row-icon{width:42px;height:42px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none}.wellness-habit.done{background:var(--soft)}.wellness-product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.wellness-product{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;min-width:0;text-align:left;color:var(--ink);display:block}.wellness-product-photo{height:160px;background:var(--sand);display:grid;place-items:center;padding:8px}.wellness-product-photo img{width:100%;height:100%;object-fit:contain}.wellness-product>div:last-child{padding:13px;display:grid;gap:6px}.wellness-product small{font-size:10px;color:var(--muted)}.wellness-product span{font-size:12px;text-decoration:underline;text-underline-offset:3px}.wellness-product-choice{cursor:pointer;padding:0}.wellness-product-choice.chosen{border-color:#7ea681}.wellness-empty{text-align:center;justify-items:center;padding:42px 25px}.wellness-empty .wellness-button{align-self:center}.wellness-nubaria,.wellness-nubaria-card{background:#0b221a;color:#ede9de!important;border-radius:24px;padding:28px;min-height:158px;display:grid;align-content:center;gap:10px}.wellness-nubaria small{color:#bfd0c2}.wellness-nubaria span{font-size:13px}.wellness-product-feature{height:300px;border-radius:24px;background:#efe8dc;display:grid;place-items:center;padding:15px}.wellness-product-feature img{max-height:100%;max-width:100%;object-fit:contain}.wellness-back{min-height:44px;display:inline-flex;align-items:center;font-size:13px}.wellness-price{font-size:13px;color:var(--muted)}.wellness-experience-hero{background:var(--soft);border-radius:24px;padding:30px;min-height:280px;display:grid;align-content:center;gap:10px}.wellness-list{display:grid;gap:10px}.wellness-player-page{padding-top:18px}.wellness-player-orb{width:220px;height:220px;border-radius:46% 54% 59% 41%;background:var(--soft);display:grid;place-items:center;align-self:center;margin:25px 0;box-shadow:0 0 0 24px rgba(126,166,129,.12)}.wellness-phase{text-align:center;font-family:'Cormorant Garamond';font-size:28px}.wellness-player-controls{display:flex;align-items:center;justify-content:space-between}.wellness-player-controls button{border:0;background:transparent;color:var(--ink);min-width:48px;min-height:48px}.wellness-play{border-radius:50%!important;background:var(--cta)!important;color:var(--cta-ink)!important;width:64px;height:64px;display:grid;place-items:center}.wellness-player-controls span{font-size:12px;font-variant-numeric:tabular-nums}.wellness-progress{width:100%;accent-color:#7ea681}.wellness-editorial{border-radius:24px;overflow:hidden;background:var(--sand);display:grid;grid-template-columns:45% 55%;min-height:230px}.wellness-editorial img{width:100%;height:100%;object-fit:contain}.wellness-editorial div{padding:20px 15px;display:grid;align-content:center;gap:10px}.wellness-editorial small,.wellness-editorial span{font-size:12px}.wellness-form{display:grid;gap:13px}.wellness-form label{font-size:13px;font-weight:600;display:grid;gap:6px}.wellness-form input,.wellness-form textarea{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:13px;padding:13px;font-size:16px;color:var(--ink)}.wellness-segmented{display:flex;background:var(--soft);padding:4px;border-radius:18px}.wellness-segmented button{flex:1;border:0;background:transparent;border-radius:14px;min-height:44px;color:var(--ink);font-size:12px}.wellness-segmented button.active{background:var(--surface)}.wellness-demo-grid{display:grid;gap:8px}.wellness-demo-grid .wellness-row{min-height:50px}.wellness-bottom{position:fixed;bottom:0;left:0;right:0;z-index:40;height:calc(66px + env(safe-area-inset-bottom));padding:0 5px env(safe-area-inset-bottom);display:flex;background:color-mix(in srgb,var(--surface) 91%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line)}.wellness-bottom a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:9px;color:var(--muted);text-align:center}.wellness-bottom a[aria-current=page]{color:var(--ink);font-weight:600;background:var(--soft);border-radius:15px}.wellness-rail{display:none}.wellness-mini{position:fixed;bottom:calc(75px + env(safe-area-inset-bottom));left:15px;right:15px;z-index:40;border-radius:18px;background:var(--cta);color:var(--cta-ink);padding:10px 15px;display:flex;align-items:center;justify-content:space-between}.wellness-mini button{width:44px;height:44px;background:none;border:0;color:inherit}
+@media(min-width:768px){.wellness-header{display:none}.wellness-rail{display:block;width:232px;position:fixed;inset:0 auto 0 0;background:var(--surface);border-right:1px solid var(--line);padding:30px 18px;z-index:30}.wellness-rail-brand{display:block;font-weight:600;letter-spacing:.2em;margin:0 0 40px 15px}.wellness-rail nav{display:grid;gap:8px}.wellness-rail nav a{min-height:48px;display:flex;align-items:center;gap:14px;padding:10px 14px;border-radius:15px;font-size:14px}.wellness-rail nav a[aria-current=page]{background:var(--soft);font-weight:600}.wellness-main.with-nav{margin-left:232px;width:calc(100% - 232px)}.wellness-bottom{display:none}.wellness-page{padding-top:50px}.wellness-product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.wellness-mini{left:252px;right:auto;width:440px;bottom:20px}}
+@media(prefers-reduced-motion:reduce){.wellness-root *{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.wellness-root{font-family:var(--font-balaria-body),Arial,sans-serif}.wellness-root h1,.wellness-root h2,.wellness-phase{font-family:var(--font-balaria-editorial),Georgia,serif}.wellness-consent{display:flex!important;align-items:flex-start;gap:9px;font-weight:400!important}.wellness-consent input{width:20px!important;height:20px!important;flex:none}
+.wellness-root[data-auth=true] .wellness-header{background:#0f2d23;color:#f6f3ea;border-color:#345044}.wellness-root[data-auth=true] .wellness-icon-button{display:none}.wellness-hero{position:relative;overflow:hidden}.wellness-empty{padding-block:28px}.wellness-product-photo img{mix-blend-mode:multiply}
+.wellness-quantity{display:flex;align-items:center;gap:10px;margin-top:8px}.wellness-quantity button,.wellness-remove{border:1px solid var(--line);background:var(--soft);color:var(--ink);min-width:44px;min-height:44px;border-radius:12px}.wellness-remove{margin-left:auto;padding:0 10px}
+.wellness-date-label{font-size:13px;font-weight:600;display:grid;gap:7px}.wellness-date-label input{min-height:48px;border:1px solid var(--line);border-radius:13px;padding:10px;background:var(--surface);color:var(--ink);font-size:16px}
+.wellness-header{height:calc(72px + env(safe-area-inset-top))}
+.wellness-player-orb{transform:scale(.9)}.wellness-player-orb.is-playing.phase-0{transform:scale(1.12);transition:transform 4s ease-in-out}.wellness-player-orb.is-playing.phase-1{transform:scale(1.14);transition:transform 4s ease-in-out}.wellness-player-orb.is-playing.phase-2{transform:scale(.9);transition:transform 6s ease-out}
+/* Ronda 11: movimientos en capas compuestas, sin cambiar geometria durante la navegacion. */
+.wellness-root{--ease-out-ios:cubic-bezier(.22,1,.36,1);--ease-sheet-ios:cubic-bezier(.32,.72,0,1)}
+.wellness-root button,.wellness-root a{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.wellness-root button,.wellness-root a,.wellness-product,.wellness-row{transition:transform 150ms var(--ease-out-ios),opacity 150ms var(--ease-out-ios)}
+.wellness-main{animation:wellness-tab-in 200ms var(--ease-out-ios) both}
+.wellness-main[data-direction=tab-back]{animation-name:wellness-tab-back}
+.wellness-main[data-direction=push]{animation-name:wellness-push-in;animation-duration:320ms}
+.wellness-main[data-direction=pop]{animation-name:wellness-pop-in;animation-duration:290ms}
+@keyframes wellness-tab-in{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+@keyframes wellness-tab-back{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+@keyframes wellness-push-in{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes wellness-pop-in{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+.wellness-root[data-theme]{transition:background-color 480ms var(--ease-out-ios),color 480ms var(--ease-out-ios)}
+.wellness-bottom{transition:transform 320ms var(--ease-sheet-ios),opacity 240ms var(--ease-out-ios)}
+.wellness-root:has(.wellness-player-page) .wellness-bottom{transform:translateY(110%);opacity:0;pointer-events:none}
+.wellness-root[data-immersive=true] .wellness-bottom{transform:translateY(calc(100% + env(safe-area-inset-bottom, 0px)));opacity:0;pointer-events:none}
+.wellness-player-page{min-height:100dvh;animation:wellness-player-in 380ms var(--ease-sheet-ios) both}
+@keyframes wellness-player-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.wellness-moods button.selected .wellness-mood,.wellness-habit.done .wellness-row-icon{animation:wellness-confirm 260ms var(--ease-out-ios)}
+@keyframes wellness-confirm{from{transform:scale(.88);opacity:.55}to{transform:scale(1);opacity:1}}
+.wellness-product-feature img{view-transition-name:none}
+.wellness-product-feature{overflow:hidden}
+.wellness-product-feature img{display:block;width:100%;height:100%;object-fit:contain}
+.wellness-skeleton{position:relative;overflow:hidden;background:#dde8de}
+.wellness-skeleton::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);transform:translateX(-100%);animation:wellness-shimmer 1.6s linear infinite}
+@keyframes wellness-shimmer{to{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){.wellness-skeleton::after{animation:none;display:none}}
+html[data-balaria-theme-transition]::view-transition-old(root){animation:wellness-theme-out 480ms var(--ease-out-ios) both}
+html[data-balaria-theme-transition]::view-transition-new(root){animation:wellness-theme-in 480ms var(--ease-out-ios) both}
+@keyframes wellness-theme-out{to{opacity:0}}
+@keyframes wellness-theme-in{from{opacity:0}}
+.wellness-article{white-space:pre-line}
+.wellness-card ol{padding-left:20px;display:grid;gap:7px;font-size:14px;line-height:1.6;color:var(--muted)}
+@media (hover:hover) and (pointer:fine){.wellness-product:hover,.wellness-row:hover{transform:translateY(-2px)}}
+@media (pointer:coarse){.wellness-form input,.wellness-form textarea,.wellness-date-label input{font-size:16px}}
+@media (prefers-reduced-motion:reduce){.wellness-main,.wellness-player-page{animation:wellness-soft-in 160ms ease-out both!important}.wellness-root button,.wellness-root a{transition:opacity 160ms ease-out!important}.wellness-root[data-theme]{transition:opacity 160ms ease-out!important}::view-transition-old(root),::view-transition-new(root){animation-duration:160ms!important}@keyframes wellness-soft-in{from{opacity:.7}to{opacity:1}}}
+
+/* Ronda 12 + g17 */
+.wellness-brand-wordmark{display:inline-flex;align-items:center}
+.wellness-brand-wordmark img{height:28px;width:auto;display:block}
+.wellness-logo-dark{display:none!important}
+.wellness-root[data-theme=noche] .wellness-logo-light,.wellness-root[data-auth=true] .wellness-logo-light,html[data-balaria-theme=noche] .wellness-root[data-theme=auto] .wellness-logo-light{display:none!important}
+.wellness-root[data-theme=noche] .wellness-logo-dark,.wellness-root[data-auth=true] .wellness-logo-dark,html[data-balaria-theme=noche] .wellness-root[data-theme=auto] .wellness-logo-dark{display:block!important}
+@media(prefers-color-scheme:dark){.wellness-root[data-theme=auto] .wellness-logo-light{display:none!important}.wellness-root[data-theme=auto] .wellness-logo-dark{display:block!important}}
+
+.wellness-bottom{height:calc(68px + env(safe-area-inset-bottom));padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+.wellness-bottom a{gap:3px;padding:2px 1px;font-size:9px;line-height:1.1;border-radius:12px}
+.wellness-bottom a[aria-current=page]{background:transparent;color:var(--ink);font-weight:600}
+.wellness-nav-icon{position:relative;width:36px;height:26px;border-radius:999px;display:grid;place-items:center;border:1px solid transparent;transition:background-color 180ms var(--ease-out-ios),border-color 180ms var(--ease-out-ios)}
+.wellness-bottom a[aria-current=page] .wellness-nav-icon{background:color-mix(in srgb,var(--soft) 82%,transparent);border-color:color-mix(in srgb,var(--line) 75%,transparent)}
+.wellness-nav-label{max-width:100%;overflow-wrap:break-word}
+.wellness-rail-icon{position:relative;display:inline-grid;place-items:center;flex:none}
+.wellness-nav-badge{position:absolute;top:-3px;right:-4px;min-width:15px;height:15px;padding:0 4px;border-radius:999px;background:var(--cta);color:var(--cta-ink);font-style:normal;font-size:9px;font-weight:700;display:grid;place-items:center;line-height:1}
+@media(min-width:768px){.wellness-rail-brand{display:inline-flex;align-items:center;margin:0 0 32px 12px}.wellness-rail nav a{border:1px solid transparent}.wellness-rail nav a[aria-current=page]{background:color-mix(in srgb,var(--soft) 72%,transparent);border-color:color-mix(in srgb,var(--line) 65%,transparent);font-weight:600}}
+
+.wellness-button-secondary{background:var(--soft);color:var(--ink)!important;border:1px solid var(--line)}
+.wellness-button-danger{background:transparent;color:#9f2c24!important;border:1px solid color-mix(in srgb,#9f2c24 45%,var(--line))}
+.wellness-button-danger-solid{background:#9f2c24;color:#fbf9f4!important}
+.wellness-button-danger-solid:disabled{opacity:.48;cursor:not-allowed}
+.wellness-root[data-theme=noche] .wellness-button-danger,html[data-balaria-theme=noche] .wellness-root[data-theme=auto] .wellness-button-danger{color:#f3b4ae!important;border-color:rgba(243,180,174,.42)}
+@media(prefers-color-scheme:dark){.wellness-root[data-theme=auto] .wellness-button-danger{color:#f3b4ae!important;border-color:rgba(243,180,174,.42)}}
+.wellness-actions-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.wellness-account-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.wellness-delete-box{border-color:color-mix(in srgb,#9f2c24 38%,var(--line))}
+.wellness-delete-message{font-size:13px;color:#9f2c24!important}
+.wellness-root[data-theme=noche] .wellness-delete-message,html[data-balaria-theme=noche] .wellness-root[data-theme=auto] .wellness-delete-message{color:#f3b4ae!important}
+@media(prefers-color-scheme:dark){.wellness-root[data-theme=auto] .wellness-delete-message{color:#f3b4ae!important}}
+
+.wellness-hero-oil{position:absolute;top:14px;right:15px;width:96px;height:106px;object-fit:contain;pointer-events:none;mix-blend-mode:multiply;opacity:.92}
+.wellness-root[data-theme=noche] .wellness-hero-oil,html[data-balaria-theme=noche] .wellness-root[data-theme=auto] .wellness-hero-oil{mix-blend-mode:normal;border-radius:14px;background:rgba(246,243,234,.92);padding:6px}
+@media(prefers-color-scheme:dark){.wellness-root[data-theme=auto] .wellness-hero-oil{mix-blend-mode:normal;border-radius:14px;background:rgba(246,243,234,.92);padding:6px}}
+
+.wellness-guide-card{gap:12px}
+.wellness-guide-card h3{font-family:var(--font-balaria-editorial),Georgia,serif;font-size:25px;font-weight:500;line-height:1.12;color:var(--ink)}
+.wellness-guide-closing{font-style:italic;color:var(--ink)!important}
+
+.wellness-news-carousel-wrap{display:grid;gap:10px}
+.wellness-news-carousel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+.wellness-news-carousel::-webkit-scrollbar{display:none}
+.wellness-news-slide{flex:0 0 88%;scroll-snap-align:start;position:relative;isolation:isolate;overflow:hidden;background:#0d251c;color:#f6f3ea!important;border-radius:24px;padding:20px 22px;min-height:164px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.wellness-news-copy{position:relative;z-index:1;display:grid;gap:8px;min-width:0;flex:1}
+.wellness-news-copy small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#bfd0c2}
+.wellness-news-copy h3{font-family:var(--font-balaria-editorial),Georgia,serif;font-size:clamp(22px,5.2vw,28px);line-height:1.1;font-weight:500;color:#f6f3ea;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.wellness-news-slide.has-banner .wellness-news-copy{max-width:66%}
+.wellness-news-media{position:absolute;inset:0;z-index:-1;background-position:right center;background-size:cover;background-repeat:no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0%,transparent 24%,rgba(0,0,0,.22) 44%,rgba(0,0,0,.74) 72%,#000 100%);mask-image:linear-gradient(90deg,transparent 0%,transparent 24%,rgba(0,0,0,.22) 44%,rgba(0,0,0,.74) 72%,#000 100%)}
+.wellness-news-product-frame{flex:none;width:92px;height:112px;padding:12px;border-radius:16px;background:rgba(246,243,234,.94);display:grid;place-items:center;position:relative;z-index:1}
+.wellness-news-product-frame img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.wellness-carousel-controls{display:flex;align-items:center;justify-content:center;gap:12px}
+.wellness-carousel-dots{display:flex;align-items:center;gap:6px}
+.wellness-carousel-dots button{width:8px;height:8px;padding:0;border:0;border-radius:999px;background:var(--line);transition:width 180ms var(--ease-out-ios),background-color 180ms var(--ease-out-ios)}
+.wellness-carousel-dots button.active{width:22px;background:var(--ink)}
+.wellness-carousel-arrows{display:none;gap:6px}
+.wellness-carousel-arrows button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;font-size:14px}
+.wellness-carousel-arrows button:disabled{opacity:.38;cursor:default}
+@media(min-width:768px){.wellness-news-slide{flex:0 0 82%}.wellness-news-product-frame{width:108px;height:124px;padding:14px}.wellness-carousel-controls{justify-content:space-between}.wellness-carousel-arrows{display:flex}}
+
+.wellness-nowrap{white-space:nowrap}
+.wellness-nubaria{position:relative;isolation:isolate;overflow:hidden;background:#0d251c;min-height:166px;height:auto;padding:24px 26px;gap:8px;border-radius:24px;display:grid;align-content:center;color:#f6f3ea!important}
+.wellness-nubaria-media{position:absolute;inset:0;z-index:-1;background:url('/images/nubaria-concept.webp') right center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0%,transparent 24%,rgba(0,0,0,.22) 44%,rgba(0,0,0,.74) 72%,#000 100%);mask-image:linear-gradient(90deg,transparent 0%,transparent 24%,rgba(0,0,0,.22) 44%,rgba(0,0,0,.74) 72%,#000 100%)}
+.wellness-nubaria h2,.wellness-nubaria-hero h1{font-family:var(--font-balaria-editorial),Georgia,serif;font-size:clamp(38px,9vw,54px);line-height:1;position:relative;z-index:1}
+.wellness-nubaria small,.wellness-nubaria-cta{position:relative;z-index:1;max-width:68%;color:#f6f3ea;font-size:13px;line-height:1.4}
+.wellness-nubaria small{color:#bfd0c2;font-size:12px}
+.wellness-nubaria-hero{min-height:310px;border-radius:24px;padding:30px;display:flex;flex-direction:column;justify-content:end;gap:12px;color:#f6f3ea;background:linear-gradient(90deg,#0d251c 0%,rgba(13,37,28,.86) 42%,rgba(13,37,28,.2) 100%),url('/images/nubaria-concept.webp') right center/cover}
+.wellness-nubaria-hero p{max-width:24ch}
+
+.wellness-week-dots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;padding:6px 0}
+.wellness-week-day{display:grid;justify-items:center;gap:6px}
+.wellness-week-dot{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:transparent;display:block;transition:background-color 180ms var(--ease-out-ios),border-color 180ms var(--ease-out-ios)}
+.wellness-week-dot.done{background:#7ea681;border-color:#7ea681}
+.wellness-week-dot.today:not(.done){border-style:dashed;border-color:var(--ink)}
+.wellness-week-day small{font-size:11px;font-weight:600;color:var(--muted)}
+.wellness-streak-meta{font-size:12px!important;color:var(--muted)}
+
+.wellness-profile-head{display:flex;align-items:center;gap:18px;padding:14px 0}
+.wellness-profile-head p{font-size:13px;overflow-wrap:anywhere}.wellness-profile-head small{color:var(--muted)}
+.wellness-avatar{width:74px;height:74px;border-radius:50%;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center;flex:none;font-family:var(--font-balaria-body),Inter,sans-serif;font-weight:200;font-size:26px;letter-spacing:.14em;padding-left:.14em;text-transform:uppercase;color:var(--ink)}.wellness-avatar img{width:36px;height:36px}
+.wellness-preferences{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.wellness-preferences label{display:flex;align-items:center;gap:7px;font-size:13px}.wellness-preferences input{width:18px;height:18px;flex:none}
+.wellness-history{display:grid;gap:8px}.wellness-history div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:8px;font-size:12px}.wellness-history span{color:var(--muted)}
+.wellness-journal{width:100%;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:13px;font:inherit}
+.wellness-preview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wellness-preview{border:1px solid var(--line);background:var(--surface);border-radius:16px;overflow:hidden;display:grid;align-content:start;gap:6px;padding-bottom:12px}.wellness-preview img{width:100%;height:112px;object-fit:cover;background:var(--soft)}.wellness-preview-placeholder{width:100%;height:112px;background:var(--soft);color:var(--muted);display:grid;place-items:center;align-content:center;gap:6px}.wellness-preview-placeholder span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}.wellness-preview strong{padding:2px 10px 0;font-size:14px;color:var(--ink)}.wellness-preview p{padding:0 10px;font-size:12px;line-height:1.4;color:var(--muted)}
+.wellness-product-feature{height:auto;min-height:250px;padding:20px;border-radius:24px;background:var(--sand);display:grid;place-items:center;animation:wellness-feature-in 240ms var(--ease-out-ios) both}
+.wellness-product-feature-inner{width:min(100%,300px);aspect-ratio:1;padding:22px;border-radius:20px;background:#f6f3ea;display:grid;place-items:center;overflow:hidden}
+.wellness-product-feature-inner img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;display:block}
+@keyframes wellness-feature-in{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+.wellness-product-photo{aspect-ratio:1;height:auto;padding:12px;background:var(--sand);display:grid;place-items:center}
+.wellness-product-photo-inner{width:100%;height:100%;padding:14px;border-radius:14px;background:#f6f3ea;display:grid;place-items:center;overflow:hidden}
+.wellness-product-photo-inner img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;display:block}
+.wellness-thumb-frame{width:64px;height:64px;padding:8px;border-radius:14px;background:#f6f3ea;border:1px solid var(--line);display:grid;place-items:center;flex:none;overflow:hidden}
+.wellness-thumb-frame img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;display:block}
+.wellness-thumb-sm{width:52px;height:52px;padding:7px;border-radius:12px}
+.wellness-thumb-xs{width:44px;height:44px;padding:6px;border-radius:11px}
+
+.wellness-product .wellness-button{font-size:12px;padding:10px 12px;min-height:44px}
+.wellness-idea-chips{display:flex;flex-wrap:wrap;gap:8px}.wellness-idea-chips button{min-height:40px;border-radius:999px;padding:7px 13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:13px}.wellness-idea-chips button[aria-pressed=true]{background:#7ea681;color:#0d251c;border-color:#7ea681}
+
+/* g23/g25: Reproductor inmersivo 100dvh con dock fijo visible (390x844 y 360x640), orbe reactivo a voz y guion centrado */
+.wellness-root[data-immersive=true],.wellness-root:has(.wellness-player-page){background:#09251b;color:#f6f3ea;height:100dvh;max-height:100dvh;overflow:hidden}
+.wellness-root[data-immersive=true] .wellness-header,.wellness-root[data-immersive=true] .wellness-rail,.wellness-root[data-immersive=true] .wellness-bottom,.wellness-root[data-immersive=true] .wellness-mini,.wellness-root:has(.wellness-player-page) .wellness-header,.wellness-root:has(.wellness-player-page) .wellness-rail,.wellness-root:has(.wellness-player-page) .wellness-bottom{display:none!important}
+.wellness-root[data-immersive=true] .wellness-main,.wellness-root:has(.wellness-player-page) .wellness-main{min-height:100dvh;height:100dvh;max-height:100dvh;overflow:hidden;margin-left:0;width:100%;animation:none;transform:none}
+.wellness-player-page{position:fixed;inset:0;z-index:95;width:100%!important;max-width:none!important;height:100dvh;max-height:100dvh;min-height:100dvh;overflow:hidden;margin:0!important;padding:0!important;background:#09251b;color:#f6f3ea;display:flex!important;flex-direction:column;gap:0!important;animation:wellness-player-in 260ms var(--ease-sheet-ios) both}
+.wellness-player-shell{width:min(100%,540px);height:100%;max-height:100dvh;margin:0 auto;padding:calc(12px + env(safe-area-inset-top,0px)) 18px calc(max(20px,env(safe-area-inset-bottom,0px)) + 8px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;align-items:stretch;justify-items:center;gap:clamp(4px,1dvh,10px);position:relative;overflow:hidden;box-sizing:border-box}
+.wellness-player-top{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:5}
+.wellness-player-back{min-height:40px;padding:6px 13px;border-radius:999px;border:1px solid #385747;color:#f6f3ea;font-size:13px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.wellness-player-badge{font-size:12px;color:#bfd0c2;text-align:center;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wellness-player-script-toggle,.wellness-player-pill{min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid #385747;background:transparent;color:#f6f3ea;font-size:12px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
+.wellness-player-script-toggle.active{background:#e7d7c6;color:#09251b;border-color:#e7d7c6;font-weight:600}
+.wellness-player-stage{min-height:0;height:100%;width:100%;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;align-items:center;justify-items:center;gap:clamp(4px,1.2dvh,12px);padding:clamp(4px,1dvh,12px) 0}
+.wellness-player-title{font-family:var(--font-balaria-editorial),Georgia,serif;font-size:clamp(22px,5.2vw,34px)!important;line-height:1.06!important;text-align:center;color:#f6f3ea;font-weight:500;max-width:18ch}
+.wellness-player-orb-zone{min-height:0;width:100%;height:100%;display:grid;place-items:center;padding:clamp(8px,1.8dvh,22px) 0}
+.wellness-player-page .wellness-player-orb{--voice-level:0;position:relative;width:clamp(104px,min(34vw,19dvh),168px);height:clamp(104px,min(34vw,19dvh),168px);margin:0;border-radius:50%;background:transparent;box-shadow:none;display:grid;place-items:center;transform:none;transition:none}
+.wellness-player-ring{position:absolute;inset:0;border-radius:50%;pointer-events:none;will-change:transform,opacity}
+.wellness-player-ring.ring-outer{background:rgba(126,166,129,.16);transform:scale(calc(1.26 + var(--voice-level,0) * .28));opacity:calc(.45 + var(--voice-level,0) * .45);transition:transform 90ms linear,opacity 120ms linear}
+.wellness-player-ring.ring-mid{background:rgba(126,166,129,.26);transform:scale(calc(1.12 + var(--voice-level,0) * .2));opacity:calc(.55 + var(--voice-level,0) * .4);transition:transform 80ms linear,opacity 110ms linear}
+.wellness-player-core{position:relative;z-index:1;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 38% 32%,#2b6750,#15392c 74%);border:1px solid rgba(231,215,198,.24);color:#f6f3ea;display:grid;place-items:center;transform:scale(calc(.95 + var(--voice-level,0) * .16));box-shadow:0 12px 32px rgba(0,0,0,.3);transition:transform 80ms linear}
+.wellness-player-isotipo{width:34%;height:auto;opacity:.92;pointer-events:none;display:block}
+.wellness-player-page .wellness-phase{font-family:inherit;font-size:13px;letter-spacing:.04em;margin:0;padding-top:clamp(4px,1dvh,12px);color:#d6e0d1;text-align:center;position:relative;z-index:2}
+.wellness-player-script-layer{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px));opacity:0;visibility:hidden;pointer-events:none;transition:opacity 240ms var(--ease-out-ios),visibility 240ms}
+.wellness-player-script-layer.is-open{opacity:1;visibility:visible;pointer-events:auto}
+.wellness-player-script-scrim{position:absolute;inset:0;background:rgba(4,16,12,.58);backdrop-filter:blur(4px)}
+.wellness-player-script-sheet{position:relative;z-index:1;width:min(100%,460px);margin:0;background:#122e24;border:1px solid #385747;border-radius:20px;padding:18px 20px;color:#f6f3ea;box-shadow:0 18px 40px rgba(0,0,0,.46);max-height:min(76dvh,calc(100dvh - 40px));overflow-y:auto;display:grid;gap:10px;opacity:0;transform:translateY(10px) scale(.97);transition:transform 260ms var(--ease-sheet-ios),opacity 220ms var(--ease-out-ios)}
+.wellness-player-script-layer.is-open .wellness-player-script-sheet{opacity:1;transform:none}
+.wellness-player-script-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px}
+.wellness-player-script-head button{border:1px solid #385747;background:transparent;color:#f6f3ea;width:32px;height:32px;border-radius:50%;font-size:18px;display:grid;place-items:center}
+.wellness-player-script-sheet ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:13px;line-height:1.5;color:#dde8de}
+.wellness-player-dock{width:100%;display:grid;gap:6px;position:relative;z-index:10;background:#09251b;padding:4px 0 2px}
+.wellness-player-scrubber{display:grid;gap:2px}
+.wellness-player-page .wellness-progress{width:100%;height:24px;margin:0;accent-color:#9dbd9b;cursor:pointer}
+.wellness-player-times{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#c9d9c6;font-variant-numeric:tabular-nums}
+.wellness-player-page .wellness-player-controls{width:100%;display:flex;align-items:center;justify-content:center;gap:24px;color:#f6f3ea}
+.wellness-player-page .wellness-player-controls button{color:#f6f3ea;font-size:13px;font-weight:600;min-width:52px;min-height:48px}
+.wellness-player-page .wellness-play{width:60px;height:60px;min-width:60px;min-height:60px;flex:none;border-radius:999px!important;background:#e7d7c6!important;color:#09251b!important;display:inline-flex!important;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+@media(max-height:700px){.wellness-player-shell{padding:calc(10px + env(safe-area-inset-top,0px)) 16px calc(max(14px,env(safe-area-inset-bottom,0px)) + 6px);gap:4px}.wellness-player-title{font-size:clamp(20px,5vw,26px)!important}.wellness-player-orb-zone{padding:6px 0}.wellness-player-page .wellness-player-orb{width:clamp(94px,16dvh,128px);height:clamp(94px,16dvh,128px)}.wellness-player-page .wellness-play{width:56px;height:56px;min-width:56px;min-height:56px}}
+
+/* g18: Ficha 3 cards horizontales, Mis productos, Yo y Hoy */
+.wellness-ficha-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.wellness-ficha-action{border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);padding:14px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;min-height:112px;min-width:0}
+.wellness-ficha-action.is-done{background:var(--soft);border-color:color-mix(in srgb,#7ea681 55%,var(--line))}
+.wellness-ficha-action-icon{width:38px;height:38px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none}
+.wellness-ficha-action strong{font-size:12px;line-height:1.25;font-weight:600}
+.wellness-ficha-action small{font-size:10px;line-height:1.3;color:var(--muted)}
+
+.wellness-physical-notice{width:100%;padding:14px 16px;border:1px dashed color-mix(in srgb,var(--ink) 28%,var(--line));border-radius:18px;background:var(--surface);display:flex;align-items:center;gap:12px;color:var(--ink)}
+.wellness-physical-notice strong{display:block;font-size:13px}
+.wellness-physical-notice small{display:block;font-size:12px;color:var(--muted);margin-top:2px;line-height:1.35}
+.wellness-physical-notice>span:last-child{margin-left:auto}
+
+.wellness-reco-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.wellness-reco-card{gap:8px}
+.wellness-reco-card h3{font-family:var(--font-balaria-editorial),Georgia,serif;font-size:22px;font-weight:500;line-height:1.15;color:var(--ink)}
+.wellness-reco-cta{font-size:12px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+
+.wellness-purchase-module{gap:14px}
+.wellness-purchase-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.wellness-purchase-head>div{display:grid;gap:4px;flex:1;min-width:200px}
+.wellness-purchase-toggle{min-height:40px;padding:8px 16px;font-size:13px}
+.wellness-purchase-body{display:grid;gap:14px;padding-top:10px;border-top:1px solid var(--line)}
+.wellness-purchase-list{display:grid;grid-template-columns:1fr;gap:8px}
+.wellness-purchase-chip{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:15px;background:var(--bg);color:var(--ink);display:flex;align-items:center;gap:10px;text-align:left}
+.wellness-purchase-chip.is-owned{background:var(--soft);border-color:color-mix(in srgb,#7ea681 55%,var(--line))}
+.wellness-purchase-chip-text{display:grid;gap:2px;min-width:0;flex:1}
+.wellness-purchase-chip-text strong{font-size:13px;line-height:1.25}
+.wellness-purchase-chip-text small{font-size:11px;color:var(--muted)}
+.wellness-purchase-chip-state{font-size:11px;font-weight:600;white-space:nowrap}
+
+/* g18: Catálogo 2 columnas, Bolsa, Toast, Acceso flotante y Checkout 1440 */
+.wellness-catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wellness-catalog-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.wellness-catalog-photo{aspect-ratio:1;padding:12px;background:var(--sand)}
+.wellness-catalog-body{padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;flex:1}
+.wellness-catalog-meta{display:grid;gap:4px}
+.wellness-catalog-meta h3{font-size:14px;line-height:1.28;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wellness-catalog-presentation{font-size:11px;color:var(--muted)}
+.wellness-catalog-price{font-size:14px!important;font-weight:600;color:var(--ink)!important;font-variant-numeric:tabular-nums}
+.wellness-catalog-add{width:100%;min-height:42px;padding:10px 12px;font-size:13px;align-self:stretch}
+.wellness-catalog-add.is-added{background:#3a6a47;color:#f6f3ea!important}
+.wellness-catalog-add:disabled{opacity:.5;cursor:not-allowed}
+
+.wellness-bag-layout{display:grid;gap:16px}
+.wellness-bag-item{width:100%;padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--surface);display:flex;align-items:center;gap:14px}
+.wellness-bag-info{flex:1;min-width:0;display:grid;gap:4px}
+.wellness-bag-info strong{font-size:14px;line-height:1.3}
+.wellness-bag-info small{font-size:12px;color:var(--muted)}
+.wellness-bag-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px;flex-wrap:wrap}
+.wellness-bag-controls .wellness-quantity{margin-top:0}
+.wellness-bag-summary{gap:12px}
+.wellness-bag-total{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:14px}
+.wellness-bag-total strong{font-family:var(--font-balaria-editorial),Georgia,serif;font-size:28px;font-weight:500;font-variant-numeric:tabular-nums}
+
+.wellness-cart-toast{position:fixed;bottom:calc(78px + env(safe-area-inset-bottom));left:14px;right:14px;max-width:440px;margin:0 auto;z-index:50;background:#0f2d23;color:#f6f3ea;border:1px solid rgba(221,232,222,.24);border-radius:18px;padding:11px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 14px 34px rgba(0,0,0,.28);animation:wellness-toast-in 240ms var(--ease-out-ios) both}
+.wellness-cart-toast-icon{width:28px;height:28px;border-radius:50%;background:#7ea681;color:#0f2d23;display:grid;place-items:center;flex:none}
+.wellness-cart-toast-text{display:grid;gap:1px;min-width:0;flex:1}
+.wellness-cart-toast-text strong{font-size:13px;line-height:1.2}
+.wellness-cart-toast-text small{font-size:11px;color:#c9d9c6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wellness-cart-toast-link{font-size:12px;font-weight:600;color:#e7d7c6!important;white-space:nowrap;padding:6px 8px}
+@keyframes wellness-toast-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.wellness-nav-badge.is-pulsing{animation:wellness-badge-pop 420ms var(--ease-out-ios)}
+@keyframes wellness-badge-pop{0%{transform:scale(1)}45%{transform:scale(1.38)}100%{transform:scale(1)}}
+.wellness-floating-bag{position:fixed;bottom:calc(78px + env(safe-area-inset-bottom));right:16px;z-index:45;min-height:46px;padding:10px 15px;border-radius:999px;background:var(--cta);color:var(--cta-ink)!important;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;box-shadow:0 10px 26px rgba(0,0,0,.22)}
+.wellness-floating-bag em{font-style:normal;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:11px;font-weight:700}
+
+.wellness-checkout-shell{background:transparent!important;min-height:auto!important;color:var(--ink)}
+.wellness-checkout-shell form>div{background:var(--surface)!important;border:1px solid var(--line);border-radius:20px}
+.wellness-checkout-shell form>div:nth-last-child(1){background:transparent!important;border:0;padding:0}
+.wellness-checkout-shell .organic-card-2,.wellness-checkout-shell .organic-card-3{border-radius:20px!important;background:var(--surface)!important;border:1px solid var(--line)!important}
+.wellness-checkout-shell input,.wellness-checkout-shell select{color:var(--ink)}
+.wellness-checkout-shell label{color:var(--muted)}
+.wellness-root[data-theme=noche] .wellness-checkout-shell h1,.wellness-root[data-theme=noche] .wellness-checkout-shell h2,.wellness-root[data-theme=noche] .wellness-checkout-shell .text-primary,html[data-balaria-theme=noche] .wellness-root[data-theme=auto] .wellness-checkout-shell h1,html[data-balaria-theme=noche] .wellness-root[data-theme=auto] .wellness-checkout-shell h2,html[data-balaria-theme=noche] .wellness-root[data-theme=auto] .wellness-checkout-shell .text-primary{color:var(--ink)!important}
+.wellness-root[data-theme=noche] .wellness-checkout-shell .text-on-surface,.wellness-root[data-theme=noche] .wellness-checkout-shell .text-on-surface-variant,html[data-balaria-theme=noche] .wellness-root[data-theme=auto] .wellness-checkout-shell .text-on-surface,html[data-balaria-theme=noche] .wellness-root[data-theme=auto] .wellness-checkout-shell .text-on-surface-variant{color:var(--muted)!important}
+.wellness-root[data-theme=noche] .wellness-checkout-shell select option,html[data-balaria-theme=noche] .wellness-root[data-theme=auto] .wellness-checkout-shell select option{background:#122e24;color:#ede9de}
+
+/* g18: Novedades tipo Nubaria y Detalle Blog */
+.wellness-news-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.wellness-news-card{position:relative;isolation:isolate;overflow:hidden;background:#0d251c;color:#f6f3ea!important;border-radius:24px;padding:20px 22px;min-height:176px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.wellness-news-card.has-banner .wellness-news-copy{max-width:66%}
+.wellness-news-summary{font-size:12px!important;line-height:1.45!important;color:#d6e2d8!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+.wellness-blog{display:grid;gap:20px}
+.wellness-blog-hero{display:grid;gap:12px}
+.wellness-blog-lead{font-size:15px;line-height:1.6;color:var(--muted)}
+.wellness-blog-cover{width:100%;aspect-ratio:16/10;border-radius:24px;overflow:hidden;max-height:360px;background:var(--sand)}
+.wellness-blog-cover img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.wellness-blog-product-cover{border-radius:24px;border:1px solid var(--line);background:var(--surface);padding:18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;overflow:hidden}
+.wellness-blog-product-cover-inner{width:116px;height:116px;aspect-ratio:1;padding:14px;border-radius:18px;background:#f6f3ea;display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden}
+.wellness-blog-product-cover-inner img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;mix-blend-mode:multiply;display:block}
+.wellness-blog-product-meta{display:grid;gap:5px;flex:1;min-width:180px}
+.wellness-blog-product-meta small{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.wellness-blog-product-meta strong{font-family:var(--font-balaria-editorial),Georgia,serif;font-size:24px;font-weight:500;line-height:1.1}
+.wellness-blog-product-meta a{font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.wellness-blog-body{display:grid;gap:16px}
+.wellness-blog-heading{font-size:24px!important;margin-top:6px}
+.wellness-blog-paragraph{font-size:15px;line-height:1.7;color:var(--ink)}
+.wellness-blog-list{margin:0;padding-left:20px;display:grid;gap:8px;font-size:14px;line-height:1.65;color:var(--muted)}
+.wellness-blog-quote{margin:0;padding:16px 18px;border-left:3px solid #7ea681;border-radius:0 18px 18px 0;background:var(--surface);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;gap:6px}
+.wellness-blog-quote small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+.wellness-blog-quote p{font-family:var(--font-balaria-editorial),Georgia,serif;font-size:20px;line-height:1.35;color:var(--ink)}
+.wellness-blog-figure{margin:0;border:1px solid var(--line);border-radius:20px;background:var(--surface);padding:16px;display:grid;gap:10px;overflow:hidden}
+.wellness-blog-figure-inner{width:100%;aspect-ratio:16/9;max-height:220px;padding:18px;border-radius:16px;background:#f6f3ea;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.wellness-blog-figure-inner img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;mix-blend-mode:multiply;display:block}
+.wellness-blog-figure:not(.is-contained)>div{width:100%;aspect-ratio:16/10;max-height:320px;border-radius:14px;overflow:hidden;background:var(--sand)}
+.wellness-blog-figure:not(.is-contained) img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.wellness-blog-figure figcaption{font-size:12px;line-height:1.5;color:var(--muted)}
+.wellness-blog-figure-link{display:block}
+.wellness-blog-link-card{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:18px;background:var(--surface);display:flex;align-items:center;gap:12px;color:var(--ink)}
+.wellness-blog-link-card strong{display:block;font-size:14px}
+.wellness-blog-link-card small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.wellness-blog-link-card>span:last-child{margin-left:auto}
+
+@media(min-width:768px){
+  .wellness-cart-toast{left:auto;right:24px;bottom:24px;margin:0;min-width:320px}
+  .wellness-floating-bag{right:24px;bottom:24px}
+  .wellness-reco-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wellness-purchase-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:960px){
+  .wellness-wide-page{width:min(100%,960px)}
+  .wellness-checkout-page{width:min(100%,1080px)}
+  .wellness-catalog-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .wellness-bag-layout{grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);align-items:start}
+  .wellness-news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){.wellness-player-page .wellness-player-orb,.wellness-product-feature,.wellness-cart-toast,.wellness-nav-badge.is-pulsing{transition:none!important;animation:none!important}}
+@media(max-width:374px){.wellness-nubaria{padding:20px}.wellness-nubaria small,.wellness-nubaria-cta{max-width:74%}.wellness-bottom a{font-size:8px;gap:2px}.wellness-nav-icon{width:32px;height:24px}.wellness-page{padding-inline:14px}.wellness-week-dot{width:28px;height:28px}.wellness-news-slide,.wellness-news-card{padding:16px;gap:12px}.wellness-news-product-frame{width:76px;height:94px;padding:10px}.wellness-ficha-actions{gap:6px}.wellness-ficha-action{padding:11px 6px;min-height:102px}.wellness-ficha-action strong{font-size:11px}.wellness-catalog-grid{gap:8px}.wellness-catalog-photo{padding:8px}.wellness-product-photo-inner{padding:10px}}
+.wellness-owned-product{min-width:0;display:grid;gap:2px}.wellness-owned-product .wellness-text-button{font-size:12px;justify-self:start}
+.wellness-access-wait-note{font-family:var(--font-balaria-body),Inter,sans-serif;font-size:13px;line-height:1.55;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.wellness-nubaria-media,.wellness-news-media,.wellness-nubaria-hero{transition:none!important;animation:none!important}}
+
+/* g23: Hoy minimalista, Catálogo en encabezado, Guías 16:10, Nubaria web, Modales y chulito animado */
+.wellness-news-product-frame{overflow:hidden;display:flex;align-items:center;justify-content:center}
+.wellness-news-product-frame img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.wellness-thumb-frame{display:flex;align-items:center;justify-content:center}
+.wellness-thumb-frame img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.wellness-news-carousel{-ms-overflow-style:none}
+.wellness-news-carousel::-webkit-scrollbar{display:none;width:0;height:0}
+
+.wellness-header-catalog{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:12px;font-weight:600;white-space:nowrap}
+.wellness-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.wellness-title-main{display:grid;gap:8px;min-width:0;flex:1}
+.wellness-title-action{flex:none;padding-top:4px}
+.wellness-desktop-catalog{display:none;align-items:center;gap:7px;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:13px;font-weight:600;white-space:nowrap}
+@media(min-width:768px){.wellness-desktop-catalog{display:inline-flex}}
+
+.wellness-mood-section{display:grid;gap:12px}
+.wellness-mood-reco-card{gap:12px;padding:18px}
+.wellness-mood-reco-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wellness-mood-change-btn{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;min-height:30px;padding:4px 11px;font-size:11px;font-weight:600;white-space:nowrap}
+.wellness-mood-reco-link{display:flex;align-items:center;gap:14px;padding:10px;border-radius:18px;background:var(--bg);border:1px solid var(--line);color:var(--ink);min-width:0}
+.wellness-mood-reco-thumb{width:92px;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:var(--sand);flex:none}
+.wellness-mood-reco-thumb img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.wellness-mood-reco-copy{display:grid;gap:4px;min-width:0;flex:1}
+.wellness-mood-reco-meta{font-size:11px;font-weight:600;color:var(--muted)}
+.wellness-mood-reco-copy h3{font-family:var(--font-balaria-editorial),Georgia,serif;font-size:21px;font-weight:500;line-height:1.15;color:var(--ink)}
+.wellness-mood-reco-copy small{font-size:12px;color:var(--muted);line-height:1.35}
+.wellness-yo-mood-summary{display:grid;gap:12px}
+.wellness-yo-mood-chosen{font-size:14px;color:var(--ink)!important}
+
+.wellness-hero-compact{min-height:172px;padding:22px 24px;gap:10px;background:radial-gradient(circle at 86% 20%,rgba(126,166,129,.3),transparent 55%),radial-gradient(circle at 12% 92%,rgba(197,138,107,.16),transparent 48%),var(--soft)}
+.wellness-root[data-theme=noche] .wellness-hero-compact,html[data-balaria-theme=noche] .wellness-root[data-theme=auto] .wellness-hero-compact{background:radial-gradient(circle at 86% 20%,rgba(126,166,129,.22),transparent 55%),radial-gradient(circle at 12% 92%,rgba(231,215,198,.1),transparent 48%),var(--soft)}
+@media(prefers-color-scheme:dark){.wellness-root[data-theme=auto] .wellness-hero-compact{background:radial-gradient(circle at 86% 20%,rgba(126,166,129,.22),transparent 55%),radial-gradient(circle at 12% 92%,rgba(231,215,198,.1),transparent 48%),var(--soft)}}
+.wellness-hero-compact h2{font-size:30px}
+
+.wellness-guide-hero-media{width:100%;aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:var(--sand)}
+.wellness-guide-hero-media img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.wellness-guide-list-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.wellness-guide-list-card{border:1px solid var(--line);border-radius:20px;background:var(--surface);overflow:hidden;display:grid;align-content:start;color:var(--ink)}
+.wellness-guide-list-thumb{width:100%;aspect-ratio:16/10;overflow:hidden;background:var(--sand)}
+.wellness-guide-list-thumb img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.wellness-guide-list-copy{padding:14px 16px;display:grid;gap:5px}
+.wellness-guide-list-copy small{font-size:11px;color:var(--muted)}
+.wellness-guide-list-copy strong{font-family:var(--font-balaria-editorial),Georgia,serif;font-size:21px;font-weight:500;line-height:1.18;color:var(--ink)}
+@media(min-width:560px){.wellness-guide-list-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.wellness-nubaria-web-card{gap:14px;overflow:hidden}
+.wellness-nubaria-web-media{width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#0d251c}
+.wellness-nubaria-web-media img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+
+.wellness-root a.wellness-acceso-primary{color:#f6f3ea!important;background:#1f4a3a;border-color:rgba(231,215,198,.72)}
+.wellness-root a.wellness-acceso-primary:hover{background:#295e4b}
+.wellness-modal-backdrop{position:fixed;inset:0;z-index:120;background:rgba(7,22,16,.64);backdrop-filter:blur(5px);padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:center;overflow-y:auto;animation:wellness-fade-in 220ms var(--ease-out-ios) both}
+.wellness-modal-card{width:min(100%,420px);max-height:min(88dvh,calc(100dvh - 32px));overflow-y:auto;margin:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:24px;display:grid;gap:14px;box-shadow:0 24px 60px rgba(0,0,0,.32);animation:wellness-modal-in 260ms var(--ease-sheet-ios) both}
+.wellness-modal-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-end;margin-top:4px}
+.wellness-signup-modal{text-align:center;justify-items:center}
+.wellness-signup-modal .wellness-modal-actions{justify-content:center}
+.wellness-check-badge{width:64px;height:64px;border-radius:50%;background:var(--soft);color:#2d6a4f;display:grid;place-items:center}
+.wellness-root[data-theme=noche] .wellness-check-badge,html[data-balaria-theme=noche] .wellness-root[data-theme=auto] .wellness-check-badge{color:#9dbd9b}
+@media(prefers-color-scheme:dark){.wellness-root[data-theme=auto] .wellness-check-badge{color:#9dbd9b}}
+.wellness-check-circle{stroke-dasharray:145;stroke-dashoffset:145;animation:wellness-check-draw 420ms var(--ease-out-ios) 80ms forwards}
+.wellness-check-mark{stroke-dasharray:40;stroke-dashoffset:40;animation:wellness-check-draw 340ms var(--ease-out-ios) 340ms forwards}
+@keyframes wellness-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes wellness-modal-in{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes wellness-check-draw{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.wellness-modal-backdrop,.wellness-modal-card,.wellness-player-script-layer,.wellness-player-script-sheet,.wellness-player-ring,.wellness-player-core{transition:none!important;animation:none!important}.wellness-check-circle,.wellness-check-mark{stroke-dashoffset:0!important;animation:none!important}}

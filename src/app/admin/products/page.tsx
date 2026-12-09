@@ -66,13 +66,37 @@ export default async function AdminProductsPage() {
                   </span>
                 </td>
                 <td className="px-6 py-4">
-                  <span className={`inline-block px-2.5 py-1 rounded-full text-xs font-semibold ${
-                    product.status === 'active'
-                      ? 'bg-secondary-fixed text-secondary-fixed-variant'
-                      : 'bg-surface-container text-foreground/50'
-                  }`}>
-                    {product.status === 'active' ? 'Activo' : 'Borrador'}
-                  </span>
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <span className={`inline-block px-2.5 py-1 rounded-full text-xs font-semibold ${
+                      product.status === 'active'
+                        ? 'bg-secondary-fixed text-secondary-fixed-variant'
+                        : 'bg-surface-container text-foreground/50'
+                    }`}>
+                      {product.status === 'active' ? 'Activo' : 'Sin publicar'}
+                    </span>
+                    <span
+                      title={product.visible_natuaroma !== false ? 'Visible en Natuaroma' : 'Oculto en Natuaroma'}
+                      aria-label={product.visible_natuaroma !== false ? 'Visible en Natuaroma' : 'Oculto en Natuaroma'}
+                      className={`inline-flex items-center justify-center w-6 h-6 rounded-full text-[11px] font-bold ${
+                        product.visible_natuaroma !== false
+                          ? 'bg-primary-fixed text-primary'
+                          : 'bg-surface-container text-foreground/35 line-through'
+                      }`}
+                    >
+                      N
+                    </span>
+                    <span
+                      title={product.visible_balaria !== false ? 'Visible en Balaria' : 'Oculto en Balaria'}
+                      aria-label={product.visible_balaria !== false ? 'Visible en Balaria' : 'Oculto en Balaria'}
+                      className={`inline-flex items-center justify-center w-6 h-6 rounded-full text-[11px] font-bold ${
+                        product.visible_balaria !== false
+                          ? 'bg-secondary-fixed text-secondary-fixed-variant'
+                          : 'bg-surface-container text-foreground/35 line-through'
+                      }`}
+                    >
+                      B
+                    </span>
+                  </div>
                 </td>
                 <td className="px-6 py-4 text-right">
                   <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">

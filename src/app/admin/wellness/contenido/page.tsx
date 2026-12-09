@@ -128,7 +128,7 @@ export default async function WellnessContenidoPage() {
                       </span>
                     ) : (
                       <span className="inline-flex items-center gap-1 text-xs font-semibold text-on-surface-variant bg-surface-dim px-2.5 py-1 rounded-full">
-                        <EyeOff size={11} /> Borrador
+                        <EyeOff size={11} /> Sin publicar
                       </span>
                     )}
                   </td>

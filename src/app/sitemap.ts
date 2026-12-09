@@ -20,6 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .from('products')
       .select('slug, updated_at')
       .eq('status', 'active')
+      .eq('visible_natuaroma', true)
     products = (data ?? []) as unknown as Array<{ slug: string; updated_at?: string | null }>
   } catch {
     products = []

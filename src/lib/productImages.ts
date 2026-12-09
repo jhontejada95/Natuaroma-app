@@ -2,7 +2,7 @@
 export const PRODUCT_PLACEHOLDER = '/products/placeholder.svg'
 
 const localPhotos: Array<[RegExp, string]> = [
-  [/siete.*yerbas|7.*yerbas/, 'ambientador-siete-yerbas'],
+  [/siete.*yerbas|7.*yerbas/, 'ambientador-siete-yerbas-cuadrado'],
   [/aromatica.*limoncillo|limoncillo.*aromatica/, 'aromatica-limoncillo'],
   [/aceite.*cipres|cipres.*aceite/, 'aceite-cipres'],
   [/aceite.*menta|menta.*aceite/, 'aceite-menta'],
@@ -10,7 +10,11 @@ const localPhotos: Array<[RegExp, string]> = [
   [/aceite.*lavanda|lavanda.*aceite/, 'aceite-lavanda'],
   [/aceite.*naranja|naranja.*aceite/, 'aceite-naranja'],
   [/aceite.*romero|romero.*aceite/, 'aceite-romero'],
-  [/aceite.*oregano|oregano.*aceite/, 'aceite-oregano'],
+  [/aceite.*oregano|oregano.*aceite|oliva.*oregano/, 'aceite-oregano'],
+  [/aceite.*limoncillo|limoncillo.*aceite/, 'aceite-limoncillo'],
+  [/brisas.*andinas/, 'ambientador-brisas-andinas'],
+  [/sales.*marinas/, 'sales'],
+  [/spray.*miorrelajante/, 'spa-miorrelajante'],
   [/crema.*miorrelajante/, 'crema-miorrelajante'],
   [/shampoo|champu/, 'shampoo-romero'],
   [/brillador/, 'brillador'],

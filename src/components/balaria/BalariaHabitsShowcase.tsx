@@ -3,37 +3,49 @@
 import { useState } from 'react'
 import { BalariaIcon, type BalariaIconName } from '@/components/balaria/BalariaIcon'
 
-interface DemoHabit {
+interface AppPractice {
   id: string
   name: string
   detail: string
   icon: BalariaIconName
 }
 
-const DEMO_HABITS: DemoHabit[] = [
+const APP_PRACTICES: AppPractice[] = [
+  {
+    id: 'checkin',
+    name: 'Check-in diario',
+    detail: 'Registra cómo te sientes hoy',
+    icon: 'calendario',
+  },
+  {
+    id: 'guias',
+    name: 'Guías de lectura',
+    detail: 'Pausas breves para tu momento',
+    icon: 'diario',
+  },
   {
     id: 'respiracion',
-    name: 'Respiración consciente',
-    detail: '2 min · Respira a tu ritmo',
+    name: 'Respiración',
+    detail: '2 min · Inhala 4 · Sostén 4 · Exhala 6',
     icon: 'respirar',
   },
   {
-    id: 'aroma',
-    name: 'Aromaterapia mañana',
-    detail: 'Un aroma, un instante para ti',
-    icon: 'difusor',
+    id: 'audios',
+    name: 'Audios',
+    detail: 'Aromas, hombros y cierre tranquilo',
+    icon: 'sonido',
   },
   {
-    id: 'agua',
-    name: 'Hidratación',
-    detail: 'Agua a lo largo del día',
-    icon: 'agua',
+    id: 'productos',
+    name: 'Mis productos',
+    detail: 'Tu botica Natuaroma organizada',
+    icon: 'aroma',
   },
   {
-    id: 'cierre',
-    name: 'Cierre sin pantallas',
-    detail: 'Dale al día un cierre tranquilo',
-    icon: 'sueno',
+    id: 'novedades',
+    name: 'Novedades',
+    detail: 'Recetas, lanzamientos y NUBARIA',
+    icon: 'flor',
   },
 ]
 
@@ -49,14 +61,16 @@ const WEEK_DAYS = [
 
 export function BalariaHabitsShowcase() {
   const [checked, setChecked] = useState<Record<string, boolean>>({
+    checkin: true,
     respiracion: true,
-    aroma: true,
-    agua: false,
-    cierre: false,
+    guias: false,
+    audios: false,
+    productos: false,
+    novedades: false,
   })
 
   const completedCount = Object.values(checked).filter(Boolean).length
-  const totalCount = DEMO_HABITS.length
+  const totalCount = APP_PRACTICES.length
   const progressPct = Math.round((completedCount / totalCount) * 100)
 
   const toggleItem = (id: string) => {
@@ -80,7 +94,7 @@ export function BalariaHabitsShowcase() {
     >
       <div className="mx-auto max-w-7xl px-6 sm:px-8">
         <div className="grid items-center gap-14 lg:grid-cols-[.95fr_1.05fr] lg:gap-20">
-          {/* Izquierda: Mockup interactivo de Hábitos y Progreso */}
+          {/* Izquierda: Mockup interactivo con lo que existe en Balaria */}
           <div className="mx-auto w-full max-w-[390px] lg:mx-0">
             <div className="rounded-[36px] border-[6px] border-[#0F2D23] bg-[#F6F3EA] p-5 shadow-[0_28px_60px_rgba(15,45,35,0.14)] sm:p-6">
               {/* Tarjeta oscura de progreso diario */}
@@ -140,17 +154,17 @@ export function BalariaHabitsShowcase() {
                 </div>
               </div>
 
-              {/* Lista interactiva de hábitos */}
-              <div className="mt-4 space-y-2.5">
-                {DEMO_HABITS.map((habit) => {
-                  const done = !!checked[habit.id]
+              {/* Lista interactiva de funciones reales de la app */}
+              <div className="mt-4 space-y-2">
+                {APP_PRACTICES.map((item) => {
+                  const done = !!checked[item.id]
                   return (
                     <button
-                      key={habit.id}
+                      key={item.id}
                       type="button"
-                      onClick={() => toggleItem(habit.id)}
+                      onClick={() => toggleItem(item.id)}
                       aria-pressed={done}
-                      className={`flex w-full items-center gap-3.5 rounded-2xl border p-3.5 text-left transition-colors duration-200 ${
+                      className={`flex w-full items-center gap-3 rounded-2xl border p-3 text-left transition-colors duration-200 ${
                         done
                           ? 'border-[#0F2D23]/20 bg-[#DDE8DE]'
                           : 'border-[#0F2D23]/12 bg-[#FFFFFF]/80 hover:border-[#0F2D23]/30'
@@ -161,18 +175,18 @@ export function BalariaHabitsShowcase() {
                           done ? 'bg-[#0F2D23] text-[#F6F3EA]' : 'bg-[#EFE8DC] text-[#0F2D23]'
                         }`}
                       >
-                        <BalariaIcon name={done ? 'confirmar' : habit.icon} size={16} />
+                        <BalariaIcon name={done ? 'confirmar' : item.icon} size={16} />
                       </span>
                       <div className="min-w-0 flex-1">
                         <span className="block truncate text-sm font-semibold text-[#0F2D23]">
-                          {habit.name}
+                          {item.name}
                         </span>
                         <span className="block truncate text-xs text-[#284036]">
-                          {habit.detail}
+                          {item.detail}
                         </span>
                       </div>
                       <span className="shrink-0 text-xs font-medium text-[#0F2D23]">
-                        {done ? 'Listo' : 'Marcar'}
+                        {done ? 'Listo' : 'Probar'}
                       </span>
                     </button>
                   )
@@ -180,38 +194,38 @@ export function BalariaHabitsShowcase() {
               </div>
 
               <p className="mt-4 text-center text-xs text-[#284036]">
-                Toca cualquier hábito para probar cómo responde tu día.
+                Toca cada momento para probar cómo se ve tu práctica dentro de Balaria.
               </p>
             </div>
           </div>
 
-          {/* Derecha: Narrativa de hábitos sin culpa ni perfección */}
+          {/* Derecha: Narrativa de práctica cotidiana */}
           <div>
             <h2 id="habitos-title" className="app-heading text-[#0F2D23]">
               Cada pequeño momento <em className="italic">cuenta.</em>
             </h2>
             <p className="app-lead mt-5 text-[#284036]">
-              Aquí no hay rachas que te castigan ni notificaciones que exigen perfección. Balaria celebra lo que eliges hacer hoy y te recibe con calma cada vez que decides volver.
+              Aquí no hay rachas que te castigan ni notificaciones que exigen perfección. Balaria reúne tu check-in diario, guías de lectura, respiración, audios, tus productos y novedades en un solo lugar sereno.
             </p>
 
             {/* Principios editoriales en filetes */}
             <div className="mt-10 divide-y divide-[#0F2D23]/15 border-y border-[#0F2D23]/15">
               <div className="grid gap-2 py-6 sm:grid-cols-[160px_1fr] sm:gap-6">
-                <h3 className="font-display text-2xl font-normal text-[#0F2D23]">Calma</h3>
+                <h3 className="font-display text-2xl font-normal text-[#0F2D23]">Check-in</h3>
                 <p className="text-sm leading-7 text-[#284036]">
-                  Registra solo los hábitos que tienen sentido para tu rutina actual, en menos de cinco segundos al día.
+                  Empieza contando cómo te sientes hoy y recibe una guía de lectura ajustada a tu momento del día.
                 </p>
               </div>
               <div className="grid gap-2 py-6 sm:grid-cols-[160px_1fr] sm:gap-6">
-                <h3 className="font-display text-2xl font-normal text-[#0F2D23]">Continuidad</h3>
+                <h3 className="font-display text-2xl font-normal text-[#0F2D23]">Experiencias</h3>
                 <p className="text-sm leading-7 text-[#284036]">
-                  Tu progreso semanal muestra tu constancia real con claridad, sin gráficos abrumadores ni presión por números.
+                  Alterna entre respiración guiada y audios breves pensados para acompañar tus productos Natuaroma.
                 </p>
               </div>
               <div className="grid gap-2 py-6 sm:grid-cols-[160px_1fr] sm:gap-6">
                 <h3 className="font-display text-2xl font-normal text-[#0F2D23]">Regreso</h3>
                 <p className="text-sm leading-7 text-[#284036]">
-                  Si pasan unos días sin entrar, no empiezas desde cero con culpa: hoy puedes empezar de nuevo.
+                  Si pasan unos días sin entrar, no empiezas desde cero con culpa: hoy puedes volver a tu ritmo.
                 </p>
               </div>
             </div>

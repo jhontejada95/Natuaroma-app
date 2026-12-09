@@ -7,6 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: APP_NAME,
     description: 'Tu pausa empieza aquí. Respiración, hábitos, aromas y descanso a tu ritmo.',
     start_url: '/wellness',
+    id: '/wellness',
     scope: '/',
     display: 'standalone',
     background_color: '#F6F3EA',

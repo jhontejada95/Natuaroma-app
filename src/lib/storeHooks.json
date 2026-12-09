@@ -1,0 +1,637 @@
+{
+  "meta": {
+    "marca": "Natuaroma · Esencias y Algo Más",
+    "version": "1.0.0",
+    "fecha_actualizacion": "2026-12-08",
+    "idioma": "es-CO",
+    "tono": "Cercano, sensorial, honesto, sin humo ni relleno plano; español colombiano natural orientado a deseo y uso cotidiano.",
+    "reglas_obligatorias": [
+      "Sin precios inventados ni tarifas de envío inventadas.",
+      "Sin afirmaciones médicas ni terapéuticas (cumplimiento INVIMA: no curar, no tratar, no prevenir, no aliviar síntomas).",
+      "Sin etiquetas de 'placeholder', 'demo' o 'próximamente' en textos de cara al cliente.",
+      "Cada descripción corta debe evocar una escena o beneficio sensorial concreto y vendible."
+    ]
+  },
+  "investigacion_hooks_mercado": {
+    "resumen_ejecutivo": "En e-commerce de aromaterapia y herbolaria natural, los textos planos que solo describen la categoría ('una referencia para tu rutina') no convierten porque el cliente no puede oler la pantalla. Las marcas con mayor conversión venden el cambio de atmósfera, el momento exacto del día y el origen real de la planta en menos de 12 palabras.",
+    "referentes_analizados": [
+      {
+        "marca": "Saje Natural Wellness",
+        "url": "https://www.saje.com/",
+        "ejemplo_real_o_patron": "Titulares orientados a momentos del día y transformación del espacio ('Where nature meets science to engage your senses and transform your space'; hooks tipo 'tu pausa de las 3 p. m.' o 'cierre del día').",
+        "por_que_funciona": "Reduce la fricción de compra: el comprador no tiene que adivinar para qué sirve una planta; se reconoce de inmediato en una escena cotidiana (ducha, escritorio, almohada).",
+        "como_lo_adapta_natuaroma": "Anclamos cada producto a un lugar y hora concreta de la casa, manteniendo el límite estricto sin promesas médicas ('healing' de Saje se descarta por normativa INVIMA)."
+      },
+      {
+        "marca": "Vitruvi",
+        "url": "https://vitruvi.com/",
+        "ejemplo_real_o_patron": "Aromas presentados como diseño del hogar ('Good design can’t just be seen—it can be felt'; 'Elevate your home with air care and home scenting').",
+        "por_que_funciona": "Saca los aceites esenciales del cliché esotérico y los vuelve objetos deseables para habitar bien la casa.",
+        "como_lo_adapta_natuaroma": "Se aplica en las cards de espacios y en los ambientadores: hablar de cómo se siente entrar a la sala o abrir la ducha."
+      },
+      {
+        "marca": "Loto del Sur",
+        "url": "https://lotodelsur.co/",
+        "ejemplo_real_o_patron": "Origen latinoamericano + elevación de lo cotidiano ('¡El poder de las plantas de Latinoamérica!', 'Convierte lo cotidiano en extraordinario', 'Una colección de diseños y aromas que trascienden el tiempo y transforman cada espacio').",
+        "por_que_funciona": "Despierta orgullo territorial y vuelve el origen local un diferenciador premium en lugar de un dato secundario.",
+        "como_lo_adapta_natuaroma": "Usamos el diferencial real y verificable de Natuaroma —Salento, Quindío, Finca San Pedro y más de 30 años destilando al vapor— con un tono más cálido, honesto y cercano que el lujo acartonado."
+      },
+      {
+        "marca": "Aesop",
+        "url": "https://www.aesop.com/",
+        "ejemplo_real_o_patron": "Precisión sensorial en notas olfativas (verde, resinoso, alcanforado, madera seca) combinada con instrucciones directas y sobrias.",
+        "por_que_funciona": "Genera autoridad inmediata y ayuda a imaginar el aroma real a través de texturas y adjetivos concretos (evitando clichés vacíos como 'delicioso' o 'increíble').",
+        "como_lo_adapta_natuaroma": "Nombramos sensaciones olfativas exactas ('aire de lluvia en Salento', 'cáscara madura', 'hoja recién cortada') sin caer en jerga elitista."
+      },
+      {
+        "marca": "Pranarōm",
+        "url": "https://www.pranarom.fr/",
+        "ejemplo_real_o_patron": "Rigor en método de extracción, transparencia botánica y precauciones claras de uso seguro.",
+        "por_que_funciona": "Resuelve la principal objeción de compra en aceites esenciales: saber si el producto es puro, cómo dosificarlo en gotas y cómo usarlo sin riesgos en casa.",
+        "como_lo_adapta_natuaroma": "Destacamos la destilación por arrastre de vapor y damos siempre 3 formas concretas y seguras de uso en gotas o pasos."
+      }
+    ],
+    "formulas_ganadoras_para_natuaroma": [
+      "Escena + Cambio de aire: 'Dos gotas en el vapor de la ducha y el baño huele a montaña recién llovida.'",
+      "Momento del día + Acción concreta: 'El gesto de 30 segundos que le avisa a tu cuarto que el día ya terminó.'",
+      "Origen verificable + Cero relleno: 'Destilado por arrastre de vapor en Salento, sin fragancias sintéticas.'"
+    ]
+  },
+  "productos_catalogo": [
+    {
+      "slug": "aceite-esencial-eucalipto",
+      "nombre_comercial": "Aceite Esencial de Eucalipto",
+      "presentacion": "5 ml",
+      "titulo_gancho": "Aire de montaña en dos gotas",
+      "descripcion_corta": "Frescura verde y mentolada para convertir tu ducha o tu escritorio en un respiro limpio.",
+      "descripcion_larga": "Destilado por arrastre de vapor a partir de hojas seleccionadas, este aceite esencial captura el carácter limpio y alcanforado del eucalipto. Úsalo en el difusor cuando el aire del cuarto se siente pesado o deja caer dos gotas en el vapor de la ducha para abrir la mañana con una sensación despejada y fresca.",
+      "meta_title": "Aceite Esencial de Eucalipto 5 ml · Destilado en Salento | Natuaroma",
+      "meta_description": "Aceite esencial de eucalipto obtenido por arrastre de vapor en el Quindío. Aroma verde y limpio para difusor, ducha con vapor y pausas frescas. Compra online.",
+      "bullets_uso": [
+        "Añade de 3 a 5 gotas en tu difusor con agua para renovar salas, estudios o cuartos cerrados.",
+        "Coloca 2 gotas en una esquina del piso de la ducha y disfruta su vapor aromático sin contacto con los ojos.",
+        "Para usar sobre la piel, diluye siempre 1 gota en una cucharada de aceite vegetal portador y haz prueba previa."
+      ],
+      "nota_interna_catalogo": "Confirmar especie botánica exacta (p. ej. Eucalyptus globulus) para declaración INCI."
+    },
+    {
+      "slug": "aceite-esencial-lavanda",
+      "nombre_comercial": "Aceite Esencial de Lavanda",
+      "presentacion": "5 ml",
+      "titulo_gancho": "La señal aromática para bajar el ritmo de la noche",
+      "descripcion_corta": "Floral, suave y limpia: tres gotas antes de acostarte para cerrar el día sin afán.",
+      "descripcion_larga": "Con una nota floral equilibrada que nunca empalaga, nuestro aceite esencial de lavanda envuelve el dormitorio en una calma sencilla y honesta. Acompaña perfecto media hora de lectura antes de dormir, la bruma ligera sobre cortinas o un masaje nocturno diluido cuando quieres desconectarte del ruido del día.",
+      "meta_title": "Aceite Esencial de Lavanda 5 ml · Calma Nocturna | Natuaroma",
+      "meta_description": "Aceite esencial de lavanda de aroma floral suave y herbal. Ideal para difusor nocturno, textiles y rituales de descanso en casa. Envíos en Colombia.",
+      "bullets_uso": [
+        "Agrega de 3 a 5 gotas en el difusor 30 minutos antes de acostarte para preparar el dormitorio.",
+        "Mezcla 2 gotas en un atomizador con agua y rocía a distancia sobre cortinas o cobijas.",
+        "Diluye 1 gota en una cucharada de aceite vegetal portador para un masaje aromático en cuello o muñecas."
+      ],
+      "nota_interna_catalogo": "Confirmar especie botánica exacta (p. ej. Lavandula angustifolia) y método de extracción."
+    },
+    {
+      "slug": "aceite-esencial-naranja",
+      "nombre_comercial": "Aceite Esencial de Naranja",
+      "presentacion": "5 ml",
+      "titulo_gancho": "Luz cítrica que levanta cualquier habitación",
+      "descripcion_corta": "Aroma jugoso a cáscara fresca de naranja para mañanas luminosas y tardes con buena energía.",
+      "descripcion_larga": "Fresco, dulce y chispeante, el aceite esencial de naranja transforma el ánimo de la sala o el espacio de trabajo en segundos, sin resultar pesado ni artificial. Funciona de maravilla solo al iniciar el día o mezclado con ciprés y lavanda para crear un perfume cálido y acogedor en casa.",
+      "meta_title": "Aceite Esencial de Naranja 5 ml · Aroma Cítrico Puro | Natuaroma",
+      "meta_description": "Aceite esencial de naranja de aroma dulce y chispeante para difusor y mezclas del hogar. Inspiración botánica desde Salento, Quindío.",
+      "bullets_uso": [
+        "Coloca de 4 a 6 gotas en el difusor para llenar la sala, la cocina o el escritorio de frescura cítrica.",
+        "Combina 3 gotas de naranja con 2 de ciprés o lavanda para un aroma cálido y equilibrado.",
+        "Si lo aplicas sobre la piel, diluye 1 gota en aceite vegetal y evita el sol directo por 12 horas (fotosensible)."
+      ],
+      "nota_interna_catalogo": "Confirmar especie exacta (Citrus sinensis) y método de extracción (prensado en frío o destilación)."
+    },
+    {
+      "slug": "aceite-esencial-romero",
+      "nombre_comercial": "Aceite Esencial de Romero",
+      "presentacion": "5 ml",
+      "titulo_gancho": "Claridad herbal para encender tus mañanas",
+      "descripcion_corta": "Hojas frescas y resinosas de romero para acompañar horas de lectura, trabajo y enfoque.",
+      "descripcion_larga": "El romero recoge ese perfume nítido, verde y campestre que despierta los sentidos sin saturar. Es el compañero predilecto en el difusor durante bloques de estudio, trabajo profundo o reuniones largas, y también aporta un toque herbal limpio cuando añades una gota a tu rutina diaria diluida.",
+      "meta_title": "Aceite Esencial de Romero 5 ml · Enfoque y Frescura | Natuaroma",
+      "meta_description": "Aceite esencial de romero con notas herbales y limpias para el difusor de estudio, trabajo y cuidado cotidiano. Hecho en Colombia por Natuaroma.",
+      "bullets_uso": [
+        "Añade de 3 a 4 gotas en el difusor del escritorio durante sesiones de estudio o trabajo enfocado.",
+        "Coloca 1 gota en un pañuelo de tela y acércalo suavemente sin tocar la piel para una pausa despejada.",
+        "Mezcla 1 gota en tu porción individual de shampoo o en una cucharada de aceite vegetal portador."
+      ],
+      "nota_interna_catalogo": "Confirmar especie/quimiotipo (Salvia rosmarinus / Rosmarinus officinalis) y destilación."
+    },
+    {
+      "slug": "aceite-esencial-cipres",
+      "nombre_comercial": "Aceite Esencial de Ciprés",
+      "presentacion": "5 ml",
+      "titulo_gancho": "Bosque andino y lluvia tranquila en tu sala",
+      "descripcion_corta": "Madera serena y follaje verde para quienes prefieren aromas sobrios, limpios y nada dulces.",
+      "descripcion_larga": "Inspirado en los caminos arbolados de Salento después de la llovizna, el aceite esencial de ciprés despliega un carácter verde, resinoso y profundamente calmo. Aporta sensación de orden y quietud a la casa en tardes grises y equilibra con elegancia cualquier mezcla con aceites cítricos.",
+      "meta_title": "Aceite Esencial de Ciprés 5 ml · Aroma a Bosque Andino | Natuaroma",
+      "meta_description": "Aceite esencial de ciprés con notas verdes, resinosas y amaderadas. Ideal para difusor, mezclas con cítricos y masajes diluidos. Herbolaria del Quindío.",
+      "bullets_uso": [
+        "Agrega de 3 a 5 gotas al difusor para ambientar tu sala o biblioteca con una atmósfera serena de bosque.",
+        "Mezcla 2 gotas de ciprés con 2 de naranja o eucalipto para balancear notas frescas y amaderadas.",
+        "Diluye 1 gota en una cucharada de aceite vegetal portador para un masaje aromático al final del día."
+      ],
+      "nota_interna_catalogo": "Confirmar especie botánica exacta (Cupressus lusitanica o Cupressus sempervirens)."
+    },
+    {
+      "slug": "aceite-esencial-menta",
+      "nombre_comercial": "Aceite Esencial de Menta",
+      "presentacion": "5 ml",
+      "titulo_gancho": "El reinicio fresco para tardes de pantalla",
+      "descripcion_corta": "Frescura fría e inmediata que despierta los sentidos y renueva el aire en segundos.",
+      "descripcion_larga": "Nítido, crujiente y lleno de carácter, nuestro aceite esencial de menta cambia por completo la sensación de un cuarto cerrado con apenas un par de gotas. Es el aliado favorito para las tardes pesadas de oficina, viajes largos o mañanas en las que necesitas una ráfaga de aire fresco y limpio.",
+      "meta_title": "Aceite Esencial de Menta 5 ml · Frescura Inmediata | Natuaroma",
+      "meta_description": "Aceite esencial de menta de perfil mentolado, limpio y vigoroso para difusor y pausas frescas durante el día. Envíos a toda Colombia.",
+      "bullets_uso": [
+        "Difunde de 2 a 4 gotas en agua para refrescar oficinas, salas o zonas de estudio sin saturar.",
+        "Pon 1 gota en un pañuelo de tela y respira suavemente a distancia, sin rozar ojos ni rostro.",
+        "Diluye 1 gota en una cucharada de aceite vegetal para aplicar en nuca o muñecas; lava tus manos luego."
+      ],
+      "nota_interna_catalogo": "Confirmar especie exacta en etiqueta (Mentha × piperita o Mentha spicata)."
+    },
+    {
+      "slug": "aceite-esencial-limoncillo",
+      "nombre_comercial": "Aceite Esencial de Limoncillo",
+      "presentacion": "5 ml (por confirmar)",
+      "titulo_gancho": "Frescura cítrica de huerta quindiana",
+      "descripcion_corta": "Hojas verdes con chispa de limón para dejar la cocina, la sala y la terraza llenas de vida.",
+      "descripcion_larga": "El aceite esencial de limoncillo encierra el olor luminoso de las hojas recién cortadas en el Eje Cafetero. Con su equilibrio natural entre verde campestre y nota cítrica vibrante, despeja olores cotidianos de la cocina y deja una estela limpia y alegre que se siente genuinamente fresca.",
+      "meta_title": "Aceite Esencial de Limoncillo · Aroma Cítrico Verde | Natuaroma",
+      "meta_description": "Aceite esencial de limoncillo con notas cítricas y verdes del Quindío. Perfecto para difusor en cocina, sala y terraza. Compra directo a Natuaroma.",
+      "bullets_uso": [
+        "Agrega de 3 a 5 gotas en el difusor para renovar el ambiente de cocinas, salas o terrazas.",
+        "Combina 2 gotas de limoncillo con 2 de eucalipto o lavanda para personalizar tu aroma de casa.",
+        "Si toca la piel, diluye siempre en baja proporción (1 gota en abundante aceite vegetal) y haz prueba previa."
+      ],
+      "nota_interna_catalogo": "Falta foto de estudio; confirmar presentación en ml, especie exacta (Cymbopogon citratus) y método."
+    },
+    {
+      "slug": "aceite-oregano",
+      "nombre_comercial": "Aceite de Oliva con Orégano",
+      "presentacion": "250 ml",
+      "titulo_gancho": "El toque herbal que eleva pastas, panes y asados",
+      "descripcion_corta": "Macerado artesanal de orégano natural en aceite de oliva, listo para llevar a la mesa diaria.",
+      "descripcion_larga": "Macerado con paciencia en aceite de oliva para extraer el aroma cálido y especiado del orégano, este aceite culinario transforma platos sencillos en una mesa memorable. Un chorrito en crudo sobre pasta tibia, vegetales al horno, carnes, pescados o pan artesanal basta para despertar todo el sabor de la herbolaria.",
+      "meta_title": "Aceite de Oliva con Orégano 250 ml · Macerado Artesanal | Natuaroma",
+      "meta_description": "Aceite de oliva macerado naturalmente con orégano (250 ml). Ideal para pastas, ensaladas, carnes, pescados y pan artesanal. Herbolaria culinaria Natuaroma.",
+      "bullets_uso": [
+        "Rocía en crudo sobre pastas recién hechas, ensaladas frescas, pizzas o pan tostado justo antes de servir.",
+        "Úsalo como adobo o toque final para carnes, pescados y vegetales salteados o al horno.",
+        "Agita suavemente la botella antes de verter y consérvala cerrada lejos de la luz directa."
+      ],
+      "nota_interna_catalogo": "Confirmar grado del aceite de oliva y si existe aparte un aceite esencial puro de orégano de 5 ml."
+    },
+    {
+      "slug": "ambientador-siete-yerbas",
+      "nombre_comercial": "Ambientador Siete Yerbas",
+      "presentacion": "120 ml",
+      "titulo_gancho": "Siete plantas andinas en un solo rocío",
+      "descripcion_corta": "Nuestra mezcla insignia: cítricos brillantes, hojas verdes y fondo cálido para renovar tu casa al instante.",
+      "descripcion_larga": "Siete Yerbas reúne la memoria aromática del Quindío en un atomizador de 120 ml pensado para todos los días. Eucalipto, naranja, ciprés, limonaria, limoncillo, cúrcuma y benjuí se equilibran en una bruma ligera que transforma salas, dormitorios y ropa de cama sin el rastro pesado de los aerosoles convencionales.",
+      "meta_title": "Ambientador Siete Yerbas 120 ml · Aroma Natural para el Hogar | Natuaroma",
+      "meta_description": "Ambientador natural Siete Yerbas con eucalipto, naranja, ciprés, limonaria, limoncillo, cúrcuma y benjuí. Renueva salas y textiles con aroma de Salento.",
+      "bullets_uso": [
+        "Agita suavemente el frasco antes de cada uso para integrar sus siete notas botánicas.",
+        "Atomiza 2 o 3 veces hacia el centro de la habitación para refrescar el aire al llegar a casa.",
+        "Rocía a 30 cm de distancia sobre cortinas, cobijas o almohadas antes de descansar."
+      ],
+      "nota_interna_catalogo": "Falta declarar base líquida completa y actualizar etiqueta física para retirar claims heredados."
+    },
+    {
+      "slug": "ambientador-brisas-andinas",
+      "nombre_comercial": "Ambientador Brisas Andinas",
+      "presentacion": "Por confirmar",
+      "titulo_gancho": "Mañana clara de cordillera en cada rincón",
+      "descripcion_corta": "Limón, limoncillo, ciprés y un toque cálido de cardamomo para un hogar fresco y sereno.",
+      "descripcion_larga": "Inspirado en el viento limpio que baja por las montañas del Quindío, Brisas Andinas combina la chispa verde del limón, la limonaria y el limoncillo con la quietud del ciprés y un final sutilmente especiado de cardamomo. Un aroma ligero y envolvente para perfumar el día sin saturar.",
+      "meta_title": "Ambientador Brisas Andinas · Frescura de Montaña | Natuaroma",
+      "meta_description": "Ambientador botánico Brisas Andinas con ciprés, limoncillo, limonaria, limón y cardamomo. Aroma fresco y especiado para salas y dormitorios.",
+      "bullets_uso": [
+        "Agita suavemente el envase antes de atomizar para homogeneizar sus esencias.",
+        "Aplica 2 o 3 rocíos en el centro de la sala, el estudio o el dormitorio según la intensidad que prefieras.",
+        "Rocía a distancia moderada sobre cortinas o textiles del hogar, evitando muebles barnizados."
+      ],
+      "nota_interna_catalogo": "Falta foto de estudio; confirmar volumen en ml y vehículo/base líquida."
+    },
+    {
+      "slug": "aromatica-limoncillo",
+      "nombre_comercial": "Aromática Orgánica de Limoncillo",
+      "presentacion": "400 g",
+      "titulo_gancho": "La sobremesa del Quindío lista en un minuto",
+      "descripcion_corta": "Panela orgánica y aceite esencial de limoncillo para disfrutar caliente en la tarde o bien fría con hielo.",
+      "descripcion_larga": "Dos ingredientes reales y nada más: panela orgánica y el perfume limpio del aceite esencial de limoncillo. En segundos disuelves una cucharada en agua caliente para cerrar una tarde fría, o en agua bien helada con unas gotas de limón cuando el sol aprieta. Sabe a campo, a casa y a pausa sin prisas.",
+      "meta_title": "Aromática Orgánica de Limoncillo 400 g · Con Panela | Natuaroma",
+      "meta_description": "Aromática orgánica de limoncillo con panela orgánica (400 g). Lista en minutos para tomar caliente o fría con hielo. Sabor natural del Quindío.",
+      "bullets_uso": [
+        "Disuelve una cucharada en una taza de agua caliente o fría y ajusta la intensidad a tu gusto.",
+        "Mezcla bien hasta integrar por completo la panela orgánica y disfruta su aroma cítrico al instante.",
+        "Pruébala con hielo y rodaja de limón en días cálidos, o tibia al terminar la jornada."
+      ],
+      "nota_interna_catalogo": "Ingredientes y peso neto (400 g) verificados en etiqueta física."
+    },
+    {
+      "slug": "brillador-multiusos",
+      "nombre_comercial": "Brillador Multiusos",
+      "presentacion": "120 ml",
+      "titulo_gancho": "Brillo limpio y aroma cítrico sin vapores pesados",
+      "descripcion_corta": "Extractos cítricos para devolverle nitidez a gafas, pantallas, vidrios, cuero y accesorios cotidianos.",
+      "descripcion_larga": "Limpiar tus objetos de todos los días no tiene por qué oler a químicos fuertes. Nuestro brillador multiusos aprovecha el poder fresco de los extractos cítricos para dejar vidrios, gafas, pantallas, metales, calzado y cuero impecables, con un acabado pulcro y un aroma ligero y limpio tras cada pasada.",
+      "meta_title": "Brillador Multiusos Cítrico 120 ml · Hogar y Accesorios | Natuaroma",
+      "meta_description": "Brillador multiusos con extractos cítricos (120 ml) para gafas, pantallas, vidrios, cuero y metales. Limpieza práctica y aroma fresco sin vapores pesados.",
+      "bullets_uso": [
+        "Atomiza una pequeña cantidad sobre un paño de microfibra (nunca directo sobre pantallas electrónicas).",
+        "Frota con movimientos suaves y circulares para retirar huellas, polvo y marcas cotidianas.",
+        "Repasa con el lado seco del paño para resaltar el brillo; prueba primero en materiales delicados."
+      ],
+      "nota_interna_catalogo": "Confirmar lista completa de ingredientes entre catálogo anterior (naranja, lima, limón, toronja) y etiqueta actual."
+    },
+    {
+      "slug": "ciclobacter",
+      "nombre_comercial": "Ciclobacter",
+      "presentacion": "20 ml",
+      "titulo_gancho": "Limonaria concentrada en gotero práctico",
+      "descripcion_corta": "Perfil cítrico, verde e intenso de Cymbopogon citratus para rituales aromáticos de frescura limpia.",
+      "descripcion_larga": "Formulado con aceite de limonaria (Cymbopogon citratus) en un práctico gotero de 20 ml, este concentrado botánico destaca por su carácter herbal nítido y penetrante. Ideal para quienes buscan una nota verde limpia y definida en su difusor o piedra aromática durante el día.",
+      "meta_title": "Ciclobacter 20 ml · Concentrado Botánico de Limonaria | Natuaroma",
+      "meta_description": "Concentrado botánico de limonaria (Cymbopogon citratus) en gotero de 20 ml. Perfil aromático cítrico y verde intenso para difusión ambiental.",
+      "bullets_uso": [
+        "Añade de 2 a 4 gotas en tu difusor con agua para llenar el ambiente de frescura herbal limpia.",
+        "Aplica 1 gota en una piedra difusora o pañuelo de tela para acompañar tu espacio de trabajo.",
+        "Para uso externo sobre la piel, diluye siempre en abundante aceite vegetal portador y realiza prueba previa."
+      ],
+      "nota_interna_catalogo": "ALERTA REGULATORIA: confirmar vehículo del 97 % restante, clasificación INVIMA y pertinencia comercial del nombre 'Ciclobacter' antes de publicar."
+    },
+    {
+      "slug": "shampoo-romero",
+      "nombre_comercial": "Shampoo de Romero",
+      "presentacion": "280 ml",
+      "titulo_gancho": "Espuma botánica y frescura de romero en tu ducha",
+      "descripcion_corta": "Limpieza suave de uso diario con aroma herbal a romero y un toque cítrico que deja el cabello ligero.",
+      "descripcion_larga": "Convierte el lavado diario en una pausa que huele a huerta fresca. Su espuma delicada limpia el cabello y el cuero cabelludo sin sensación pesada, envolviendo la ducha con notas herbales de romero y matices frescos que dejan una sensación limpia, suelta y natural al terminar.",
+      "meta_title": "Shampoo de Romero 280 ml · Limpieza Botánica Diaria | Natuaroma",
+      "meta_description": "Shampoo de romero de uso diario (280 ml) con espuma suave y aroma herbal limpio. Inspiración botánica del Quindío para tu ducha cotidiana.",
+      "bullets_uso": [
+        "Aplica una porción moderada sobre el cabello bien húmedo desde la raíz hasta las puntas.",
+        "Masajea suavemente el cuero cabelludo con las yemas de los dedos durante un minuto disfrutando su aroma.",
+        "Enjuaga con abundante agua y repite si buscas una sensación de frescura más intensa."
+      ],
+      "nota_interna_catalogo": "Confirmar fórmula INCI definitiva frente a la discrepancia entre catálogo anterior y etiqueta actual (y retirar promesas capilares prohibidas de la etiqueta física)."
+    },
+    {
+      "slug": "crema-miorrelajante",
+      "nombre_comercial": "Crema Miorrelajante",
+      "presentacion": "280 ml",
+      "titulo_gancho": "Masaje cálido con botánica quindiana al cerrar el día",
+      "descripcion_corta": "Textura rica con cera de abejas, eucalipto y ciprés que se desliza suave y deja la piel confortable.",
+      "descripcion_larga": "Pensada para los masajes pausados al llegar a casa, esta crema corporal reúne cera de abejas, aceites vegetales y notas aromáticas de eucalipto, pronto alivio y ciprés. Se entibia fácil entre las palmas, corre con suavidad sobre la piel y deja una sensación cálida, hidratada y herbal que acompaña perfecto el descanso nocturno.",
+      "meta_title": "Crema Miorrelajante 280 ml · Masaje Corporal Botánico | Natuaroma",
+      "meta_description": "Crema corporal de textura cálida con cera de abejas, eucalipto, pronto alivio y ciprés (280 ml). Ideal para masajes relajantes al final del día.",
+      "bullets_uso": [
+        "Toma una cantidad moderada y entíbiala brevemente entre las palmas antes de aplicar.",
+        "Masajea en movimientos lentos y circulares sobre espalda, piernas u hombros al cerrar la jornada.",
+        "Lava tus manos al terminar y evita el contacto con ojos, mucosas o piel irritada."
+      ],
+      "nota_interna_catalogo": "Confirmar lista INCI completa, ortografía de etiqueta ('MIORELAJANTE') y revisión de nombre comercial frente a INVIMA."
+    },
+    {
+      "slug": "spray-miorrelajante",
+      "nombre_comercial": "Spray Miorrelajante",
+      "presentacion": "Por confirmar",
+      "titulo_gancho": "Bruma herbal ligera para masajes sin residuo pesado",
+      "descripcion_corta": "Formato en atomizador de absorción rápida que lleva el aroma herbal de Natuaroma a tu rutina activa.",
+      "descripcion_larga": "Cuando prefieres una textura ligera que se aplique en segundos, este spray corporal envuelve la piel en una bruma fresca y boscosa sin dejar sensación grasosa. Práctico para tener en la maleta, en la mesa de noche o después de un día de mucho movimiento.",
+      "meta_title": "Spray Miorrelajante Corporal · Bruma Herbal Ligera | Natuaroma",
+      "meta_description": "Bruma corporal herbal en atomizador de rápida absorción para masajes suaves y pausas después de un día activo. Herbolaria quindiana Natuaroma.",
+      "bullets_uso": [
+        "Agita suavemente el atomizador antes de cada aplicación.",
+        "Rocía a una distancia de 15 a 20 cm sobre la piel limpia y seca.",
+        "Distribuye con un masaje suave hasta absorber por completo y lava tus manos al finalizar."
+      ],
+      "nota_interna_catalogo": "Falta foto de estudio; confirmar fórmula exacta, presentación en ml y nombre comercial ante INVIMA."
+    },
+    {
+      "slug": "sales-marinas-exfoliantes",
+      "nombre_comercial": "Sales Marinas Exfoliantes",
+      "presentacion": "Por confirmar",
+      "titulo_gancho": "Piel renovada y ducha con olor a spa en casa",
+      "descripcion_corta": "Cristales de sal marina que pulen suavemente la piel húmeda y dejan un aroma limpio y delicado.",
+      "descripcion_larga": "Dos veces por semana bastan para convertir una ducha corriente en un ritual de cuidado corporal. Al masajearlas sobre la piel húmeda, las sales marinas retiran con delicadeza las impurezas superficiales y dejan una textura suave, fresca y ligeramente perfumada con notas botánicas.",
+      "meta_title": "Sales Marinas Exfoliantes · Ritual Corporal de Ducha | Natuaroma",
+      "meta_description": "Sales marinas exfoliantes para el cuerpo que suavizan y renuevan la piel durante la ducha con notas aromáticas sutiles. Cuidado natural Natuaroma.",
+      "bullets_uso": [
+        "Con la piel húmeda en la ducha, toma una porción moderada de sales en la palma de la mano.",
+        "Masajea suavemente en círculos sobre brazos, piernas y cuerpo, evitando el rostro y zonas sensibles.",
+        "Enjuaga con abundante agua tibia y repítelo de dos a tres veces por semana."
+      ],
+      "nota_interna_catalogo": "Falta foto de estudio; confirmar peso neto, origen de la sal y variedades aromáticas activas."
+    }
+  ],
+  "tu_7_plantas_tu_casa": {
+    "titulo_seccion": "Tus 7 plantas, tu casa",
+    "subtitulo_seccion": "Siete aromas reales destilados del campo a tus espacios cotidianos. Elige la planta que mejor acompaña tu momento.",
+    "nota_implementacion": "Se entregan las 7 plantas protagonistas del catálogo/hero (7 aceites esenciales) y, adicionalmente, el bloque con las 7 plantas exactas del Ambientador Siete Yerbas para cubrir ambos usos posibles en el componente.",
+    "slides_7_plantas": [
+      {
+        "orden": 1,
+        "planta": "Eucalipto",
+        "slug_producto": "aceite-esencial-eucalipto",
+        "etiqueta_breve": "Ducha y aire limpio",
+        "titulo_en_imagen": "Abre la ventana a la montaña",
+        "subtitulo_hook": "Dos gotas de eucalipto en el vapor y el aire de casa vuelve a sentirse liviano.",
+        "cta": "Ver Eucalipto",
+        "alt_imagen_seo": "Rama fresca de eucalipto y aceite esencial Natuaroma para difusión y ducha aromática"
+      },
+      {
+        "orden": 2,
+        "planta": "Lavanda",
+        "slug_producto": "aceite-esencial-lavanda",
+        "etiqueta_breve": "Cierre de la noche",
+        "titulo_en_imagen": "Baja el volumen del día",
+        "subtitulo_hook": "Lavanda floral y suave: el ritual de tres gotas antes de apagar la luz.",
+        "cta": "Ver Lavanda",
+        "alt_imagen_seo": "Espigas de lavanda y aceite esencial Natuaroma para ritual nocturno en el dormitorio"
+      },
+      {
+        "orden": 3,
+        "planta": "Naranja",
+        "slug_producto": "aceite-esencial-naranja",
+        "etiqueta_breve": "Mañanas luminosas",
+        "titulo_en_imagen": "Enciende la calidez de tu sala",
+        "subtitulo_hook": "Cítrica, jugosa y cercana: la bienvenida que alegra cualquier rincón sin empalagar.",
+        "cta": "Ver Naranja",
+        "alt_imagen_seo": "Cítricos frescos y aceite esencial de naranja Natuaroma para ambientar el hogar"
+      },
+      {
+        "orden": 4,
+        "planta": "Romero",
+        "slug_producto": "aceite-esencial-romero",
+        "etiqueta_breve": "Estudio y enfoque",
+        "titulo_en_imagen": "Mente despejada en el escritorio",
+        "subtitulo_hook": "Aroma herbal y vivo de romero para acompañar horas de lectura y trabajo sin prisa.",
+        "cta": "Ver Romero",
+        "alt_imagen_seo": "Ramas frescas de romero y aceite esencial Natuaroma para espacio de estudio"
+      },
+      {
+        "orden": 5,
+        "planta": "Ciprés",
+        "slug_producto": "aceite-esencial-cipres",
+        "etiqueta_breve": "Tardes de lluvia",
+        "titulo_en_imagen": "Quietud de bosque andino",
+        "subtitulo_hook": "Madera serena y hojas verdes de Salento para cuando buscas silencio y arraigo.",
+        "cta": "Ver Ciprés",
+        "alt_imagen_seo": "Follaje verde de ciprés andino y aceite esencial Natuaroma de perfil amaderado"
+      },
+      {
+        "orden": 6,
+        "planta": "Menta piperita",
+        "slug_producto": "aceite-esencial-menta",
+        "etiqueta_breve": "Pausa de media tarde",
+        "titulo_en_imagen": "Un golpe de aire frío y nítido",
+        "subtitulo_hook": "El reinicio refrescante cuando las horas frente a la pantalla piden un respiro.",
+        "cta": "Ver Menta",
+        "alt_imagen_seo": "Hojas frescas de menta piperita y aceite esencial Natuaroma para refrescar ambientes"
+      },
+      {
+        "orden": 7,
+        "planta": "Limoncillo",
+        "slug_producto": "aromatica-limoncillo",
+        "etiqueta_breve": "Cocina y sobremesa",
+        "titulo_en_imagen": "El perfume vivo del Eje Cafetero",
+        "subtitulo_hook": "Hojas cítricas recién cortadas que iluminan tu cocina y tu taza de la tarde.",
+        "cta": "Descubrir Limoncillo",
+        "alt_imagen_seo": "Hojas verdes de limoncillo y herbolaria quindiana Natuaroma"
+      }
+    ],
+    "alternativa_siete_yerbas_formula": {
+      "producto_relacionado": "ambientador-siete-yerbas",
+      "nota": "Usar este bloque si la galería visual 'Tus 7 plantas, tu casa' ilustra específicamente las 7 plantas del Ambientador Siete Yerbas.",
+      "plantas": [
+        {
+          "planta": "Eucalipto",
+          "titulo_en_imagen": "Aire despejado al primer rocío",
+          "subtitulo_hook": "La salida verde y limpia que abre el ambiente en segundos."
+        },
+        {
+          "planta": "Naranja",
+          "titulo_en_imagen": "Calidez cítrica de bienvenida",
+          "subtitulo_hook": "Un destello jugoso y amable que hace sentir la sala viva."
+        },
+        {
+          "planta": "Ciprés",
+          "titulo_en_imagen": "Quietud de bosque en Salento",
+          "subtitulo_hook": "La nota amaderada y serena que le da cuerpo al aroma."
+        },
+        {
+          "planta": "Limonaria",
+          "titulo_en_imagen": "Frescura herbal recién cortada",
+          "subtitulo_hook": "Verde, chispeante y ligera para renovar cuartos cerrados."
+        },
+        {
+          "planta": "Limoncillo",
+          "titulo_en_imagen": "El sello luminoso del Quindío",
+          "subtitulo_hook": "Un matiz cítrico campestre que recuerda las tardes en casa."
+        },
+        {
+          "planta": "Cúrcuma",
+          "titulo_en_imagen": "Tierra cálida y raíz especiada",
+          "subtitulo_hook": "El toque terroso y suave que redondea la mezcla sin invadir."
+        },
+        {
+          "planta": "Benjuí",
+          "titulo_en_imagen": "Resina suave que abraza el final",
+          "subtitulo_hook": "El fondo cálido y balsámico que prolonga el aroma en tus textiles."
+        }
+      ]
+    }
+  },
+  "alternativas_cinta": {
+    "formato_base": "Hecho en Colombia · Inspiración botánica · [reemplazo]",
+    "reemplaza_a": "Compra con claridad",
+    "opciones": [
+      {
+        "id": "opcion-1",
+        "reemplazo": "Destilado en Salento desde 1991",
+        "cinta_completa": "Hecho en Colombia · Inspiración botánica · Destilado en Salento desde 1991",
+        "por_que_funciona": "Combina origen concreto, método real y 35 años de trayectoria en cinco palabras; genera confianza inmediata sin sonar genérico.",
+        "recomendada": true
+      },
+      {
+        "id": "opcion-2",
+        "reemplazo": "Del campo quindiano a tu casa",
+        "cinta_completa": "Hecho en Colombia · Inspiración botánica · Del campo quindiano a tu casa",
+        "por_que_funciona": "Cálida, cercana y visual; conecta el origen campesino de Finca San Pedro con el destino cotidiano del comprador.",
+        "recomendada": false
+      },
+      {
+        "id": "opcion-3",
+        "reemplazo": "Destilación por arrastre de vapor",
+        "cinta_completa": "Hecho en Colombia · Inspiración botánica · Destilación por arrastre de vapor",
+        "por_que_funciona": "Eleva el valor percibido con rigor técnico verificable (diferenciador real frente a fragancias sintéticas).",
+        "recomendada": false
+      },
+      {
+        "id": "opcion-4",
+        "reemplazo": "Más de 30 años de herbolaria",
+        "cinta_completa": "Hecho en Colombia · Inspiración botánica · Más de 30 años de herbolaria",
+        "por_que_funciona": "Respalda la compra en línea con historia y oficio comprobable (fundación 1991).",
+        "recomendada": false
+      },
+      {
+        "id": "opcion-5",
+        "reemplazo": "Pura planta, cero atajos",
+        "cinta_completa": "Hecho en Colombia · Inspiración botánica · Pura planta, cero atajos",
+        "por_que_funciona": "Toma la voz auténtica de Jhon en 'Quiénes somos' y la vuelve una promesa corta, memorable y directa.",
+        "recomendada": false
+      }
+    ]
+  },
+  "microcopys_tienda": {
+    "explora_tu_manera_4_espacios": {
+      "eyebrow": "Explora a tu manera",
+      "titulo": "Cada espacio tiene su aroma",
+      "subtitulo": "Dinos dónde quieres cambiar el ambiente y te mostramos las plantas que mejor lo acompañan.",
+      "cards_4_espacios": [
+        {
+          "id": "dormitorio-descanso",
+          "espacio": "Dormitorio y noche",
+          "titulo_card": "Para cerrar el día sin afán",
+          "hook_en_card": "Aromas suaves para la mesa de noche, las sábanas y el último capítulo antes de dormir.",
+          "aromas_sugeridos": ["Lavanda", "Siete Yerbas", "Crema Miorrelajante"],
+          "slugs_relacionados": ["aceite-esencial-lavanda", "ambientador-siete-yerbas", "crema-miorrelajante"],
+          "cta": "Ver aromas de noche"
+        },
+        {
+          "id": "estudio-enfoque",
+          "espacio": "Estudio y trabajo",
+          "titulo_card": "Para despejar la mente en el escritorio",
+          "hook_en_card": "Notas herbales y frescas que renuevan el aire en mañanas largas o tardes de pantalla.",
+          "aromas_sugeridos": ["Romero", "Menta", "Eucalipto", "Naranja"],
+          "slugs_relacionados": ["aceite-esencial-romero", "aceite-esencial-menta", "aceite-esencial-eucalipto", "aceite-esencial-naranja"],
+          "cta": "Ver aromas de enfoque"
+        },
+        {
+          "id": "bano-ducha",
+          "espacio": "Baño y ducha",
+          "titulo_card": "Para convertir la ducha en pausa",
+          "hook_en_card": "Vapor verde de eucalipto, espuma botánica de romero y sales marinas para el cuerpo.",
+          "aromas_sugeridos": ["Eucalipto", "Shampoo de Romero", "Sales Marinas"],
+          "slugs_relacionados": ["aceite-esencial-eucalipto", "shampoo-romero", "sales-marinas-exfoliantes"],
+          "cta": "Ver cuidado diario"
+        },
+        {
+          "id": "sala-cocina",
+          "espacio": "Sala, cocina y mesa",
+          "titulo_card": "Para que tu casa huela a bienvenida",
+          "hook_en_card": "Brumas de montaña, limoncillo para la sobremesa, orégano para cocinar y brillo cítrico.",
+          "aromas_sugeridos": ["Ambientador Siete Yerbas", "Aromática de Limoncillo", "Aceite de Oliva con Orégano", "Brillador Multiusos"],
+          "slugs_relacionados": ["ambientador-siete-yerbas", "aromatica-limoncillo", "aceite-oregano", "brillador-multiusos"],
+          "cta": "Ver hogar y mesa"
+        }
+      ],
+      "alternativa_si_son_4_categorias": [
+        {
+          "categoria": "Aceites esenciales",
+          "hook_card": "Plantas destiladas al vapor en frascos de 5 ml para tu difusor y tus pausas."
+        },
+        {
+          "categoria": "Aromas para el hogar",
+          "hook_card": "Brumas botánicas que cambian el aire de salas, cuartos y textiles en dos rocíos."
+        },
+        {
+          "categoria": "Cuidado personal",
+          "hook_card": "Shampoo herbal, masajes cálidos y sales de ducha con sello del Quindío."
+        },
+        {
+          "categoria": "Aromáticas y mesa",
+          "hook_card": "Limoncillo con panela orgánica y aceite de oliva con orégano para disfrutar sin prisa."
+        }
+      ]
+    },
+    "banner_y_hero": {
+      "barra_superior_anuncio": "Herbolaria destilada en Salento, Quindío · Envíos a toda Colombia",
+      "hero_eyebrow": "Salento, Quindío · Desde 1991",
+      "hero_titulo": "El aroma del campo, adentro de tu casa.",
+      "hero_subtitulo": "Aceites esenciales destilados por arrastre de vapor, brumas botánicas y cuidado cotidiano hechos en el Quindío sin atajos.",
+      "hero_cta_primario": "Explorar la tienda",
+      "hero_cta_secundario": "Conoce nuestra finca",
+      "puente_balaria_titulo": "Un aroma en casa. Una pausa para ti.",
+      "puente_balaria_texto": "Con tu compra accedes a Balaria: respiraciones guiadas, rituales con tus aromas y hábitos sencillos para bajar el ritmo.",
+      "puente_balaria_cta": "Descubrir Balaria",
+      "puente_nubaria_titulo": "Y cuando quieras habitar la montaña.",
+      "puente_nubaria_texto": "NUBARIA at PANABI es la experiencia sensorial que estamos imaginando en el corazón verde del Quindío.",
+      "puente_nubaria_cta": "Conocer NUBARIA"
+    },
+    "bolsa": {
+      "titulo": "Tu bolsa",
+      "contador_singular": "1 producto elegido",
+      "contador_plural": "{n} productos elegidos",
+      "confirmacion_agregado": "Añadido a tu bolsa",
+      "label_cantidad": "Cantidad",
+      "aria_disminuir": "Quitar una unidad",
+      "aria_aumentar": "Sumar una unidad",
+      "aria_eliminar": "Quitar producto de la bolsa",
+      "etiqueta_subtotal": "Subtotal",
+      "etiqueta_envio": "Envío",
+      "valor_envio_pendiente": "Se calcula al elegir tu departamento",
+      "cta_finalizar": "Continuar al envío",
+      "cta_seguir": "Seguir explorando aromas",
+      "nota_confianza": "Empacado con cuidado desde el Quindío · Pago protegido con Mercado Pago"
+    },
+    "checkout": {
+      "migas": "Bolsa / Envío / Pago",
+      "titulo": "Ya casi llega a tu puerta.",
+      "subtitulo": "Completa tus datos de entrega. Verás el valor exacto del envío y el total final antes de pasar a Mercado Pago.",
+      "volver_tienda": "Volver a la tienda",
+      "bloque_contacto_titulo": "Tus datos de contacto",
+      "bloque_contacto_ayuda": "Aquí te enviaremos la confirmación de tu pedido y el seguimiento del despacho.",
+      "bloque_envio_titulo": "Dónde lo recibes",
+      "placeholder_departamento": "Elige tu departamento",
+      "resumen_titulo": "Resumen de tu pedido",
+      "resumen_envio_pendiente": "Elige tu departamento para calcularlo",
+      "resumen_total_pendiente": "Se confirma con el envío",
+      "consentimiento_datos": "Autorizo el tratamiento de mis datos personales para gestionar y entregar este pedido, conforme a la Ley 1581 de 2012, y acepto la política de datos, los términos de compra y las condiciones de envíos y devoluciones.",
+      "cta_sin_departamento": "Elige tu departamento para ver el total",
+      "cta_listo_para_pagar": "Ir a pagar con Mercado Pago",
+      "nota_redireccion": "Serás llevado de forma segura a Mercado Pago para completar tu pago.",
+      "garantias_confianza": [
+        "Destilado y envasado en el Quindío",
+        "Empaque protegido para cuidar cada frasco",
+        "Total claro con envío antes de pagar",
+        "Pago respaldado por Mercado Pago"
+      ],
+      "error_pago": "No pudimos iniciar el pago en este momento. Tus datos siguen aquí; intenta de nuevo en unos segundos o escríbenos si el problema persiste."
+    },
+    "estados_vacios": {
+      "bolsa_vacia": {
+        "titulo": "Tu bolsa está esperando su primer aroma",
+        "descripcion": "Explora nuestros aceites esenciales, brumas para el hogar y aromáticas del Quindío para empezar.",
+        "cta": "Ver la colección"
+      },
+      "busqueda_sin_resultados": {
+        "titulo": "No encontramos «{consulta}» por aquí",
+        "descripcion": "Prueba buscando por planta o uso —como eucalipto, lavanda, romero o limoncillo— o recorre todo el catálogo.",
+        "cta": "Ver todos los productos"
+      },
+      "categoria_vacia": {
+        "titulo": "Estamos preparando nuevas referencias en esta categoría",
+        "descripcion": "Mientras tanto, descubre nuestros aceites esenciales destilados al vapor y aromas para el hogar disponibles hoy.",
+        "cta": "Explorar toda la tienda"
+      },
+      "producto_sin_disponibilidad_confirmada": {
+        "etiqueta_estado": "Disponibilidad por confirmar",
+        "descripcion": "Estamos actualizando el lote y el precio de esta referencia desde la finca. Puedes consultar sus notas y forma de uso o explorar otros aromas listos para envío.",
+        "cta_secundario": "Ver productos disponibles"
+      },
+      "error_carga_temporal": {
+        "titulo": "Nos tomamos una pausa involuntaria",
+        "descripcion": "No logramos cargar el catálogo en este instante. Recarga la página en unos segundos para continuar.",
+        "cta": "Intentar de nuevo"
+      }
+    }
+  }
+}

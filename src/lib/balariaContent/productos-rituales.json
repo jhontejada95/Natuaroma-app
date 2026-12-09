@@ -1,0 +1,811 @@
+{
+    "version":  "2026-12-07",
+    "marca":  "Natuaroma",
+    "app":  "Balaria",
+    "origen":  "Salento, Quindío, Colombia",
+    "idioma":  "es-CO",
+    "productos":  [
+                      {
+                          "slug":  "aceite-esencial-eucalipto",
+                          "nombre":  "Aceite Esencial de Eucalipto",
+                          "categoria":  "Aceites esenciales",
+                          "presentacion":  "5 ml",
+                          "tipo":  "uso externo",
+                          "origen":  "Salento, Quindío",
+                          "frase_gancho":  "Aire verde y despejado desde las montañas del Quindío.",
+                          "notas_aromaticas":  [
+                                                   "Salida verde y alcanforada",
+                                                   "Corazón fresco y herbal",
+                                                   "Fondo limpio de madera clara"
+                                               ],
+                          "usos_cotidianos":  [
+                                                  {
+                                                      "titulo":  "Difusor para renovar el ambiente",
+                                                      "pasos":  [
+                                                                    "Llena el depósito de tu difusor con agua limpia siguiendo la medida del equipo.",
+                                                                    "Añade de 3 a 5 gotas de Aceite Esencial de Eucalipto.",
+                                                                    "Enciéndelo durante 20 a 30 minutos en tu estudio o sala con buena ventilación."
+                                                                ]
+                                                  },
+                                                  {
+                                                      "titulo":  "Vapor aromático en la ducha",
+                                                      "pasos":  [
+                                                                    "Abre el agua tibia para que el baño acumule vapor suave.",
+                                                                    "Coloca 2 gotas en una esquina del piso de la ducha, lejos del chorro directo y sin pisar el aceite sin diluir.",
+                                                                    "Respira el aire fresco y mentolado con calma mientras te duchas."
+                                                                ]
+                                                  },
+                                                  {
+                                                      "titulo":  "Aplicación diluida sobre la piel",
+                                                      "pasos":  [
+                                                                    "Mezcla siempre 1 gota de aceite esencial en una cucharada de aceite vegetal portador.",
+                                                                    "Haz primero una comprobación en una zona pequeña del antebrazo y espera unos minutos.",
+                                                                    "Aplica con suavidad en muñecas o nuca, manteniendo el producto lejos de los ojos y mucosas."
+                                                                ]
+                                                  }
+                                              ],
+                          "precauciones":  "Uso externo únicamente. No ingerir. Diluir siempre en un aceite vegetal portador antes de cualquier contacto con la piel y realizar una comprobación previa en una zona reducida. Mantener fuera del alcance de niños y mascotas. Evitar el contacto con ojos y mucosas.",
+                          "rituales":  [
+                                           {
+                                               "slug":  "manana-despejada-eucalipto",
+                                               "titulo":  "Pausa de aire fresco para empezar el día",
+                                               "momento":  "mañana",
+                                               "duracion_minutos":  4,
+                                               "duracion_texto":  "4 min",
+                                               "resumen":  "Combina el aroma verde del eucalipto en el difusor con una respiración pausada antes de abrir pantallas.",
+                                               "experiencia_relacionada":  "respiracion-4-4-6",
+                                               "pasos":  [
+                                                             "Abre una ventana unos centímetros para renovar el aire de la habitación.",
+                                                             "Agrega 3 gotas de Aceite Esencial de Eucalipto en tu difusor con agua.",
+                                                             "Siéntate con la espalda cómoda e inicia 2 minutos de respiración 4 · 4 · 6.",
+                                                             "Al terminar, quédate unos segundos notando la frescura del espacio antes de retomar tus actividades."
+                                                         ]
+                                           },
+                                           {
+                                               "slug":  "ducha-vapor-bosque-eucalipto",
+                                               "titulo":  "Ducha aromática de media jornada",
+                                               "momento":  "cualquier momento",
+                                               "duracion_minutos":  6,
+                                               "duracion_texto":  "6 min",
+                                               "resumen":  "Convierte una ducha cotidiana en un descanso sensorial con notas verdes y alcanforadas.",
+                                               "experiencia_relacionada":  "soltar-hombros",
+                                               "pasos":  [
+                                                             "Deja correr agua tibia hasta sentir un vapor ligero en el baño.",
+                                                             "Coloca 2 gotas de Aceite Esencial de Eucalipto en una esquina apartada del piso de la ducha.",
+                                                             "Mientras cae el agua sobre los hombros, suelta el cuello con movimientos lentos y cómodos.",
+                                                             "Seca la piel sin prisa y ventila el baño al salir."
+                                                         ]
+                                           }
+                                       ],
+                          "combinaciones":  [
+                                                {
+                                                    "producto_slug":  "aceite-esencial-lavanda",
+                                                    "producto_nombre":  "Aceite Esencial de Lavanda",
+                                                    "titulo":  "Transición de tarde a noche",
+                                                    "momento":  "tarde",
+                                                    "descripcion":  "Equilibra la frescura limpia del eucalipto con la suavidad floral de la lavanda al cerrar la jornada laboral.",
+                                                    "pasos":  [
+                                                                  "Agrega 2 gotas de Eucalipto y 3 gotas de Lavanda en tu difusor con agua.",
+                                                                  "Enciéndelo 20 minutos en la sala mientras guardas tus pendientes del día."
+                                                              ]
+                                                },
+                                                {
+                                                    "producto_slug":  "aceite-esencial-romero",
+                                                    "producto_nombre":  "Aceite Esencial de Romero",
+                                                    "titulo":  "Espacio despejado de estudio",
+                                                    "momento":  "mañana",
+                                                    "descripcion":  "Dos perfiles herbales y limpios para ambientar escritorios y bloques de lectura concentrada.",
+                                                    "pasos":  [
+                                                                  "Coloca 2 gotas de Eucalipto y 2 gotas de Romero en el difusor con agua.",
+                                                                  "Mantén la habitación aireada y disfruta el aroma durante un bloque de trabajo."
+                                                              ]
+                                                }
+                                            ],
+                          "recetas_e_ideas_enlazadas":  [
+                                                            {
+                                                                "novedad_slug":  "ambientar-cada-rincon-siete-yerbas",
+                                                                "titulo":  "Cómo renovar el aire de casa con Siete Yerbas y notas verdes"
+                                                            },
+                                                            {
+                                                                "novedad_slug":  "treinta-anos-herbolaria-salento-natuaroma",
+                                                                "titulo":  "Más de treinta años de herbolaria en las montañas de Salento"
+                                                            }
+                                                        ]
+                      },
+                      {
+                          "slug":  "aceite-esencial-lavanda",
+                          "nombre":  "Aceite Esencial de Lavanda",
+                          "categoria":  "Aceites esenciales",
+                          "presentacion":  "5 ml",
+                          "tipo":  "uso externo",
+                          "origen":  "Salento, Quindío",
+                          "frase_gancho":  "Serenidad floral para cerrar el día sin prisa.",
+                          "notas_aromaticas":  [
+                                                   "Salida floral ligera y fresca",
+                                                   "Corazón herbal dulce",
+                                                   "Fondo cálido y balsámico"
+                                               ],
+                          "usos_cotidianos":  [
+                                                  {
+                                                      "titulo":  "Difusor antes de descansar",
+                                                      "pasos":  [
+                                                                    "Prepara tu difusor con agua limpia unos 30 minutos antes de acostarte.",
+                                                                    "Agrega de 3 a 5 gotas de Aceite Esencial de Lavanda.",
+                                                                    "Apaga el difusor al entrar en la cama para que quede una estela floral suave en la habitación."
+                                                                ]
+                                                  },
+                                                  {
+                                                      "titulo":  "Bruma ligera para sábanas y cortinas",
+                                                      "pasos":  [
+                                                                    "Mezcla 2 gotas de Aceite Esencial de Lavanda en un atomizador pequeño con agua.",
+                                                                    "Agita bien el frasco antes de cada pulverización.",
+                                                                    "Rocía a distancia moderada sobre cortinas o ropa de cama sin empapar las telas."
+                                                                ]
+                                                  },
+                                                  {
+                                                      "titulo":  "Masaje aromático diluido en muñecas o cuello",
+                                                      "pasos":  [
+                                                                    "Diluye 1 gota de lavanda en una cucharada de aceite vegetal portador.",
+                                                                    "Realiza una comprobación previa en una pequeña zona de la piel.",
+                                                                    "Aplica con movimientos pausados en muñecas o cuello, evitando ojos y zonas sensibles."
+                                                                ]
+                                                  }
+                                              ],
+                          "precauciones":  "Uso externo únicamente. No ingerir. Diluir siempre en un aceite vegetal portador antes de aplicar sobre la piel y realizar una comprobación previa en una zona reducida. Mantener fuera del alcance de niños y mascotas. Evitar el contacto con ojos y zonas sensibles.",
+                          "rituales":  [
+                                           {
+                                               "slug":  "cierre-tranquilo-lavanda",
+                                               "titulo":  "Cierre tranquilo con difusor",
+                                               "momento":  "noche",
+                                               "duracion_minutos":  5,
+                                               "duracion_texto":  "5 min",
+                                               "resumen":  "Baja la intensidad de la luz, perfuma suavemente el dormitorio y acompaña el final del día con una pausa guiada.",
+                                               "experiencia_relacionada":  "cierre-tranquilo",
+                                               "pasos":  [
+                                                             "Baja la luz principal de la habitación y deja solo una lámpara cálida.",
+                                                             "Coloca de 3 a 4 gotas de Aceite Esencial de Lavanda en el difusor con agua.",
+                                                             "Escucha el audio guiado Cierre tranquilo durante 2:30 min.",
+                                                             "Apaga el difusor y acomoda tu espacio para descansar."
+                                                         ]
+                                           },
+                                           {
+                                               "slug":  "bruma-nocturna-textiles-lavanda",
+                                               "titulo":  "Bruma nocturna para textiles y lectura",
+                                               "momento":  "noche",
+                                               "duracion_minutos":  3,
+                                               "duracion_texto":  "3 min",
+                                               "resumen":  "Prepara sábanas, cobijas y cortinas con un gesto breve antes de leer o desconectarte de las pantallas.",
+                                               "experiencia_relacionada":  "aromas-espacio",
+                                               "pasos":  [
+                                                             "Mezcla 2 gotas de Aceite Esencial de Lavanda con agua en un atomizador limpio y agita bien.",
+                                                             "Rocía a unos 30 cm sobre cortinas o sobre la parte exterior de la cobija.",
+                                                             "Deja reposar un minuto, apaga notificaciones y regálate unos minutos de lectura tranquila."
+                                                         ]
+                                           }
+                                       ],
+                          "combinaciones":  [
+                                                {
+                                                    "producto_slug":  "aceite-esencial-naranja",
+                                                    "producto_nombre":  "Aceite Esencial de Naranja",
+                                                    "titulo":  "Atardecer cálido y floral",
+                                                    "momento":  "tarde",
+                                                    "descripcion":  "Suaviza las últimas horas del día combinando la dulzura cítrica de la naranja con el fondo herbal de la lavanda.",
+                                                    "pasos":  [
+                                                                  "Coloca 2 gotas de Naranja y 3 gotas de Lavanda en tu difusor con agua.",
+                                                                  "Úsalo en la sala durante la cena ligera o una conversación pausada."
+                                                              ]
+                                                },
+                                                {
+                                                    "producto_slug":  "ambientador-siete-yerbas",
+                                                    "producto_nombre":  "Ambientador Siete Yerbas",
+                                                    "titulo":  "Habitación lista para el descanso",
+                                                    "momento":  "noche",
+                                                    "descripcion":  "Refresca primero el ambiente general con Siete Yerbas y reserva la lavanda para el momento final de calma.",
+                                                    "pasos":  [
+                                                                  "Atomiza Siete Yerbas al aire una hora antes de descansar para renovar el ambiente.",
+                                                                  "Media hora después, enciende tu difusor con 3 gotas de Lavanda mientras bajas el ritmo."
+                                                              ]
+                                                }
+                                            ],
+                          "recetas_e_ideas_enlazadas":  [
+                                                            {
+                                                                "novedad_slug":  "guia-de-aromas-para-preparar-tu-noche",
+                                                                "titulo":  "Guía de aromas para preparar tu espacio antes de dormir"
+                                                            },
+                                                            {
+                                                                "novedad_slug":  "treinta-anos-herbolaria-salento-natuaroma",
+                                                                "titulo":  "Más de treinta años de herbolaria en las montañas de Salento"
+                                                            }
+                                                        ]
+                      },
+                      {
+                          "slug":  "aceite-esencial-naranja",
+                          "nombre":  "Aceite Esencial de Naranja",
+                          "categoria":  "Aceites esenciales",
+                          "presentacion":  "5 ml",
+                          "tipo":  "uso externo",
+                          "origen":  "Salento, Quindío",
+                          "frase_gancho":  "Calidez cítrica y luminosa para animar cualquier espacio.",
+                          "notas_aromaticas":  [
+                                                   "Salida cítrica jugosa y chispeante",
+                                                   "Corazón dulce de cáscara madura",
+                                                   "Fondo suave y cálido"
+                                               ],
+                          "usos_cotidianos":  [
+                                                  {
+                                                      "titulo":  "Difusor para mañanas luminosas",
+                                                      "pasos":  [
+                                                                    "Llena tu difusor con agua limpia.",
+                                                                    "Añade de 4 a 6 gotas de Aceite Esencial de Naranja.",
+                                                                    "Enciéndelo en la sala o en tu escritorio para recibir el día con un aroma dulce y vibrante."
+                                                                ]
+                                                  },
+                                                  {
+                                                      "titulo":  "Mezcla equilibrada en difusor",
+                                                      "pasos":  [
+                                                                    "Agrega 3 gotas de Aceite Esencial de Naranja al agua de tu difusor.",
+                                                                    "Suma 2 gotas de Aceite Esencial de Lavanda para un perfil más sereno y redondo.",
+                                                                    "Acompaña tus tardes creativas o encuentros en casa con esta combinación."
+                                                                ]
+                                                  },
+                                                  {
+                                                      "titulo":  "Aplicación diluida solo en horarios sin sol",
+                                                      "pasos":  [
+                                                                    "Diluye 1 gota en una cucharada de aceite vegetal portador y realiza comprobación previa en una zona pequeña.",
+                                                                    "Aplica únicamente en zonas cubiertas o en la noche, lejos de ojos y mucosas.",
+                                                                    "Evita exponerte al sol directo durante las 12 horas siguientes en el área donde lo aplicaste."
+                                                                ]
+                                                  }
+                                              ],
+                          "precauciones":  "Uso externo únicamente. No ingerir. Diluir siempre en un aceite vegetal portador antes de aplicar sobre la piel y realizar comprobación previa en una zona reducida. Mantener fuera del alcance de niños y mascotas. Fotosensible: si se aplica diluido sobre la piel, evitar la exposición solar directa durante las 12 horas siguientes.",
+                          "rituales":  [
+                                           {
+                                               "slug":  "inicio-luminoso-naranja",
+                                               "titulo":  "Mañana luminosa en el escritorio",
+                                               "momento":  "mañana",
+                                               "duracion_minutos":  5,
+                                               "duracion_texto":  "5 min",
+                                               "resumen":  "Despeja tu mesa de trabajo y llena el espacio con una nota cítrica alegre antes de iniciar tus tareas.",
+                                               "experiencia_relacionada":  "aromas-espacio",
+                                               "pasos":  [
+                                                             "Retira de tu escritorio los objetos que no necesitas para la primera hora del día.",
+                                                             "Agrega 4 gotas de Aceite Esencial de Naranja en tu difusor con agua.",
+                                                             "Toma un vaso de agua y escucha la guía Aromas para tu espacio (2:30 min).",
+                                                             "Elige las tres tareas prioritarias de la mañana y comienza con calma."
+                                                         ]
+                                           },
+                                           {
+                                               "slug":  "pausa-creativa-media-tarde-naranja",
+                                               "titulo":  "Pausa cálida de media tarde",
+                                               "momento":  "tarde",
+                                               "duracion_minutos":  4,
+                                               "duracion_texto":  "4 min",
+                                               "resumen":  "Un cambio de ritmo suave entre bloques de la tarde usando cítricos frescos y soltura de hombros.",
+                                               "experiencia_relacionada":  "soltar-hombros",
+                                               "pasos":  [
+                                                             "Ponte de pie un par de minutos lejos de la pantalla.",
+                                                             "Enciende el difusor con 3 gotas de Naranja y 2 gotas de Lavanda.",
+                                                             "Sigue la guía Soltar hombros y cuello dentro de un rango siempre cómodo.",
+                                                             "Vuelve a tu espacio notando el contraste entre el aroma cítrico y el cuerpo más suelto."
+                                                         ]
+                                           }
+                                       ],
+                          "combinaciones":  [
+                                                {
+                                                    "producto_slug":  "aceite-esencial-lavanda",
+                                                    "producto_nombre":  "Aceite Esencial de Lavanda",
+                                                    "titulo":  "Cítrico suave para el final de la tarde",
+                                                    "momento":  "tarde",
+                                                    "descripcion":  "Una mezcla acogedora que combina la chispa de la cáscara de naranja con el abrazo floral de la lavanda.",
+                                                    "pasos":  [
+                                                                  "Mezcla 3 gotas de Naranja con 2 gotas de Lavanda en el difusor con agua.",
+                                                                  "Disfrútalo en la sala al caer la tarde."
+                                                              ]
+                                                },
+                                                {
+                                                    "producto_slug":  "aceite-esencial-romero",
+                                                    "producto_nombre":  "Aceite Esencial de Romero",
+                                                    "titulo":  "Claridad herbal y cítrica",
+                                                    "momento":  "mañana",
+                                                    "descripcion":  "Ideal para espacios de trabajo donde buscas un aroma vivo, limpio y menos dulce.",
+                                                    "pasos":  [
+                                                                  "Añade 3 gotas de Naranja y 2 gotas de Romero al difusor con agua.",
+                                                                  "Úsalo en sesiones de organización o planeación matutina."
+                                                              ]
+                                                }
+                                            ],
+                          "recetas_e_ideas_enlazadas":  [
+                                                            {
+                                                                "novedad_slug":  "guia-de-aromas-para-preparar-tu-noche",
+                                                                "titulo":  "Guía de aromas para preparar tu espacio antes de dormir"
+                                                            }
+                                                        ]
+                      },
+                      {
+                          "slug":  "aceite-esencial-romero",
+                          "nombre":  "Aceite Esencial de Romero",
+                          "categoria":  "Aceites esenciales",
+                          "presentacion":  "5 ml",
+                          "tipo":  "uso externo",
+                          "origen":  "Salento, Quindío",
+                          "frase_gancho":  "Aroma herbal y vivo para enfocar tus mañanas.",
+                          "notas_aromaticas":  [
+                                                   "Salida herbal intensa y alcanforada",
+                                                   "Corazón verde aromático",
+                                                   "Fondo seco y amaderado"
+                                               ],
+                          "usos_cotidianos":  [
+                                                  {
+                                                      "titulo":  "Difusor para estudio o trabajo",
+                                                      "pasos":  [
+                                                                    "Llena tu difusor con agua limpia.",
+                                                                    "Añade de 3 a 4 gotas de Aceite Esencial de Romero.",
+                                                                    "Úsalo durante sesiones de lectura o trabajo en espacios ventilados."
+                                                                ]
+                                                  },
+                                                  {
+                                                      "titulo":  "Pausa breve en pañuelo",
+                                                      "pasos":  [
+                                                                    "Coloca 1 sola gota en un pañuelo de tela limpia.",
+                                                                    "Acércalo suavemente sin que el aceite sin diluir toque la piel ni el rostro.",
+                                                                    "Haz tres respiraciones pausadas y guarda el pañuelo en tu mesa."
+                                                                ]
+                                                  },
+                                                  {
+                                                      "titulo":  "Toque herbal en tu porción de shampoo o aceite portador",
+                                                      "pasos":  [
+                                                                    "Sirve en la palma tu porción habitual de shampoo o una cucharada de aceite vegetal portador.",
+                                                                    "Añade 1 gota de Aceite Esencial de Romero y mezcla bien antes de aplicar.",
+                                                                    "Evita el contacto con los ojos y realiza siempre una comprobación previa si tienes piel sensible."
+                                                                ]
+                                                  }
+                                              ],
+                          "precauciones":  "Uso externo únicamente. No ingerir. Diluir siempre antes del contacto con la piel y realizar una comprobación previa en una zona reducida. Mantener fuera del alcance de niños y mascotas. Evitar el contacto con ojos y mucosas.",
+                          "rituales":  [
+                                           {
+                                               "slug":  "enfoque-herbal-manana-romero",
+                                               "titulo":  "Ritual de arranque enfocado",
+                                               "momento":  "mañana",
+                                               "duracion_minutos":  5,
+                                               "duracion_texto":  "5 min",
+                                               "resumen":  "Prepara tu mesa de estudio o trabajo con el carácter verde y campestre del romero y una pausa breve de respiración.",
+                                               "experiencia_relacionada":  "respiracion-4-4-6",
+                                               "pasos":  [
+                                                             "Agrega 3 gotas de Aceite Esencial de Romero en tu difusor con agua.",
+                                                             "Silencia las notificaciones no esenciales durante los próximos 45 minutos.",
+                                                             "Haz 1 minuto de respiración 4 · 4 · 6 para entrar en ritmo sin prisa.",
+                                                             "Abre una sola tarea y dedícale tu primer bloque de la mañana."
+                                                         ]
+                                           },
+                                           {
+                                               "slug":  "pausa-panuelo-media-jornada-romero",
+                                               "titulo":  "Pausa despejada entre reuniones",
+                                               "momento":  "tarde",
+                                               "duracion_minutos":  3,
+                                               "duracion_texto":  "3 min",
+                                               "resumen":  "Dos minutos para cambiar de aire mental con 1 gota en un pañuelo y movimientos suaves de cuello.",
+                                               "experiencia_relacionada":  "soltar-hombros",
+                                               "pasos":  [
+                                                             "Coloca 1 gota de Aceite Esencial de Romero en un pañuelo de tela.",
+                                                             "Acércalo a distancia cómoda sin tocar el rostro e inhala despacio tres veces.",
+                                                             "Mueve los hombros suavemente hacia atrás y deja caer los brazos con calma.",
+                                                             "Bebe un poco de agua antes de retomar la jornada."
+                                                         ]
+                                           }
+                                       ],
+                          "combinaciones":  [
+                                                {
+                                                    "producto_slug":  "aceite-esencial-eucalipto",
+                                                    "producto_nombre":  "Aceite Esencial de Eucalipto",
+                                                    "titulo":  "Doble frescura herbal",
+                                                    "momento":  "mañana",
+                                                    "descripcion":  "Une la claridad campestre del romero con el aire mentolado del eucalipto para espacios de concentración.",
+                                                    "pasos":  [
+                                                                  "Añade 2 gotas de Romero y 2 gotas de Eucalipto al difusor con agua.",
+                                                                  "Enciéndelo durante 25 minutos en tu estudio o sala."
+                                                              ]
+                                                },
+                                                {
+                                                    "producto_slug":  "aceite-esencial-naranja",
+                                                    "producto_nombre":  "Aceite Esencial de Naranja",
+                                                    "titulo":  "Herbal luminoso de mañana",
+                                                    "momento":  "mañana",
+                                                    "descripcion":  "Suaviza las notas intensas del romero con el dulzor chispeante de la cáscara de naranja.",
+                                                    "pasos":  [
+                                                                  "Combina 2 gotas de Romero y 3 gotas de Naranja en tu difusor con agua.",
+                                                                  "Disfruta el contraste fresco mientras ordenas tu día."
+                                                              ]
+                                                }
+                                            ],
+                          "recetas_e_ideas_enlazadas":  [
+                                                            {
+                                                                "novedad_slug":  "treinta-anos-herbolaria-salento-natuaroma",
+                                                                "titulo":  "Más de treinta años de herbolaria en las montañas de Salento"
+                                                            }
+                                                        ]
+                      },
+                      {
+                          "slug":  "aceite-oregano",
+                          "nombre":  "Aceite de Oliva con Orégano",
+                          "categoria":  "Herbolaria culinaria",
+                          "presentacion":  "250 ml",
+                          "tipo":  "alimento",
+                          "origen":  "Salento, Quindío",
+                          "frase_gancho":  "Macerado artesanal de orégano en aceite de oliva.",
+                          "notas_aromaticas":  [
+                                                   "Salida herbal especiada de orégano",
+                                                   "Corazón cálido y mediterráneo",
+                                                   "Fondo suave y afrutado de oliva"
+                                               ],
+                          "usos_cotidianos":  [
+                                                  {
+                                                      "titulo":  "Toque en crudo para pastas y ensaladas",
+                                                      "pasos":  [
+                                                                    "Agita suavemente la botella para integrar las notas naturales del macerado.",
+                                                                    "Sirve tu pasta recién hecha, ensalada o vegetales asados aún tibios.",
+                                                                    "Rocía una cucharada de Aceite de Oliva con Orégano justo antes de llevar a la mesa."
+                                                                ]
+                                                  },
+                                                  {
+                                                      "titulo":  "Adobo aromático para carnes y pescados",
+                                                      "pasos":  [
+                                                                    "Coloca la porción de carne blanca, roja o pescado en un recipiente limpio.",
+                                                                    "Pincela con Aceite de Oliva con Orégano, sal marina y un toque de pimienta o ajo.",
+                                                                    "Deja reposar de 15 a 20 minutos antes de asar o llevar al horno."
+                                                                ]
+                                                  },
+                                                  {
+                                                      "titulo":  "Mesa compartida con pan artesanal",
+                                                      "pasos":  [
+                                                                    "Tuesta rebanadas de pan artesanal hasta que estén doradas y tibias.",
+                                                                    "Sirve un pequeño cuenco con Aceite de Oliva con Orégano y una pizca de sal marina.",
+                                                                    "Disfruta mojando el pan o acompañando quesos frescos y tomates asados."
+                                                                ]
+                                                  }
+                                              ],
+                          "precauciones":  "Producto alimenticio de uso culinario. Conservar bien cerrado en un lugar fresco, seco y protegido de la luz directa. Mantener fuera del alcance de niños pequeños para evitar derrames. Verificar sensibilidad individual a sus ingredientes.",
+                          "rituales":  [
+                                           {
+                                               "slug":  "cena-lenta-pasta-oregano",
+                                               "titulo":  "Cena sin prisa con aromas de cocina",
+                                               "momento":  "noche",
+                                               "duracion_minutos":  15,
+                                               "duracion_texto":  "15 min",
+                                               "resumen":  "Convierte la preparación de una pasta tibia con tomates asados en un momento tranquilo para cerrar el día.",
+                                               "experiencia_relacionada":  null,
+                                               "pasos":  [
+                                                             "Pon a cocinar tu pasta favorita mientras dejas el teléfono lejos de la cocina.",
+                                                             "Asa tomates cherry con ajo laminado suave hasta que suelten su aroma.",
+                                                             "Agita suavemente el Aceite de Oliva con Orégano y rocíalo en crudo sobre la pasta servida.",
+                                                             "Siéntate a comer despacio, disfrutando el aroma herbal desde el primer bocado."
+                                                         ]
+                                           },
+                                           {
+                                               "slug":  "sobremesa-pan-tostado-oregano",
+                                               "titulo":  "Mesa sencilla de fin de semana",
+                                               "momento":  "tarde",
+                                               "duracion_minutos":  10,
+                                               "duracion_texto":  "10 min",
+                                               "resumen":  "Una entrada casera en pocos minutos para compartir pan tibio, vegetales y aceite macerado.",
+                                               "experiencia_relacionada":  null,
+                                               "pasos":  [
+                                                             "Corta pan artesanal y tuéstalo suavemente en sartén o horno.",
+                                                             "Agita la botella de Aceite de Oliva con Orégano y sírvelo en un plato hondo pequeño con sal marina.",
+                                                             "Acompaña con vegetales asados o ensalada fresca y comparte la mesa sin afán."
+                                                         ]
+                                           }
+                                       ],
+                          "combinaciones":  [
+                                                {
+                                                    "producto_slug":  "aromatica-limoncillo",
+                                                    "producto_nombre":  "Aromática Orgánica de Limoncillo",
+                                                    "titulo":  "Comida casera y sobremesa quindiana",
+                                                    "momento":  "tarde",
+                                                    "descripcion":  "Cierra una comida preparada con Aceite de Oliva con Orégano con una taza tibia o fría de Aromática de Limoncillo.",
+                                                    "pasos":  [
+                                                                  "Realza tu plato principal con un hilo de Aceite de Oliva con Orégano al servir.",
+                                                                  "Para la sobremesa, disuelve una cucharada de Aromática Orgánica de Limoncillo en agua tibia o fría."
+                                                              ]
+                                                }
+                                            ],
+                          "recetas_e_ideas_enlazadas":  [
+                                                            {
+                                                                "novedad_slug":  "pasta-tibia-aceite-oliva-oregano",
+                                                                "titulo":  "Pasta tibia y pan artesanal con Aceite de Oliva con Orégano"
+                                                            }
+                                                        ]
+                      },
+                      {
+                          "slug":  "ambientador-siete-yerbas",
+                          "nombre":  "Ambientador Siete Yerbas",
+                          "categoria":  "Aromas para el hogar",
+                          "presentacion":  "120 ml",
+                          "tipo":  "hogar",
+                          "origen":  "Salento, Quindío",
+                          "frase_gancho":  "Siete plantas andinas para renovar el aire de casa.",
+                          "notas_aromaticas":  [
+                                                   "Salida cítrica y verde de naranja, limoncillo y eucalipto",
+                                                   "Corazón herbal de limonaria y ciprés",
+                                                   "Fondo cálido de cúrcuma y benjuí"
+                                               ],
+                          "usos_cotidianos":  [
+                                                  {
+                                                      "titulo":  "Renovar el ambiente de la sala",
+                                                      "pasos":  [
+                                                                    "Abre brevemente las ventanas para dejar circular el aire fresco.",
+                                                                    "Agita suavemente el frasco de Ambientador Siete Yerbas.",
+                                                                    "Atomiza dos o tres veces hacia el centro de la habitación y disfruta su mezcla herbal y cítrica."
+                                                                ]
+                                                  },
+                                                  {
+                                                      "titulo":  "Perfumar ropa de cama y cortinas",
+                                                      "pasos":  [
+                                                                    "Agita el frasco antes de aplicar.",
+                                                                    "Sostén el atomizador a unos 30 cm de distancia de almohadas, cobijas o cortinas.",
+                                                                    "Aplica una o dos pulverizaciones ligeras y deja airear unos segundos antes de acostarte."
+                                                                ]
+                                                  },
+                                                  {
+                                                      "titulo":  "Recibir visitas o volver a casa",
+                                                      "pasos":  [
+                                                                    "Ordena las superficies principales de la entrada o la sala.",
+                                                                    "Atomiza Siete Yerbas al aire en el paso hacia la sala, lejos de muebles delicados.",
+                                                                    "Deja que sus notas de eucalipto, naranja, ciprés y benjuí den una bienvenida serena."
+                                                                ]
+                                                  }
+                                              ],
+                          "precauciones":  "Uso ambiental y en textiles. No ingerir. Mantener fuera del alcance de niños y mascotas. Evitar el contacto directo con ojos, rostro y superficies delicadas. Si se aplica cerca de la piel, realizar primero una comprobación en una zona reducida.",
+                          "rituales":  [
+                                           {
+                                               "slug":  "llegar-a-casa-siete-yerbas",
+                                               "titulo":  "Cambiar de aire al llegar a casa",
+                                               "momento":  "tarde",
+                                               "duracion_minutos":  4,
+                                               "duracion_texto":  "4 min",
+                                               "resumen":  "Marca el límite entre el afuera y tu hogar con dos atomizaciones de Siete Yerbas y una pausa breve.",
+                                               "experiencia_relacionada":  "aromas-espacio",
+                                               "pasos":  [
+                                                             "Deja las llaves y el bolso en su lugar y abre una ventana unos instantes.",
+                                                             "Agita el Ambientador Siete Yerbas y atomiza dos o tres veces al centro de la sala.",
+                                                             "Escucha la guía Aromas para tu espacio (2:30 min) mientras observas la luz de tu casa.",
+                                                             "Cámbiate a ropa cómoda para continuar tu tarde."
+                                                         ]
+                                           },
+                                           {
+                                               "slug":  "preparar-cama-siete-yerbas",
+                                               "titulo":  "Preparar la cama antes de la noche",
+                                               "momento":  "noche",
+                                               "duracion_minutos":  3,
+                                               "duracion_texto":  "3 min",
+                                               "resumen":  "Un gesto sencillo sobre sábanas y cortinas para convertir el dormitorio en un rincón acogedor.",
+                                               "experiencia_relacionada":  "cierre-tranquilo",
+                                               "pasos":  [
+                                                             "Acomoda las almohadas y extiende la cobija con calma.",
+                                                             "Agita Siete Yerbas y rocía a unos 30 cm de distancia sobre las cortinas y la parte exterior de la cobija.",
+                                                             "Deja que el aroma se asiente durante un minuto mientras bajas la luz del cuarto."
+                                                         ]
+                                           }
+                                       ],
+                          "combinaciones":  [
+                                                {
+                                                    "producto_slug":  "aceite-esencial-lavanda",
+                                                    "producto_nombre":  "Aceite Esencial de Lavanda",
+                                                    "titulo":  "Ritual completo de dormitorio",
+                                                    "momento":  "noche",
+                                                    "descripcion":  "Combina la frescura botánica de Siete Yerbas en textiles con la serenidad floral de la lavanda en difusor.",
+                                                    "pasos":  [
+                                                                  "Aplica Siete Yerbas en cortinas a 30 cm al anochecer.",
+                                                                  "Media hora antes de dormir, enciende tu difusor con 3 gotas de Aceite Esencial de Lavanda."
+                                                              ]
+                                                },
+                                                {
+                                                    "producto_slug":  "brillador-multiusos",
+                                                    "producto_nombre":  "Brillador Multiusos",
+                                                    "titulo":  "Orden y aire fresco en fin de semana",
+                                                    "momento":  "mañana",
+                                                    "descripcion":  "Limpia primero mesas, vidrios y objetos cotidianos con el Brillador y cierra el orden con Siete Yerbas.",
+                                                    "pasos":  [
+                                                                  "Limpia superficies y objetos con Brillador Multiusos sobre un paño de microfibra.",
+                                                                  "Al finalizar, atomiza Ambientador Siete Yerbas al aire para coronar la sensación de espacio limpio."
+                                                              ]
+                                                }
+                                            ],
+                          "recetas_e_ideas_enlazadas":  [
+                                                            {
+                                                                "novedad_slug":  "ambientar-cada-rincon-siete-yerbas",
+                                                                "titulo":  "Cómo renovar el aire de casa con Siete Yerbas y notas verdes"
+                                                            },
+                                                            {
+                                                                "novedad_slug":  "guia-de-aromas-para-preparar-tu-noche",
+                                                                "titulo":  "Guía de aromas para preparar tu espacio antes de dormir"
+                                                            },
+                                                            {
+                                                                "novedad_slug":  "treinta-anos-herbolaria-salento-natuaroma",
+                                                                "titulo":  "Más de treinta años de herbolaria en las montañas de Salento"
+                                                            }
+                                                        ]
+                      },
+                      {
+                          "slug":  "aromatica-limoncillo",
+                          "nombre":  "Aromática Orgánica de Limoncillo",
+                          "categoria":  "Aromáticas",
+                          "presentacion":  "400 g",
+                          "tipo":  "alimento",
+                          "origen":  "Salento, Quindío",
+                          "frase_gancho":  "Dulzor de panela orgánica y frescura de limoncillo.",
+                          "notas_aromaticas":  [
+                                                   "Salida cítrica herbal de limoncillo fresco",
+                                                   "Fondo dulce y acaramelado de panela orgánica"
+                                               ],
+                          "usos_cotidianos":  [
+                                                  {
+                                                      "titulo":  "Taza caliente para tardes frescas",
+                                                      "pasos":  [
+                                                                    "Calienta una taza de agua sin dejar que hierva en exceso.",
+                                                                    "Disuelve una cucharada de Aromática Orgánica de Limoncillo, ajustando la medida a tu gusto.",
+                                                                    "Mezcla bien hasta integrar completamente la panela orgánica y disfruta tibia."
+                                                                ]
+                                                  },
+                                                  {
+                                                      "titulo":  "Bebida fría con hielo y limón",
+                                                      "pasos":  [
+                                                                    "Disuelve una cucharada de Aromática Orgánica de Limoncillo en un poco de agua al clima o tibia.",
+                                                                    "Completa el vaso con agua fría y cubos de hielo.",
+                                                                    "Añade unas gotas o una rodaja fina de limón fresco y mezcla suavemente."
+                                                                ]
+                                                  },
+                                                  {
+                                                      "titulo":  "Sobremesa cálida para compartir",
+                                                      "pasos":  [
+                                                                    "Prepara una jarra con agua tibia y disuelve una cucharada por cada taza.",
+                                                                    "Revuelve hasta que el aroma cítrico del limoncillo perfume la mesa.",
+                                                                    "Sirve en tazas pequeñas para acompañar conversaciones sin prisa después de comer."
+                                                                ]
+                                                  }
+                                              ],
+                          "precauciones":  "Producto alimenticio. Conservar bien cerrado en un lugar fresco y seco para evitar humedad. Mantener fuera del alcance de niños pequeños al manipular agua caliente. Verificar sensibilidad individual a sus ingredientes.",
+                          "rituales":  [
+                                           {
+                                               "slug":  "pausa-tibia-tarde-limoncillo",
+                                               "titulo":  "Pausa tibia de media tarde",
+                                               "momento":  "tarde",
+                                               "duracion_minutos":  6,
+                                               "duracion_texto":  "6 min",
+                                               "resumen":  "Detén el ritmo de la tarde preparando una taza aromática de panela orgánica y limoncillo sin mirar el celular.",
+                                               "experiencia_relacionada":  "respiracion-4-4-6",
+                                               "pasos":  [
+                                                             "Calienta agua y sirve una cucharada de Aromática Orgánica de Limoncillo en tu taza favorita.",
+                                                             "Revuelve despacio mientras percibes el vapor cítrico y dulce.",
+                                                             "Antes del primer sorbo, haz tres ciclos de respiración 4 · 4 · 6.",
+                                                             "Disfruta la bebida cerca de una ventana o en un lugar tranquilo."
+                                                         ]
+                                           },
+                                           {
+                                               "slug":  "tarde-fresca-hielo-limoncillo",
+                                               "titulo":  "Bebida fría para días soleados",
+                                               "momento":  "tarde",
+                                               "duracion_minutos":  5,
+                                               "duracion_texto":  "5 min",
+                                               "resumen":  "Una preparación rápida y refrescante con hielo y limón para hidratarte con sabor natural del Quindío.",
+                                               "experiencia_relacionada":  null,
+                                               "pasos":  [
+                                                             "Disuelve una cucharada de Aromática Orgánica de Limoncillo en un tercio de vaso con agua al clima.",
+                                                             "Agrega hielo abundante y completa con agua fría.",
+                                                             "Añade una rodaja fina de limón y disfrútala despacio en tu descanso de la tarde."
+                                                         ]
+                                           }
+                                       ],
+                          "combinaciones":  [
+                                                {
+                                                    "producto_slug":  "aceite-oregano",
+                                                    "producto_nombre":  "Aceite de Oliva con Orégano",
+                                                    "titulo":  "Almuerzo casero y bebida de sobremesa",
+                                                    "momento":  "tarde",
+                                                    "descripcion":  "Dos sabores botánicos de Natuaroma que se complementan desde el plato principal hasta el descanso final.",
+                                                    "pasos":  [
+                                                                  "Usa Aceite de Oliva con Orégano como toque final en tu pasta, carne o ensalada.",
+                                                                  "Prepara al final una taza tibia o un vaso frío de Aromática Orgánica de Limoncillo."
+                                                              ]
+                                                }
+                                            ],
+                          "recetas_e_ideas_enlazadas":  [
+                                                            {
+                                                                "novedad_slug":  "tarde-fresca-aromatica-limoncillo",
+                                                                "titulo":  "Dos maneras de disfrutar la Aromática Orgánica de Limoncillo: tibia o fría con limón"
+                                                            }
+                                                        ]
+                      },
+                      {
+                          "slug":  "brillador-multiusos",
+                          "nombre":  "Brillador Multiusos",
+                          "categoria":  "Cuidado del hogar",
+                          "presentacion":  "120 ml",
+                          "tipo":  "hogar",
+                          "origen":  "Salento, Quindío",
+                          "frase_gancho":  "Brillo natural con aroma cítrico para tus objetos.",
+                          "notas_aromaticas":  [
+                                                   "Salida chispeante de notas cítricas",
+                                                   "Corazón fresco y ligero",
+                                                   "Fondo cítrico limpio"
+                                               ],
+                          "usos_cotidianos":  [
+                                                  {
+                                                      "titulo":  "Gafas y pantallas electrónicas",
+                                                      "pasos":  [
+                                                                    "Apaga o bloquea la pantalla antes de limpiarla.",
+                                                                    "Atomiza una cantidad pequeña de Brillador Multiusos sobre un paño limpio de microfibra, nunca directo sobre el equipo.",
+                                                                    "Limpia con movimientos suaves y circulares y termina con el lado seco del paño."
+                                                                ]
+                                                  },
+                                                  {
+                                                      "titulo":  "Vidrios, espejos y accesorios metálicos",
+                                                      "pasos":  [
+                                                                    "Retira primero el polvo suelto de la superficie.",
+                                                                    "Aplica una porción moderada sobre el paño de microfibra o directamente sobre superficies resistentes.",
+                                                                    "Frota suavemente hasta retirar marcas y pule con la parte seca del paño para resaltar el brillo."
+                                                                ]
+                                                  },
+                                                  {
+                                                      "titulo":  "Calzado y artículos de cuero",
+                                                      "pasos":  [
+                                                                    "Haz siempre una comprobación previa en una zona poco visible del cuero o material delicado.",
+                                                                    "Atomiza una pequeña porción en un paño suave de microfibra.",
+                                                                    "Pasa el paño de forma uniforme para limpiar y devolver luminosidad con un aroma cítrico ligero."
+                                                                ]
+                                                  }
+                                              ],
+                          "precauciones":  "Producto para limpieza de superficies. No ingerir ni aplicar sobre la piel. Mantener fuera del alcance de niños y mascotas. Evitar el contacto con los ojos. En pantallas electrónicas, aplicar siempre primero sobre el paño y nunca directo al equipo. Probar previamente en materiales delicados.",
+                          "rituales":  [
+                                           {
+                                               "slug":  "escritorio-limpio-viernes-brillador",
+                                               "titulo":  "Cierre de semana: escritorio y gafas impecables",
+                                               "momento":  "tarde",
+                                               "duracion_minutos":  5,
+                                               "duracion_texto":  "5 min",
+                                               "resumen":  "Un cierre práctico y agradable para dejar tus objetos de trabajo limpios y con estela cítrica fresca.",
+                                               "experiencia_relacionada":  null,
+                                               "pasos":  [
+                                                             "Apaga el computador y recoge papeles o tazas de tu mesa.",
+                                                             "Atomiza un poco de Brillador Multiusos sobre un paño de microfibra limpio.",
+                                                             "Limpia con calma tus gafas, el celular y la pantalla sin rociar directo sobre los equipos.",
+                                                             "Repasa con el lado seco del paño y deja el escritorio listo para el lunes."
+                                                         ]
+                                           },
+                                           {
+                                               "slug":  "cuidado-calzado-accesorios-brillador",
+                                               "titulo":  "Cuidado de domingo para cuero y accesorios",
+                                               "momento":  "mañana",
+                                               "duracion_minutos":  8,
+                                               "duracion_texto":  "8 min",
+                                               "resumen":  "Dedica unos minutos a renovar zapatos, bolsos de cuero y accesorios metálicos sin aromas sintéticos pesados.",
+                                               "experiencia_relacionada":  null,
+                                               "pasos":  [
+                                                             "Retira el polvo superficial de tu calzado o bolso con un paño seco.",
+                                                             "Si es la primera vez en ese material, aplica el Brillador Multiusos en una esquina discreta.",
+                                                             "Atomiza en un paño de microfibra y pásalo suavemente con movimientos circulares.",
+                                                             "Deja airear un par de minutos y guarda tus accesorios listos para la semana."
+                                                         ]
+                                           }
+                                       ],
+                          "combinaciones":  [
+                                                {
+                                                    "producto_slug":  "ambientador-siete-yerbas",
+                                                    "producto_nombre":  "Ambientador Siete Yerbas",
+                                                    "titulo":  "Casa ordenada y fresca",
+                                                    "momento":  "mañana",
+                                                    "descripcion":  "Combina la limpieza cítrica de superficies y objetos con la renovación ambiental de Siete Yerbas.",
+                                                    "pasos":  [
+                                                                  "Limpia espejos, vidrios y pantallas con Brillador Multiusos usando paño de microfibra.",
+                                                                  "Al terminar, atomiza dos veces Ambientador Siete Yerbas en el centro de la habitación."
+                                                              ]
+                                                }
+                                            ],
+                          "recetas_e_ideas_enlazadas":  [
+                                                            {
+                                                                "novedad_slug":  "cuidado-diario-del-hogar-brillador-multiusos",
+                                                                "titulo":  "Cuidado sencillo para pantallas, gafas, vidrios y cuero sin aromas sintéticos pesados"
+                                                            }
+                                                        ]
+                      }
+                  ]
+}

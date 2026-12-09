@@ -1,0 +1,895 @@
+{
+  "meta": {
+    "marca": "Natuaroma · Esencias y Algo Más",
+    "version": "1.0.0",
+    "fecha_actualizacion": "2026-12-08",
+    "idioma": "es-CO",
+    "tono": "Cercano, sensorial, honesto y sin humo; arraigado en la herbolaria quindiana (Salento, Quindío).",
+    "criterio_regulatorio": "Sin afirmaciones médicas ni terapéuticas (INVIMA). Se emplea estrictamente lenguaje sensorial, tradicional ('tradicionalmente se usa') y descriptivo de literatura científica ('estudios exploran', 'la literatura analiza').",
+    "nota_botanica_general": "Ninguna de las 6 plantas protagonistas de estas fichas es endémica ni nativa de Colombia: todas son especies introducidas y cultivadas que se aclimataron al país. La especie botánica exacta de cada lote comercial (INCI) debe ser confirmada por Álvaro Serna antes de publicar fichas técnicas definitivas."
+  },
+  "ingredientes": [
+    {
+      "slug": "eucalipto",
+      "nombre": "Eucalipto",
+      "nombre_cientifico": "Eucalyptus globulus Labill. (referencia principal; confirmar especie exacta por lote)",
+      "familia_botanica": "Myrtaceae",
+      "resumen_sensorial": "Hojas verde azuladas que al destilarse al vapor liberan un aroma limpio, fresco y alcanforado, como abrir la ventana después de la lluvia en la montaña.",
+      "origen_y_colombia": {
+        "estatus_en_colombia": "Introducida y cultivada (no nativa, no endémica)",
+        "origen_geografico": "Nativo del sureste de Australia y de la isla de Tasmania.",
+        "como_llego_a_colombia": "Fue introducido en Colombia a partir de la década de 1860, durante la segunda mitad del siglo XIX, en campañas de arborización, drenaje de terrenos húmedos en la Sabana de Bogotá y los cerros orientales, y producción de madera de rápido crecimiento (durmientes de ferrocarril y construcción). Su cultivo fue divulgado en la prensa agronómica de la época, como la revista 'El Agricultor' de la Sociedad de Agricultores Colombianos dirigida por Salvador Camacho Roldán (desde 1873). Desde entonces se extendió ampliamente por la región andina."
+      },
+      "historia_y_cultura_de_uso": "Antes de viajar por el mundo, las hojas de eucalipto formaron parte del saber tradicional de pueblos originarios australianos, que las empleaban en vapores y usos cotidianos por su frescura aromática. En el siglo XIX llegó a Europa y a los Andes sudamericanos, donde se integró rápidamente a la cultura doméstica colombiana: colgar un ramo de hojas frescas en la ducha o preparar vapores aromáticos en casa en tardes frías se volvió un gesto familiar que pasa de generación en generación.",
+      "cultivo_y_cosecha": {
+        "donde_se_cultiva_colombia": "Aclimatado en toda la región andina colombiana, habitualmente entre los 1.500 y 2.900 m s. n. m., incluyendo departamentos como Cundinamarca, Antioquia y zonas altas del Eje Cafetero (Quindío, Caldas y Risaralda), donde históricamente se plantó como rompevientos, lindero y recurso maderero.",
+        "como_se_cultiva_y_destila": "Árbol perenne de crecimiento rápido y follaje rico en glándulas oleíferas. En la producción responsable de aceites esenciales se aprovechan sus hojas maduras (muchas veces provenientes de podas o manejo local, atendiendo el equilibrio del suelo y el agua) mediante destilación por arrastre de vapor, un proceso sin solventes químicos que separa el aceite esencial y el hidrolato.",
+        "nota_ecologica_honesta": "Al ser una especie introducida de alto consumo hídrico y hojarasca alelopática cuando se siembra en monocultivo extensivo, su aprovechamiento responsable prioriza el manejo controlado, la poda sostenible y el respeto por el bosque nativo andino."
+      },
+      "perfil_aromatico": {
+        "salida": "Verde intenso, fresco y alcanforado",
+        "corazon": "Herbal limpio y ligeramente mentolado",
+        "fondo": "Madera clara, seco y despejado",
+        "compuestos_volatiles_principales": [
+          "1,8-cineol (eucaliptol, habitualmente entre 50 % y más de 70 % en E. globulus)",
+          "alfa-pineno",
+          "limoneno",
+          "p-cimeno"
+        ]
+      },
+      "propiedades_aromaticas_y_estudios": {
+        "uso_tradicional_cotidiano": "Tradicionalmente se usa en aromaterapia doméstica, duchas con vapor y difusores para renovar ambientes cerrados, aportar sensación de aire despejado y acompañar pausas de respiración profunda durante jornadas largas.",
+        "que_explora_la_ciencia": "La literatura científica analiza ampliamente el 1,8-cineol (eucaliptol), principal compuesto volátil de las hojas de Eucalyptus globulus, explorando su perfil químico, su interacción con receptores olfativos y vías respiratorias en modelos experimentales y clínicos, así como su comportamiento antimicrobiano en pruebas de laboratorio (in vitro). Estos estudios evalúan compuestos aislados o protocolos controlados y no equivalen a efectos médicos de un aceite aromático de uso cotidiano.",
+        "estudios_citados": [
+          {
+            "autores": "Juergens, U. R.",
+            "anio": 2014,
+            "titulo": "Anti-inflammatory properties of the monoterpene 1,8-cineole: current evidence for co-medication in inflammatory airway diseases",
+            "revista_o_institucion": "Drug Research (Stuttgart)",
+            "identificador": "PMID: 24831245",
+            "que_explora": "Revisión científica que explora los mecanismos del monoterpeno 1,8-cineol —principal componente aromático del eucalipto— en estudios experimentales y clínicos sobre vías respiratorias.",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24831245/"
+          },
+          {
+            "autores": "Navrátilová, Z.",
+            "anio": 2024,
+            "titulo": "1,8-cineole (eucalyptol) in a therapy of respiratory diseases",
+            "revista_o_institucion": "Casopis Lekaru Ceskych (indexado en PubMed)",
+            "identificador": "PMID: 39937641",
+            "que_explora": "Revisión reciente sobre fuentes botánicas de 1,8-cineol en la familia Myrtaceae, su historia de uso tradicional y los hallazgos farmacológicos documentados.",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39937641/"
+          }
+        ]
+      },
+      "datos_curiosos": [
+        "El nombre Eucalyptus viene del griego 'eu' (bien) y 'kalyptos' (cubierto), en alusión a la pequeña tapa o opérculo que protege el botón floral antes de abrirse.",
+        "Un solo árbol de Eucalyptus globulus desarrolla dos tipos de hojas muy distintas a lo largo de su vida: las juveniles son redondeadas, opuestas y plateadas; las adultas son largas, colgantes y en forma de hoz.",
+        "Su aroma característico se debe sobre todo al 1,8-cineol, una molécula que también está presente en el romero y en el laurel, aunque en el eucalipto alcanza concentraciones mucho más altas."
+      ],
+      "uso_seguro": {
+        "formas_de_uso_cotidiano": [
+          "Difusor ultrasónico: 3 a 5 gotas en agua en un espacio ventilado.",
+          "Ducha aromática: 2 gotas en una esquina del piso de la ducha, lejos del chorro directo a los ojos, para disfrutar el vapor.",
+          "Uso sobre la piel: siempre diluido en un aceite vegetal portador (almendras, jojoba o coco fraccionado), nunca puro."
+        ],
+        "dilucion_orientativa": "Para adultos sanos: 1 % a 2 % (1 gota en una cucharada de aceite portador o 6 a 12 gotas por cada 30 ml de aceite vegetal), haciendo prueba previa en una pequeña zona del antebrazo.",
+        "precauciones_clave": [
+          "Uso externo y ambiental únicamente; nunca ingerir aceites esenciales.",
+          "Precaución especial con bebés y niños pequeños: por su alto contenido de 1,8-cineol, guías de seguridad aromática (como el Tisserand Institute) recomiendan evitar aplicarlo o difundirlo cerca del rostro de niños menores de 3 años.",
+          "Mascotas: mantener fuera de su alcance, nunca aplicar sobre su piel y, si se difunde, ventilar bien y dejar siempre la puerta abierta para que gatos y perros puedan salir; los gatos son especialmente sensibles a terpenos de eucalipto.",
+          "Evitar contacto con ojos y mucosas. Consultar con un profesional de salud en embarazo, lactancia o condiciones respiratorias sensibles."
+        ]
+      },
+      "productos_natuaroma": [
+        {
+          "slug": "aceite-esencial-eucalipto",
+          "nombre": "Aceite Esencial de Eucalipto",
+          "presentacion": "5 ml",
+          "rol_en_producto": "Ingrediente único destilado por arrastre de vapor.",
+          "estado_catalogo": "Confirmar especie botánica exacta (INCI)"
+        },
+        {
+          "slug": "ambientador-siete-yerbas",
+          "nombre": "Ambientador Siete Yerbas",
+          "presentacion": "120 ml",
+          "rol_en_producto": "Aporta la nota verde y despejada de salida dentro de la mezcla de 7 plantas.",
+          "estado_catalogo": "Confirmado en etiqueta (pendiente base líquida)"
+        },
+        {
+          "slug": "crema-miorrelajante",
+          "nombre": "Crema Miorrelajante",
+          "presentacion": "280 ml",
+          "rol_en_producto": "Aporta salida fresca y alcanforada en la mezcla para masaje corporal.",
+          "estado_catalogo": "Según catálogo anterior; confirmar INCI"
+        },
+        {
+          "slug": "sales-marinas-exfoliantes",
+          "nombre": "Sales Marinas Exfoliantes",
+          "presentacion": "Por confirmar",
+          "rol_en_producto": "Una de las variedades aromáticas históricas de la línea de ducha.",
+          "estado_catalogo": "Confirmar variedades activas y peso neto"
+        }
+      ],
+      "seo": {
+        "meta_title": "Eucalipto en aromaterapia: origen, aroma y usos | Natuaroma",
+        "meta_description": "Conoce el eucalipto: su llegada a Colombia, cómo se destila al vapor en el Quindío, su perfil rico en 1,8-cineol y cómo usarlo con seguridad en casa.",
+        "keywords_principales": [
+          "aceite esencial de eucalipto Colombia",
+          "eucalipto aromaterapia usos seguros",
+          "1,8-cineol eucalipto aroma",
+          "eucalipto destilado Salento Quindío"
+        ]
+      },
+      "preguntas_frecuentes": [
+        {
+          "pregunta": "¿El eucalipto es una planta nativa de Colombia?",
+          "respuesta": "No. El eucalipto (Eucalyptus globulus) es nativo de Australia y Tasmania. Llegó a Colombia en la segunda mitad del siglo XIX (década de 1860) y se adaptó con facilidad a los pisos térmicos andinos, donde hoy hace parte del paisaje y de la tradición aromática doméstica."
+        },
+        {
+          "pregunta": "¿Puedo aplicar aceite esencial de eucalipto directamente sobre la piel o ingerirlo?",
+          "respuesta": "No. Los aceites esenciales son extractos muy concentrados. El eucalipto es solo para uso ambiental o externo diluido en un aceite vegetal portador (por ejemplo, 1 gota por cucharada de aceite portador), haciendo antes una prueba en una zona pequeña de la piel, y nunca debe ingerirse."
+        },
+        {
+          "pregunta": "¿Es seguro difundir eucalipto si hay niños pequeños o mascotas en casa?",
+          "respuesta": "Conviene extremar precauciones. Por su contenido natural de 1,8-cineol, evita difundirlo cerca de bebés y niños pequeños, y nunca lo apliques cerca de su rostro. Si convives con perros o gatos, úsalo en pocas gotas, en cuartos bien ventilados y dejando siempre la puerta abierta para que puedan salir, o evita difundirlo en presencia de gatos."
+        }
+      ],
+      "hooks_venta_honestos": [
+        "Dos gotas en el vapor de la ducha y el baño se siente como mañana de montaña en Salento.",
+        "Aire limpio y verde para tu estudio o tu casa, destilado por arrastre de vapor sin fragancias sintéticas.",
+        "El aroma clásico que despeja el ambiente cuando llevas horas en el mismo cuarto."
+      ],
+      "fuentes": [
+        {
+          "nombre": "Catálogo de Plantas y Líquenes de Colombia · Instituto de Ciencias Naturales (UNAL)",
+          "detalle": "Registro de Eucalyptus globulus Labill. como especie introducida y cultivada en la región andina de Colombia.",
+          "url": "https://catalogoplantasdecolombia.unal.edu.co/"
+        },
+        {
+          "nombre": "PubMed · Juergens, U. R. (2014)",
+          "detalle": "Revisión sobre propiedades del monoterpeno 1,8-cineol (PMID: 24831245).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24831245/"
+        },
+        {
+          "nombre": "PubMed · Navrátilová, Z. (2024)",
+          "detalle": "Revisión sobre 1,8-cineol (eucaliptol) y fuentes botánicas de Myrtaceae (PMID: 39937641).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39937641/"
+        },
+        {
+          "nombre": "Tisserand Institute · Essential Oil Safety Guidelines",
+          "detalle": "Guías técnicas de dilución dérmica y precauciones con niños y mascotas para aceites ricos en 1,8-cineol.",
+          "url": "https://tisserandinstitute.org/safety-guidelines/"
+        }
+      ]
+    },
+    {
+      "slug": "lavanda",
+      "nombre": "Lavanda",
+      "nombre_cientifico": "Lavandula angustifolia Mill. (lavanda verdadera; confirmar especie exacta por lote)",
+      "familia_botanica": "Lamiaceae",
+      "resumen_sensorial": "Espigas violetas de aroma floral, suave y herbal que bajan el volumen del día y preparan los espacios para una noche tranquila.",
+      "origen_y_colombia": {
+        "estatus_en_colombia": "Introducida y cultivada (no nativa, no endémica)",
+        "origen_geografico": "Nativa de las zonas montañosas y secas de la cuenca occidental del Mediterráneo (Francia, España e Italia).",
+        "como_llego_a_colombia": "No existe una fecha exacta documentada de su introducción inicial a Colombia; llegó como especie introducida de origen europeo a través de jardines, huertas ornamentales y tradición herbolaria, y en las últimas décadas ha crecido su cultivo en proyectos agroecológicos y aromáticos de clima frío andino."
+      },
+      "historia_y_cultura_de_uso": "Su nombre proviene del latín 'lavare' (lavar), pues desde la Antigüedad romana sus flores perfumaban el agua del baño y la ropa blanca guardada en los armarios. En la Edad Media y el Renacimiento europeo se consolidó en jardines monásticos y en la perfumería de Provenza. Hoy es el referente universal de los rituales nocturnos: en los hogares colombianos acompaña la lectura antes de dormir, la ropa de cama y los momentos de pausa al caer la tarde.",
+      "cultivo_y_cosecha": {
+        "donde_se_cultiva_colombia": "En Colombia se cultiva principalmente en pisos térmicos de montaña fría a templada-fría (aproximadamente entre 1.800 y 2.800 m s. n. m.), donde las temperaturas frescas se acercan mejor a su ambiente original. En zonas húmedas del Eje Cafetero o Quindío su cultivo comercial exige microclimas soleados y suelos muy bien drenados; no es un cultivo cafetero masivo, por lo que requiere cuidado agronómico puntual o abastecimiento especializado.",
+        "como_se_cultiva_y_destila": "Prefiere suelos ligeros, bien drenados y alta radiación solar, ya que el exceso de humedad en las raíces la hace vulnerable a hongos. Las espigas florales se cosechan en su punto óptimo de floración y se destilan por arrastre de vapor para capturar sus ésteres y alcoholes florales sin quemar las notas delicadas."
+      },
+      "perfil_aromatico": {
+        "salida": "Floral ligero, fresco y limpio",
+        "corazon": "Herbal suave y ligeramente dulce",
+        "fondo": "Balsámico tibio y envolvente",
+        "compuestos_volatiles_principales": [
+          "linalol",
+          "acetato de linalilo",
+          "pequeñas fracciones de alcanfor y 1,8-cineol (muy bajas en Lavandula angustifolia frente al lavandín)"
+        ]
+      },
+      "propiedades_aromaticas_y_estudios": {
+        "uso_tradicional_cotidiano": "Tradicionalmente se usa en difusores de dormitorio, brumas para almohadas y masajes aromáticos diluidos para crear una atmósfera serena al finalizar el día y acompañar hábitos de descanso.",
+        "que_explora_la_ciencia": "La lavanda es uno de los aceites esenciales más estudiados en aromaterapia. Revisiones sistemáticas indexadas en PubMed y resúmenes del NCCIH (NIH) analizan cómo la inhalación de Lavandula angustifolia y sus componentes volátiles (especialmente linalol y acetato de linalilo) se asocian con sensaciones subjetivas de relajación, calma y calidad del descanso en distintos entornos; a la vez, el NCCIH señala que la calidad y los resultados de los estudios varían y no sustituyen atención médica.",
+        "estudios_citados": [
+          {
+            "autores": "Malloggi, E., Menicucci, D., Cesari, V., Frumento, S., Gemignani, A., & Bertoli, A.",
+            "anio": 2022,
+            "titulo": "Lavender aromatherapy: A systematic review from essential oil quality and administration methods to cognitive enhancing effects",
+            "revista_o_institucion": "Applied Psychology: Health and Well-Being (indexado en PubMed Central)",
+            "identificador": "PMID: 34611999 · PMCID: PMC9291879",
+            "que_explora": "Revisión sistemática que analiza la calidad del aceite esencial de lavanda, sus formas de uso por inhalación y lo que exploran los estudios sobre relajación, atención y respuesta emocional.",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34611999/"
+          },
+          {
+            "autores": "National Center for Complementary and Integrative Health (NCCIH · NIH)",
+            "anio": 2024,
+            "titulo": "Lavender: Usefulness and Safety",
+            "revista_o_institucion": "National Institutes of Health (NIH), EE. UU.",
+            "identificador": "Hoja informativa oficial NCCIH",
+            "que_explora": "Síntesis institucional sobre usos tradicionales de la lavanda en aromaterapia, alcance real de la evidencia científica actual y criterios de uso seguro.",
+            "url": "https://www.nccih.nih.gov/health/lavender"
+          }
+        ]
+      },
+      "datos_curiosos": [
+        "La lavanda verdadera (Lavandula angustifolia) suele tener un aroma más dulce y suave que el lavandín (un híbrido más rico en alcanfor), por eso es la preferida para rituales de noche.",
+        "Los antiguos romanos perfumaban con lavanda sus termas y su ropa recién lavada; de ahí nace directamente la palabra 'lavanda'.",
+        "Sus flores secas conservan el aroma durante meses porque las pequeñas glándulas que almacenan el aceite esencial quedan protegidas en el cáliz floral."
+      ],
+      "uso_seguro": {
+        "formas_de_uso_cotidiano": [
+          "Difusor nocturno: 3 a 5 gotas con agua entre 20 y 30 minutos antes de acostarte.",
+          "Bruma suave para textiles: 2 gotas agitadas en agua limpia (ideal con un dispersante) rociadas a distancia sobre cortinas o cobijas.",
+          "Masaje aromático: 1 gota diluida en una cucharada de aceite vegetal portador para muñecas, cuello o planta de los pies."
+        ],
+        "dilucion_orientativa": "Para adultos: 1 % a 2 % en aceite vegetal portador. Aunque suele considerarse uno de los aceites más suaves, las guías de seguridad recomiendan diluirlo siempre para evitar sensibilización con el tiempo.",
+        "precauciones_clave": [
+          "Uso externo y ambiental únicamente; no ingerir.",
+          "Realizar prueba previa en una zona pequeña de la piel antes de usar diluido, especialmente en pieles sensibles.",
+          "Mantener fuera del alcance de niños pequeños y mascotas; al difundir en casa con gatos o perros, usar dosis bajas y ventilación abierta.",
+          "Evitar el contacto con ojos y mucosas."
+        ]
+      },
+      "productos_natuaroma": [
+        {
+          "slug": "aceite-esencial-lavanda",
+          "nombre": "Aceite Esencial de Lavanda",
+          "presentacion": "5 ml",
+          "rol_en_producto": "Ingrediente único para difusión nocturna y rituales de calma.",
+          "estado_catalogo": "Confirmar especie botánica exacta y método de extracción"
+        },
+        {
+          "slug": "sales-marinas-exfoliantes",
+          "nombre": "Sales Marinas Exfoliantes",
+          "presentacion": "Por confirmar",
+          "rol_en_producto": "Una de las variedades aromáticas registradas en la etiqueta histórica.",
+          "estado_catalogo": "Confirmar variedades activas y peso neto"
+        }
+      ],
+      "seo": {
+        "meta_title": "Lavanda en aromaterapia: origen, ciencia y uso nocturno | Natuaroma",
+        "meta_description": "Descubre el origen de la lavanda, por qué su perfil en linalol acompaña las noches tranquilas, qué exploran los estudios y cómo usarla en casa.",
+        "keywords_principales": [
+          "aceite esencial de lavanda Colombia",
+          "lavanda para dormir aromaterapia",
+          "linalol lavanda propiedades aromáticas",
+          "aceite esencial lavanda Natuaroma"
+        ]
+      },
+      "preguntas_frecuentes": [
+        {
+          "pregunta": "¿Por qué la lavanda se asocia tanto con la noche y el descanso?",
+          "respuesta": "Por tradición y por su perfil aromático: es rica en linalol y acetato de linalilo, dos moléculas de nota floral suave y cálida que la literatura en aromaterapia estudia por su vínculo con la sensación de calma. Usarla siempre a la misma hora ayuda además a crear una señal sensorial de cierre del día."
+        },
+        {
+          "pregunta": "¿La lavanda crece en Colombia?",
+          "respuesta": "Es una planta originaria del Mediterráneo, pero se cultiva en Colombia como especie introducida, sobre todo en zonas andinas frescas (entre 1.800 y 2.800 m s. n. m.) con buen drenaje y abundante sol."
+        },
+        {
+          "pregunta": "¿Puedo poner gotas puras de lavanda directo en la almohada o en la piel?",
+          "respuesta": "En la piel lo más seguro es diluir siempre 1 gota en un aceite vegetal portador para evitar irritación o sensibilización. En textiles, aplica 1 o 2 gotas en un pañuelo o esquina alejada de los ojos (algunos aceites puros pueden dejar marca leve en telas delicadas)."
+        }
+      ],
+      "hooks_venta_honestos": [
+        "El gesto de 30 segundos que le avisa a tu cuarto —y a tu cabeza— que el día ya terminó.",
+        "Floral, limpia y sin empalagar: lavanda pura pensada para noches sin afán.",
+        "Tres gotas en el difusor antes de apagar la luz: así empieza una rutina nocturna que sí provoca repetir."
+      ],
+      "fuentes": [
+        {
+          "nombre": "PubMed Central · Systematic Review on Lavender Aromatherapy (2022)",
+          "detalle": "Revisión sistemática sobre calidad, métodos de inhalación y efectos cognitivos/emocionales explorados (PMID: 34611999 · PMCID: PMC9291879).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34611999/"
+        },
+        {
+          "nombre": "NCCIH · National Institutes of Health (NIH)",
+          "detalle": "Hoja informativa sobre lavanda, usos tradicionales, evidencia científica y seguridad.",
+          "url": "https://www.nccih.nih.gov/health/lavender"
+        },
+        {
+          "nombre": "Catálogo de Plantas y Líquenes de Colombia · UNAL",
+          "detalle": "Referencia de Lavandula angustifolia Mill. como especie introducida y cultivada en pisos andinos de Colombia.",
+          "url": "https://catalogoplantasdecolombia.unal.edu.co/"
+        },
+        {
+          "nombre": "Tisserand Institute · Dilution & Topical Safety",
+          "detalle": "Recomendaciones sobre dilución dérmica y prevención de sensibilización en aceites esenciales.",
+          "url": "https://tisserandinstitute.org/safety-guidelines/"
+        }
+      ]
+    },
+    {
+      "slug": "romero",
+      "nombre": "Romero",
+      "nombre_cientifico": "Salvia rosmarinus Spenn. (sinónimo clásico: Rosmarinus officinalis L.)",
+      "familia_botanica": "Lamiaceae",
+      "resumen_sensorial": "Hojas finas y resinosas con un perfume herbal, nítido y campestre que despierta las mañanas y acompaña espacios de enfoque y cuidado diario.",
+      "origen_y_colombia": {
+        "estatus_en_colombia": "Introducida y cultivada (no nativa, no endémica)",
+        "origen_geografico": "Nativo de las costas y laderas soleadas de la región mediterránea.",
+        "como_llego_a_colombia": "Fue introducido en América Latina y en Colombia durante el periodo colonial español como hierba culinaria, aromática y de huerta doméstica. No hay un año puntual documentado de su primer registro en el país, pero su rusticidad permitió que se arraigara desde temprano en huertas campesinas y jardines andinos."
+      },
+      "historia_y_cultura_de_uso": "Su antiguo nombre 'Rosmarinus' significa 'rocío de mar', porque crecía silvestre en acantilados frente al Mediterráneo. Desde la Grecia clásica se le conoció como la hierba asociada a la memoria y la claridad: los estudiantes llevaban ramitas de romero durante sus lecturas. En Colombia forma parte esencial de la herbolaria casera, tanto en la cocina tradicional como en enjuagues capilares artesanales y baños aromáticos de finca.",
+      "cultivo_y_cosecha": {
+        "donde_se_cultiva_colombia": "Se cultiva con facilidad en climas templados y fríos moderados de los Andes colombianos (aproximadamente entre 1.200 y 2.400 m s. n. m.), incluyendo huertas campesinas y cultivos agroecológicos del Eje Cafetero (Quindío, Caldas y Risaralda).",
+        "como_se_cultiva_y_destila": "Arbusto perenne leñoso, amante del sol directo y de suelos sueltos con excelente drenaje. Se cosechan las ramas tiernas y hojas aromáticas —cuando concentran mayor proporción de aceite esencial— y se destilan por arrastre de vapor para obtener una esencia verde, alcanforada y seca."
+      },
+      "perfil_aromatico": {
+        "salida": "Herbal intenso, fresco y ligeramente alcanforado",
+        "corazon": "Verde aromático y resinoso",
+        "fondo": "Amaderado seco y cálido",
+        "compuestos_volatiles_principales": [
+          "1,8-cineol",
+          "alcanfor",
+          "alfa-pineno",
+          "borneol (la proporción varía según el quimiotipo)"
+        ]
+      },
+      "propiedades_aromaticas_y_estudios": {
+        "uso_tradicional_cotidiano": "Tradicionalmente se usa en aromaterapia matutina para acompañar jornadas de estudio o trabajo, en masajes aromáticos diluidos y en fórmulas cotidianas de limpieza capilar por su sensación de frescura limpia.",
+        "que_explora_la_ciencia": "Equipos de investigación como el de Mark Moss en la Universidad de Northumbria (Reino Unido) han publicado ensayos en adultos sanos que exploran la relación entre inhalar el aroma del aceite esencial de romero, la presencia de 1,8-cineol en plasma y el desempeño en tareas de memoria y estado de alerta subjetivo. Son hallazgos experimentales interesantes sobre aromaterapia ambiental, no indicaciones clínicas.",
+        "estudios_citados": [
+          {
+            "autores": "Moss, M., Cook, J., Wesnes, K., & Duckett, P.",
+            "anio": 2003,
+            "titulo": "Aromas of rosemary and lavender essential oils differentially affect cognition and mood in healthy adults",
+            "revista_o_institucion": "International Journal of Neuroscience, 113(1), 15–38",
+            "identificador": "PMID: 12690999",
+            "que_explora": "Ensayo experimental en adultos sanos que comparó el aroma de romero frente a lavanda y un grupo control, observando diferencias en tareas de memoria y percepción de alerta.",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/12690999/"
+          },
+          {
+            "autores": "Moss, M., & Oliver, L.",
+            "anio": 2012,
+            "titulo": "Plasma 1,8-cineole correlates with cognitive performance following exposure to rosemary essential oil aroma",
+            "revista_o_institucion": "Therapeutic Advances in Psychopharmacology, 2(3), 103–113",
+            "identificador": "PMID: 23983963 · PMCID: PMC3736918",
+            "que_explora": "Estudio que analiza la correlación entre el 1,8-cineol absorbido tras inhalar aroma de romero y la velocidad y precisión en pruebas cognitivas.",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/23983963/"
+          }
+        ]
+      },
+      "datos_curiosos": [
+        "En 2017 la botánica moderna reclasificó oficialmente el romero dentro del género Salvia (Salvia rosmarinus), demostrando por análisis genético que es pariente directo de las salvias.",
+        "Su apodo de 'hierba del recuerdo' ya aparecía en obras de William Shakespeare ('Hamlet') siglos antes de que existieran estudios modernos sobre su aroma.",
+        "Al frotar una sola hoja entre los dedos se rompen tricomas glandulares microscópicos que liberan al instante su perfume herbal y resinoso."
+      ],
+      "uso_seguro": {
+        "formas_de_uso_cotidiano": [
+          "Difusor en el escritorio: 3 a 4 gotas en agua durante bloques de lectura, estudio o trabajo creativo.",
+          "Inhalación en pausa: 1 gota en un pañuelo de tela sin tocar la piel ni los ojos.",
+          "Cuidado diario: 1 gota mezclada en el momento dentro de una porción individual de shampoo o diluida en aceite vegetal portador."
+        ],
+        "dilucion_orientativa": "Para adultos sanos: 1 % a 2 % en aceite portador. Hacer prueba de sensibilidad antes de aplicar en piel o cuero cabelludo.",
+        "precauciones_clave": [
+          "Uso externo únicamente; no ingerir el aceite esencial.",
+          "Evitar su uso en niños pequeños (especialmente menores de 6 años en quimiotipos ricos en alcanfor o 1,8-cineol) y consultar con un profesional en embarazo o antecedentes convulsivos.",
+          "Mantener fuera del alcance de niños y mascotas; ventilar siempre los espacios al difundir.",
+          "Evitar el contacto con ojos y mucosas."
+        ]
+      },
+      "productos_natuaroma": [
+        {
+          "slug": "aceite-esencial-romero",
+          "nombre": "Aceite Esencial de Romero",
+          "presentacion": "5 ml",
+          "rol_en_producto": "Ingrediente único para difusión de enfoque y rutinas botánicas.",
+          "estado_catalogo": "Confirmar especie/quimiotipo y método de destilación"
+        },
+        {
+          "slug": "shampoo-romero",
+          "nombre": "Shampoo de Romero",
+          "presentacion": "280 ml",
+          "rol_en_producto": "Aporta el carácter herbal limpio del lavado diario.",
+          "estado_catalogo": "Confirmar fórmula INCI definitiva frente a etiqueta actual"
+        }
+      ],
+      "seo": {
+        "meta_title": "Romero en aromaterapia: aroma, enfoque y usos | Natuaroma",
+        "meta_description": "Explora la historia del romero (Salvia rosmarinus), su cultivo en los Andes colombianos, los estudios sobre su aroma y cómo usarlo con seguridad.",
+        "keywords_principales": [
+          "aceite esencial de romero Colombia",
+          "romero aromaterapia concentración",
+          "Salvia rosmarinus aceite esencial",
+          "shampoo de romero herbal Quindío"
+        ]
+      },
+      "preguntas_frecuentes": [
+        {
+          "pregunta": "¿Por qué muchas personas usan romero en el difusor mientras estudian o trabajan?",
+          "respuesta": "Porque su aroma herbal, nítido y ligeramente alcanforado se asocia tradicionalmente con una sensación de claridad y frescura mental. Además, investigaciones como las de Mark Moss (2003 y 2012) han explorado el vínculo entre el aroma de romero y el desempeño en tareas de atención y memoria en adultos sanos."
+        },
+        {
+          "pregunta": "¿El romero es nativo de Colombia?",
+          "respuesta": "No, es originario de la región mediterránea y llegó a Colombia durante la época colonial. Sin embargo, se adaptó tan bien a los pisos térmicos andinos y al Eje Cafetero que hoy hace parte habitual de nuestras huertas."
+        },
+        {
+          "pregunta": "¿Puedo mezclar aceite esencial de romero directamente en todo el frasco de shampoo?",
+          "respuesta": "Es más práctico y controlado mezclar 1 sola gota en la porción de shampoo que vas a usar en la palma de la mano en ese momento, enjuagando bien y evitando los ojos, o elegir directamente el Shampoo de Romero ya formulado."
+        }
+      ],
+      "hooks_venta_honestos": [
+        "El aroma herbal que convierte tu escritorio en un lugar donde sí provocan las mañanas.",
+        "Fresco, campestre y sin adornos: romero puro para despejar la mente entre reuniones.",
+        "De la huerta andina a tu ducha o tu difusor: un clásico herbal que nunca falla."
+      ],
+      "fuentes": [
+        {
+          "nombre": "PubMed · Moss, M. et al. (2003)",
+          "detalle": "Aromas of rosemary and lavender essential oils differentially affect cognition and mood in healthy adults (PMID: 12690999).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12690999/"
+        },
+        {
+          "nombre": "PubMed Central · Moss, M. & Oliver, L. (2012)",
+          "detalle": "Plasma 1,8-cineole correlates with cognitive performance following exposure to rosemary essential oil aroma (PMID: 23983963 · PMCID: PMC3736918).",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3736918/"
+        },
+        {
+          "nombre": "Catálogo de Plantas y Líquenes de Colombia · UNAL",
+          "detalle": "Registro de Rosmarinus officinalis L. / Salvia rosmarinus como especie introducida y cultivada en Colombia.",
+          "url": "https://catalogoplantasdecolombia.unal.edu.co/"
+        },
+        {
+          "nombre": "Tisserand Institute · Safety Guidelines",
+          "detalle": "Precauciones de dilución y uso de aceites esenciales con 1,8-cineol y alcanfor.",
+          "url": "https://tisserandinstitute.org/safety-guidelines/"
+        }
+      ]
+    },
+    {
+      "slug": "cipres",
+      "nombre": "Ciprés",
+      "nombre_cientifico": "Cupressus lusitanica Mill. o Cupressus sempervirens L. (confirmar especie exacta destilada por Natuaroma)",
+      "familia_botanica": "Cupressaceae",
+      "resumen_sensorial": "Ramas verdes y resinosas que huelen a bosque de niebla, madera húmeda y quietud andina en tardes de lluvia.",
+      "origen_y_colombia": {
+        "estatus_en_colombia": "Introducida y cultivada (no nativa, no endémica)",
+        "origen_geografico": "Cupressus lusitanica (el más frecuente en los Andes colombianos) es nativo de Mesoamérica (México y Centroamérica), mientras que Cupressus sempervirens es nativo del Mediterráneo oriental.",
+        "como_llego_a_colombia": "Cupressus lusitanica fue propagado ampliamente en Colombia entre finales del siglo XIX y el siglo XX en viveros, fincas cafeteras, linderos, cortavientos y planes forestales andinos, mientras que Cupressus sempervirens llegó principalmente como árbol ornamental para parques y haciendas. No existe un año único documentado de primera entrada; en la cordillera colombiana la única conífera verdaderamente nativa es el pino romerón (Retrophyllum rospigliosii)."
+      },
+      "historia_y_cultura_de_uso": "En la cultura mediterránea clásica el ciprés simbolizó longevidad y serenidad por su madera duradera y su follaje siempre verde. En el Quindío y especialmente en las laderas de Salento, las hileras de cipreses que bordean caminos rurales y fincas se integraron durante generaciones a la memoria visual y olfativa de la montaña: su perfume resinoso al caer la llovizna es uno de los aromas más reconocibles del campo alto andino.",
+      "cultivo_y_cosecha": {
+        "donde_se_cultiva_colombia": "Muy extendido en zonas frías y templado-frías de la región andina colombiana (entre 1.600 y 2.800 m s. n. m.), con presencia habitual en el Quindío, Salento, Antioquia y Cundinamarca, en cortavientos, linderos y plantaciones forestales.",
+        "como_se_cultiva_y_destila": "El aceite esencial se extrae por destilación por arrastre de vapor a partir de las ramitas jóvenes y el follaje escamoso (a menudo aprovechando podas de mantenimiento, lo que valoriza biomasa que de otro modo se desperdiciaría)."
+      },
+      "perfil_aromatico": {
+        "salida": "Verde fresco de agujas y ramas recién podadas",
+        "corazon": "Resinoso, limpio y balsámico",
+        "fondo": "Amaderado sereno y terroso",
+        "compuestos_volatiles_principales": [
+          "alfa-pineno (habitualmente entre 30 % y 60 % según especie y parte destilada)",
+          "delta-3-careno",
+          "limoneno",
+          "mirceno y cedrol en proporciones menores"
+        ]
+      },
+      "propiedades_aromaticas_y_estudios": {
+        "uso_tradicional_cotidiano": "Tradicionalmente se usa en difusión ambiental para crear atmósferas de bosque, orden y calma, en mezclas con cítricos (como naranja o limón) y en masajes corporales diluidos después de jornadas largas.",
+        "que_explora_la_ciencia": "La literatura indexada en PubMed analiza la composición química de los aceites esenciales de Cupressus —destacando su riqueza en alfa-pineno y otros monoterpenos— y explora su comportamiento antimicrobiano y antioxidante en pruebas de laboratorio (in vitro), así como la manera en que los terpenos de bosque (como el alfa-pineno) se estudian en investigaciones sobre relajación ambiental y baños de bosque. Estos hallazgos no representan promesas clínicas.",
+        "estudios_citados": [
+          {
+            "autores": "Selim, S. A., Adam, M. E., Hassan, S. M., & Albalawi, A. R.",
+            "anio": 2014,
+            "titulo": "Chemical composition, antimicrobial and antibiofilm activity of the essential oil and methanol extract of the Mediterranean cypress (Cupressus sempervirens L.)",
+            "revista_o_institucion": "BMC Complementary and Alternative Medicine",
+            "identificador": "PMID: 24890383",
+            "que_explora": "Caracteriza por cromatografía el perfil rico en alfa-pineno del aceite esencial de ciprés y analiza su actividad antimicrobiana en ensayos de laboratorio.",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/24890383/"
+          },
+          {
+            "autores": "Ben Nejma, A., et al.",
+            "anio": 2023,
+            "titulo": "Antioxidant, antibacterial and insecticidal activities of cypress (Cupressus sempervirens L.) essential oil",
+            "revista_o_institucion": "International Journal of Environmental Health Research (indexado en PubMed)",
+            "identificador": "PMID: 37115147",
+            "que_explora": "Estudia la composición de monoterpenos (alfa-pineno, delta-3-careno) y las propiedades antioxidantes y antimicrobianas in vitro del aceite esencial de ciprés.",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37115147/"
+          }
+        ]
+      },
+      "datos_curiosos": [
+        "Aunque su nombre científico sea Cupressus lusitanica ('de Lusitania', antiguo nombre de Portugal), el árbol en realidad es americano (de México y Centroamérica): recibió ese nombre porque los botánicos europeos lo describieron en el siglo XVII desde ejemplares cultivados en Portugal.",
+        "El alfa-pineno —su molécula aromática más abundante— es el mismo compuesto que da su olor inconfundible a los paseos por bosques de coníferas después de la lluvia.",
+        "Al destilar ramas provenientes de podas forestales o de linderos de finca, el ciprés permite obtener un aroma profundo sin talar el árbol."
+      ],
+      "uso_seguro": {
+        "formas_de_uso_cotidiano": [
+          "Difusor: 3 a 5 gotas en agua para ambientar la sala o el estudio en tardes frescas o lluviosas.",
+          "Mezcla equilibrada: combina 2 gotas de ciprés con 2 gotas de naranja o eucalipto en el difusor.",
+          "Masaje aromático: diluye siempre 1 gota en una cucharada de aceite vegetal portador."
+        ],
+        "dilucion_orientativa": "Para adultos sanos: 1 % a 2 % en aceite portador. Conservar el frasco bien cerrado y lejos de la luz y el calor para evitar oxidación de sus monoterpenos (los aceites oxidados pueden irritar la piel).",
+        "precauciones_clave": [
+          "Uso externo y ambiental únicamente; no ingerir.",
+          "Hacer prueba previa de sensibilidad en el antebrazo antes de usar diluido sobre la piel.",
+          "Guardar bien tapado en lugar fresco: los aceites ricos en pinenos se oxidan con el aire y el sol.",
+          "Mantener lejos de niños pequeños, ojos y mascotas; si se difunde en casa con mascotas, ventilar bien y dejar salida libre."
+        ]
+      },
+      "productos_natuaroma": [
+        {
+          "slug": "aceite-esencial-cipres",
+          "nombre": "Aceite Esencial de Ciprés",
+          "presentacion": "5 ml",
+          "rol_en_producto": "Ingrediente único amaderado y boscoso.",
+          "estado_catalogo": "Confirmar especie exacta (C. lusitanica o C. sempervirens)"
+        },
+        {
+          "slug": "ambientador-siete-yerbas",
+          "nombre": "Ambientador Siete Yerbas",
+          "presentacion": "120 ml",
+          "rol_en_producto": "Aporta cuerpo verde y estructura boscosa en el corazón de la mezcla.",
+          "estado_catalogo": "Confirmado en etiqueta (pendiente base líquida)"
+        },
+        {
+          "slug": "ambientador-brisas-andinas",
+          "nombre": "Ambientador Brisas Andinas",
+          "presentacion": "Por confirmar",
+          "rol_en_producto": "Aporta la nota verde de montaña junto a cítricos y cardamomo.",
+          "estado_catalogo": "Según catálogo anterior; confirmar presentación y base"
+        },
+        {
+          "slug": "shampoo-romero",
+          "nombre": "Shampoo de Romero",
+          "presentacion": "280 ml",
+          "rol_en_producto": "Aporta fondo verde suave según formulación del catálogo anterior.",
+          "estado_catalogo": "Confirmar fórmula INCI definitiva"
+        },
+        {
+          "slug": "crema-miorrelajante",
+          "nombre": "Crema Miorrelajante",
+          "presentacion": "280 ml",
+          "rol_en_producto": "Aporta calidez amaderada junto a eucalipto y pronto alivio.",
+          "estado_catalogo": "Según catálogo anterior; confirmar INCI"
+        }
+      ],
+      "seo": {
+        "meta_title": "Ciprés en aromaterapia: aroma de bosque andino y usos | Natuaroma",
+        "meta_description": "Conoce el ciprés en Colombia y Salento, su perfil aromático rico en alfa-pineno, qué exploran los estudios y cómo usarlo con seguridad en casa.",
+        "keywords_principales": [
+          "aceite esencial de ciprés Colombia",
+          "ciprés Salento Quindío aroma",
+          "alfa-pineno aceite esencial ciprés",
+          "aromaterapia aroma a bosque"
+        ]
+      },
+      "preguntas_frecuentes": [
+        {
+          "pregunta": "¿A qué huele exactamente el aceite esencial de ciprés?",
+          "respuesta": "Huele a bosque fresco después de la lluvia: una mezcla limpia de hojas verdes, resina suave y madera serena, sin resultar dulce ni invasiva. Combina muy bien con naranja, limón o lavanda."
+        },
+        {
+          "pregunta": "¿El ciprés que vemos en Salento y el Quindío es nativo de Colombia?",
+          "respuesta": "No. El más común en los Andes colombianos (Cupressus lusitanica) es nativo de México y Centroamérica y fue introducido en Colombia entre finales del siglo XIX y el siglo XX para linderos, cortavientos y uso forestal. Hoy forma parte habitual del paisaje rural andino."
+        },
+        {
+          "pregunta": "¿Cómo conservar el aceite esencial de ciprés para que mantenga su aroma limpio?",
+          "respuesta": "Guárdalo bien cerrado, en su frasco oscuro, lejos del sol directo y del calor. Al ser rico en monoterpenos como el alfa-pineno, protegerlo del aire y la luz evita que se oxide y conserve intacta su frescura."
+        }
+      ],
+      "hooks_venta_honestos": [
+        "El olor de un camino entre árboles en Salento después de la lluvia, en un frasco de 5 ml.",
+        "Madera serena y hojas verdes para bajarle el ruido a la sala en tardes grises.",
+        "Si los aromas dulces no son lo tuyo, el ciprés es bosque puro y sobrio para tu casa."
+      ],
+      "fuentes": [
+        {
+          "nombre": "PubMed · Selim, S. A. et al. (2014)",
+          "detalle": "Chemical composition, antimicrobial and antibiofilm activity of Cupressus sempervirens essential oil (PMID: 24890383).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24890383/"
+        },
+        {
+          "nombre": "PubMed · Evaluación fitoquímica y antibacteriana de Cupressus (2023)",
+          "detalle": "Perfil de alfa-pineno y actividad antioxidante/antibacteriana in vitro (PMID: 37115147).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37115147/"
+        },
+        {
+          "nombre": "Catálogo de Plantas y Líquenes de Colombia · UNAL",
+          "detalle": "Distribución y estatus de especies introducidas de Cupressus frente a coníferas nativas de Colombia.",
+          "url": "https://catalogoplantasdecolombia.unal.edu.co/"
+        },
+        {
+          "nombre": "Tisserand Institute · Oxidation & Essential Oil Storage",
+          "detalle": "Criterios de conservación y seguridad dérmica para aceites ricos en alfa-pineno.",
+          "url": "https://tisserandinstitute.org/safety-guidelines/"
+        }
+      ]
+    },
+    {
+      "slug": "menta-piperita",
+      "alias_slug_actual": "menta",
+      "nombre": "Menta piperita",
+      "nombre_cientifico": "Mentha × piperita L. (híbrido natural; confirmar con Álvaro si el lote comercial de 'Aceite Esencial de Menta' es Mentha × piperita o Mentha spicata)",
+      "familia_botanica": "Lamiaceae",
+      "resumen_sensorial": "Frescura fría, nítida y crujiente que despierta los sentidos al instante y renueva el aire pesado en tardes de cansancio.",
+      "origen_y_colombia": {
+        "estatus_en_colombia": "Introducida y cultivada (no nativa, no endémica)",
+        "origen_geografico": "Híbrido natural espontáneo entre la menta acuática (Mentha aquatica) y la hierbabuena (Mentha spicata), documentado por primera vez en Inglaterra a finales del siglo XVII.",
+        "como_llego_a_colombia": "Las especies del género Mentha de origen europeo fueron introducidas en América durante el periodo colonial para huertas domésticas, infusiones y cocina. No hay un registro de año exacto para la llegada específica de Mentha × piperita a Colombia, pero hoy se encuentra ampliamente adaptada y cultivada en climas templados y fríos andinos."
+      },
+      "historia_y_cultura_de_uso": "Las mentas acompañan al ser humano desde el antiguo Egipto, Grecia y Roma, donde perfumaban mesas, baños e infusiones después de comer. Cuando en el siglo XVII apareció la menta piperita —mucho más intensa en mentol que la hierbabuena común—, se volvió indispensable en la herbolaria moderna. En Colombia convive en huertas caseras junto a la yerbabuena y es uno de los aromas más queridos para dar un golpe de frescura a la jornada.",
+      "cultivo_y_cosecha": {
+        "donde_se_cultiva_colombia": "Crece muy bien en pisos térmicos templados y fríos moderados de Colombia (aproximadamente entre 1.500 y 2.800 m s. n. m.), incluyendo pequeñas huertas y cultivos aromáticos de los Andes y zonas altas del Eje Cafetero (Quindío, Risaralda y Caldas).",
+        "como_se_cultiva_y_destila": "Planta herbácea vigorosa que se propaga de forma vegetativa por estolones (al ser híbrida suele ser estéril). Prefiere suelos húmedos pero bien drenados y buena luz. Sus hojas y partes aéreas se cosechan justo antes o al inicio de la floración y se destilan por arrastre de vapor para obtener su aceite rico en mentol."
+      },
+      "perfil_aromatico": {
+        "salida": "Mentolada intensa, fría y penetrante",
+        "corazon": "Verde crujiente de hoja fresca",
+        "fondo": "Limpio y sutilmente dulce",
+        "compuestos_volatiles_principales": [
+          "mentol (habitualmente entre 35 % y 50 % en M. × piperita)",
+          "mentona (aproximadamente 10 % a 30 %)",
+          "1,8-cineol y acetato de mentilo en menor proporción"
+        ]
+      },
+      "propiedades_aromaticas_y_estudios": {
+        "uso_tradicional_cotidiano": "Tradicionalmente se usa en aromaterapia para refrescar ambientes cargados, acompañar tardes de trabajo o lectura cuando aparece el cansancio y aportar una sensación fría y ligera en pausas cotidianas.",
+        "que_explora_la_ciencia": "Estudios controlados en adultos sanos —como los de Mark Moss (2008) y David O. Kennedy (2018)— exploran cómo el aroma y los terpenos volátiles de Mentha × piperita influyen en la percepción de alerta, la fatiga mental subjetiva y pruebas de atención sostenida. Por su parte, el NCCIH (NIH) resume sus usos tradicionales y advierte sobre el manejo seguro del mentol concentrado.",
+        "estudios_citados": [
+          {
+            "autores": "Moss, M., Hewitt, S., Moss, L., & Wesnes, K.",
+            "anio": 2008,
+            "titulo": "Modulation of cognitive performance and mood by aromas of peppermint and ylang-ylang",
+            "revista_o_institucion": "International Journal of Neuroscience, 118(1), 59–77",
+            "identificador": "PMID: 18041606",
+            "que_explora": "Ensayo controlado en adultos sanos donde el aroma de menta piperita se asoció con mayor alerta subjetiva y mejor rendimiento en tareas de memoria frente al control.",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18041606/"
+          },
+          {
+            "autores": "Kennedy, D., Okello, E., Chazot, P., Howes, M.-J., Ohiomokhare, S., Jackson, P., Haskell-Ramsay, C., Khan, J., Forster, J., & Wightman, E.",
+            "anio": 2018,
+            "titulo": "Volatile Terpenes and Brain Function: Investigation of the Cognitive and Mood Effects of Mentha × Piperita L. Essential Oil with In Vitro Properties Relevant to Central Nervous System Function",
+            "revista_o_institucion": "Nutrients, 10(8), 1029",
+            "identificador": "PMID: 30087294",
+            "que_explora": "Investiga cómo los terpenos volátiles de Mentha × piperita se relacionan con la atención sostenida y menor sensación de fatiga mental durante tareas cognitivas prolongadas.",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30087294/"
+          },
+          {
+            "autores": "National Center for Complementary and Integrative Health (NCCIH · NIH)",
+            "anio": 2024,
+            "titulo": "Peppermint Oil: Usefulness and Safety",
+            "revista_o_institucion": "National Institutes of Health (NIH), EE. UU.",
+            "identificador": "Hoja informativa oficial NCCIH",
+            "que_explora": "Panorama institucional sobre usos tradicionales del aceite de menta piperita, alcance de los estudios y precauciones de seguridad (especialmente en bebés y niños).",
+            "url": "https://www.nccih.nih.gov/health/peppermint-oil"
+          }
+        ]
+      },
+      "datos_curiosos": [
+        "La sensación de frío que produce la menta piperita no baja la temperatura real del cuerpo: el mentol activa el receptor sensorial TRPM8 de la piel y la nariz, enviando al cerebro la misma señal que el aire frío.",
+        "La menta piperita es un cruce natural entre dos mentas distintas y casi no produce semillas fértiles; por eso casi todas las plantas cultivadas del mundo se multiplican por esquejes o estolones.",
+        "A diferencia de la hierbabuena común (Mentha spicata), la menta piperita contiene mucho más mentol y menos carvona, lo que explica su frescura más intensa y cortante."
+      ],
+      "uso_seguro": {
+        "formas_de_uso_cotidiano": [
+          "Difusor: 2 a 4 gotas con agua para refrescar la oficina, el estudio o la sala (es intensa, basta poca cantidad).",
+          "Pausa rápida: 1 gota en un pañuelo de tela, inhalando suave y sin tocar el rostro.",
+          "Contacto dérmico puntual: siempre diluido (1 gota en una cucharada de aceite vegetal portador) en nuca o muñecas, lejos de los ojos, lavando las manos después."
+        ],
+        "dilucion_orientativa": "Para adultos sanos: 0,5 % a 2 % en aceite vegetal portador. Nunca aplicar puro ni cerca de los ojos.",
+        "precauciones_clave": [
+          "Uso externo y ambiental únicamente; no ingerir el aceite esencial.",
+          "Precaución estricta con bebés y niños pequeños: debido a su alto contenido de mentol, guías como el NCCIH y el Tisserand Institute advierten no aplicar ni difundir menta piperita cerca del rostro de lactantes y niños menores de 3 a 6 años.",
+          "Evitar estrictamente ojos, rostro y mucosas; lavarse las manos tras manipularlo.",
+          "Mascotas: mantener fuera de su alcance y evitar difundir en espacios cerrados con gatos, perros pequeños o aves."
+        ]
+      },
+      "productos_natuaroma": [
+        {
+          "slug": "aceite-esencial-menta",
+          "nombre": "Aceite Esencial de Menta",
+          "presentacion": "5 ml",
+          "rol_en_producto": "Ingrediente único de frescura intensa para difusión y pausas activas.",
+          "estado_catalogo": "Confirmar especie exacta en etiqueta (Mentha × piperita o Mentha spicata); en portafolio histórico de Natuaroma figura menta piperita."
+        }
+      ],
+      "seo": {
+        "meta_title": "Menta piperita en aromaterapia: frescura, estudios y uso | Natuaroma",
+        "meta_description": "Conoce la menta piperita (Mentha × piperita), por qué su mentol da sensación fría, qué exploran los estudios sobre alerta y cómo usarla con seguridad.",
+        "keywords_principales": [
+          "aceite esencial de menta piperita Colombia",
+          "menta piperita aromaterapia enfoque",
+          "mentol propiedades aromáticas estudios",
+          "aceite esencial menta Natuaroma"
+        ]
+      },
+      "preguntas_frecuentes": [
+        {
+          "pregunta": "¿Cuál es la diferencia entre menta piperita y hierbabuena?",
+          "respuesta": "La hierbabuena (Mentha spicata) es más dulce y suave, muy usada en cocina; la menta piperita (Mentha × piperita) es un híbrido natural con un porcentaje mucho mayor de mentol, lo que le da su aroma frío, nítido y penetrante."
+        },
+        {
+          "pregunta": "¿Por qué conviene usar pocas gotas de menta en el difusor?",
+          "respuesta": "Porque su perfil mentolado es muy potente y volátil. Con 2 a 4 gotas en un difusor con agua basta para refrescar toda una habitación sin saturar los sentidos."
+        },
+        {
+          "pregunta": "¿Se puede usar aceite esencial de menta cerca de bebés o niños pequeños?",
+          "respuesta": "No es recomendable. Por su alta concentración de mentol, organismos como el NIH/NCCIH y expertos en seguridad aromática aconsejan evitar su aplicación o difusión cerca de bebés y niños pequeños."
+        }
+      ],
+      "hooks_venta_honestos": [
+        "El reinicio de las 3 de la tarde sin otra taza de café: dos gotas y el aire cambia.",
+        "Frescura fría y limpia para cuando llevas horas frente a la pantalla.",
+        "Una planta clásica, destilada con rigor, para despertar cualquier cuarto en segundos."
+      ],
+      "fuentes": [
+        {
+          "nombre": "PubMed · Moss, M. et al. (2008)",
+          "detalle": "Modulation of cognitive performance and mood by aromas of peppermint and ylang-ylang (PMID: 18041606).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18041606/"
+        },
+        {
+          "nombre": "PubMed · Kennedy, D. et al. (2018)",
+          "detalle": "Volatile Terpenes and Brain Function: Cognitive and Mood Effects of Mentha × Piperita L. Essential Oil (PMID: 30087294).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30087294/"
+        },
+        {
+          "nombre": "NCCIH · National Institutes of Health (NIH)",
+          "detalle": "Hoja informativa sobre aceite de menta piperita y precauciones de seguridad.",
+          "url": "https://www.nccih.nih.gov/health/peppermint-oil"
+        },
+        {
+          "nombre": "Catálogo de Plantas y Líquenes de Colombia · UNAL",
+          "detalle": "Presencia de especies introducidas y cultivadas del género Mentha en pisos andinos de Colombia.",
+          "url": "https://catalogoplantasdecolombia.unal.edu.co/"
+        }
+      ]
+    },
+    {
+      "slug": "limoncillo",
+      "nombre": "Limoncillo",
+      "nombre_cientifico": "Cymbopogon citratus (DC.) Stapf (en Colombia se llama limoncillo o limonaria según la región; confirmar si Natuaroma diferencia dos especies o variedades en mezclas)",
+      "familia_botanica": "Poaceae",
+      "resumen_sensorial": "Hojas largas y vibrantes con un aroma cítrico verde, luminoso y campestre que evoca las cocinas y tardes soleadas del Eje Cafetero.",
+      "origen_y_colombia": {
+        "estatus_en_colombia": "Introducida y cultivada (no nativa, no endémica)",
+        "origen_geografico": "Nativo de las regiones tropicales del sur y sudeste de Asia (principalmente India y Sri Lanka).",
+        "como_llego_a_colombia": "Introducido en América tropical y Colombia durante la época colonial a través de rutas comerciales y agrícolas europeas; no hay una fecha exacta documentada de su entrada al país. Se aclimató con enorme facilidad en tierras cálidas y templadas, integrándose profundamente en las huertas campesinas y en las sobremesas colombianas."
+      },
+      "historia_y_cultura_de_uso": "Durante siglos ha sido una planta protagónica en la cocina, las infusiones y los aromas del sur y sudeste asiático, donde perfuma caldos, tés y baños aromáticos. En Colombia —especialmente en el Eje Cafetero y el Quindío— una taza caliente de aromática de limoncillo con panela o el olor de sus hojas recién cortadas en la huerta forman parte de la hospitalidad cotidiana de la casa.",
+      "cultivo_y_cosecha": {
+        "donde_se_cultiva_colombia": "Ampliamente cultivado en climas cálidos y templados de toda Colombia (entre 0 y 1.800 m s. n. m., con óptimo desarrollo entre 20 °C y 30 °C), incluyendo fincas agroecológicas y huertas campesinas del Quindío y el Eje Cafetero.",
+        "como_se_cultiva_y_destila": "Gramínea perenne que forma macollas densas de hojas largas y finas; se propaga por división de matas (hijuelos), prefiere sol abundante y suelos francos bien drenados. Las hojas cosechadas en fresco o ligeramente oreadas se destilan por arrastre de vapor para obtener su aceite esencial rico en citral.",
+        "nota_terminologica_colombia": "En Colombia los nombres 'limoncillo' y 'limonaria' suelen usarse como sinónimos para Cymbopogon citratus; dado que algunas mezclas de Natuaroma listan ambos nombres, conviene confirmar con Álvaro si corresponden a dos variedades o especies distintas."
+      },
+      "perfil_aromatico": {
+        "salida": "Cítrica verde, chispeante y fresca",
+        "corazon": "Herbal limpio de hoja recién cortada",
+        "fondo": "Terroso suave y ligeramente cálido",
+        "compuestos_volatiles_principales": [
+          "citral (mezcla natural de los isómeros geranial y neral, habitualmente el componente mayoritario)",
+          "beta-mirceno",
+          "geraniol",
+          "citronelal"
+        ]
+      },
+      "propiedades_aromaticas_y_estudios": {
+        "uso_tradicional_cotidiano": "Tradicionalmente se usa tanto en aromáticas e infusiones reconfortantes como en aromaterapia del hogar para refrescar cocinas, salas y terrazas con una nota cítrica viva y limpia.",
+        "que_explora_la_ciencia": "La literatura científica indexada en PubMed analiza la inhalación de aceite esencial de Cymbopogon citratus (como el ensayo en humanos de Goes et al., 2015) explorando respuestas de calma frente a situaciones de tensión experimental, además de numerosos estudios de laboratorio sobre su compuesto principal, el citral, en pruebas antimicrobianas, antioxidantes y como repelente natural de insectos. Estos estudios no implican propiedades médicas en productos aromáticos.",
+        "estudios_citados": [
+          {
+            "autores": "Goes, T. C., Ursulino, F. R. C., Almeida-Souza, T. H., Alves, P. B., & Teixeira-Silva, F.",
+            "anio": 2015,
+            "titulo": "Effect of Lemongrass Aroma on Experimental Anxiety in Humans",
+            "revista_o_institucion": "The Journal of Alternative and Complementary Medicine, 21(12), 766–773",
+            "identificador": "PMID: 26367460",
+            "que_explora": "Estudio experimental con voluntarios humanos que evaluó la inhalación breve del aroma de Cymbopogon citratus frente a una situación de tensión controlada.",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/26367460/"
+          },
+          {
+            "autores": "Mukarram, M., Choudhary, S., Khan, M. A., Poltronieri, P., Khan, M. M. A., Ali, J., Kurjak, D., & Shahid, M.",
+            "anio": 2022,
+            "titulo": "Lemongrass Essential Oil Components with Antimicrobial and Anticancer Activities (revisión fitoquímica en PMC)",
+            "revista_o_institucion": "Antioxidants (Basel) · indexado en PubMed Central",
+            "identificador": "PMID: 35052524 · PMCID: PMC8773226",
+            "que_explora": "Documenta la química del aceite esencial de Cymbopogon citratus (citral, mirceno, geraniol) y las líneas de investigación in vitro y agroindustriales en torno a sus compuestos volátiles.",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35052524/"
+          }
+        ]
+      },
+      "datos_curiosos": [
+        "Aunque huele intensamente a limón, el limoncillo no es un árbol cítrico: es una gramínea (familia Poaceae), pariente botánico lejano del pasto y del bambú.",
+        "Su aroma cítrico proviene del citral, una mezcla natural de dos moléculas hermanas (geranial y neral) que también se aprecia en la cáscara de limón.",
+        "En la cocina y la aromaterapia del Eje Cafetero es una de las pocas plantas que conecta la taza caliente de la tarde con el perfume fresco de la casa."
+      ],
+      "uso_seguro": {
+        "formas_de_uso_cotidiano": [
+          "Difusor: 3 a 5 gotas en agua para llenar cocinas, salas o terrazas de frescura cítrica verde.",
+          "Mezcla ambiental: 2 gotas de limoncillo con 2 gotas de eucalipto o lavanda.",
+          "En bebida: disfruta únicamente productos alimenticios formulados para ello (como la Aromática Orgánica de Limoncillo), nunca ingieras gotas directas de aceite esencial puro."
+        ],
+        "dilucion_orientativa": "Para uso dérmico en adultos sanos: máxima prudencia y baja dilución (alrededor de 0,5 % a 0,7 %, según guías de Tisserand para aceites ricos en citral) siempre en aceite vegetal portador y con prueba previa en piel.",
+        "precauciones_clave": [
+          "El aceite esencial puro es solo para uso ambiental o externo muy diluido; no ingerir.",
+          "Por su alto contenido de citral, puede resultar irritante o sensibilizante si se aplica concentrado sobre piel sensible o lesionada.",
+          "Mantener fuera del alcance de niños y mascotas; evitar contacto con ojos y mucosas.",
+          "En el caso de la Aromática Orgánica de Limoncillo (producto alimenticio de 400 g), conservar bien cerrada en lugar fresco y seco."
+        ]
+      },
+      "productos_natuaroma": [
+        {
+          "slug": "aromatica-limoncillo",
+          "nombre": "Aromática Orgánica de Limoncillo",
+          "presentacion": "400 g",
+          "rol_en_producto": "Ingrediente aromático verificado en etiqueta junto con panela orgánica.",
+          "estado_catalogo": "Verificado en etiqueta física"
+        },
+        {
+          "slug": "aceite-esencial-limoncillo",
+          "nombre": "Aceite Esencial de Limoncillo",
+          "presentacion": "5 ml (por confirmar)",
+          "rol_en_producto": "Ingrediente único cítrico-herbal para difusión.",
+          "estado_catalogo": "Falta foto de estudio; confirmar presentación en ml y especie exacta"
+        },
+        {
+          "slug": "ambientador-siete-yerbas",
+          "nombre": "Ambientador Siete Yerbas",
+          "presentacion": "120 ml",
+          "rol_en_producto": "Aporta el brillo cítrico-verde de salida junto a naranja y eucalipto.",
+          "estado_catalogo": "Confirmado en etiqueta (pendiente base líquida)"
+        },
+        {
+          "slug": "ambientador-brisas-andinas",
+          "nombre": "Ambientador Brisas Andinas",
+          "presentacion": "Por confirmar",
+          "rol_en_producto": "Parte de la salida cítrica y verde junto a limón y ciprés.",
+          "estado_catalogo": "Según catálogo anterior; confirmar presentación y base"
+        },
+        {
+          "slug": "ciclobacter",
+          "nombre": "Ciclobacter",
+          "presentacion": "20 ml",
+          "rol_en_producto": "Concentrado con aceite de Cymbopogon citratus (principio activo 3 % o más según etiqueta).",
+          "estado_catalogo": "Revisión regulatoria INVIMA y confirmación de vehículo restante pendientes"
+        }
+      ],
+      "seo": {
+        "meta_title": "Limoncillo en aromaterapia y cocina: origen y usos | Natuaroma",
+        "meta_description": "Descubre el limoncillo (Cymbopogon citratus) en el Eje Cafetero, su aroma cítrico rico en citral, qué exploran los estudios y cómo disfrutarlo con seguridad.",
+        "keywords_principales": [
+          "limoncillo aromaterapia Colombia",
+          "aceite esencial de limoncillo Quindío",
+          "aromática orgánica de limoncillo con panela",
+          "Cymbopogon citratus citral usos"
+        ]
+      },
+      "preguntas_frecuentes": [
+        {
+          "pregunta": "¿Limoncillo y limonaria son la misma planta en Colombia?",
+          "respuesta": "En la mayoría de regiones de Colombia ambos nombres se refieren a Cymbopogon citratus, la gramínea aromática de hojas largas con olor a limón. En algunas zonas locales también pueden emplearse para distinguir variedades o plantas aromáticas afines."
+        },
+        {
+          "pregunta": "¿Cuál es la diferencia entre usar el aceite esencial de limoncillo y preparar la Aromática Orgánica de Limoncillo?",
+          "respuesta": "La Aromática Orgánica de Limoncillo (400 g) es un producto alimenticio formulado con panela orgánica y aceite esencial dosificado de forma segura para disolver en agua caliente o fría. El aceite esencial en gotero, en cambio, es un extracto concentrado diseñado solo para difusión ambiental o uso externo muy diluido, nunca para ingerir."
+        },
+        {
+          "pregunta": "¿Por qué el aceite esencial de limoncillo debe diluirse más que otros si toca la piel?",
+          "respuesta": "Porque es rico en citral, una molécula natural que le da su vibrante olor a limón pero que puede irritar pieles sensibles si se aplica sin diluir o en concentraciones altas."
+        }
+      ],
+      "hooks_venta_honestos": [
+        "El olor luminoso de una cocina recién aireada en el Quindío, en difusor o en tu taza de la tarde.",
+        "Cítrico, verde y limpio: el aroma que levanta cualquier espacio sin sentirse artificial.",
+        "Limoncillo y panela orgánica listos en un minuto: la pausa colombiana que sabe a casa."
+      ],
+      "fuentes": [
+        {
+          "nombre": "PubMed · Goes, T. C. et al. (2015)",
+          "detalle": "Effect of Lemongrass Aroma on Experimental Anxiety in Humans (PMID: 26367460).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26367460/"
+        },
+        {
+          "nombre": "Catálogo de Plantas y Líquenes de Colombia · UNAL",
+          "detalle": "Registro de Cymbopogon citratus (DC.) Stapf como especie introducida y cultivada ampliamente en Colombia.",
+          "url": "https://catalogoplantasdecolombia.unal.edu.co/"
+        },
+        {
+          "nombre": "Tisserand Institute · Dermal Limits for Citral-Rich Oils",
+          "detalle": "Guías de dilución segura para aceites esenciales ricos en citral como Cymbopogon citratus.",
+          "url": "https://tisserandinstitute.org/safety-guidelines/"
+        }
+      ]
+    }
+  ]
+}

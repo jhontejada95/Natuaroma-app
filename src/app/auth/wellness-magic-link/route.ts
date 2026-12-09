@@ -4,7 +4,7 @@ import { NextResponse } from 'next/server'
 // Retorna 410 Gone para no romper posibles requests en vuelo.
 export async function POST() {
   return NextResponse.json(
-    { error: 'Este flujo ya no está disponible. Usa /wellness/activar para activar tu acceso.' },
+    { error: 'Este flujo ya no está disponible. Ingresa desde /wellness/login.' },
     { status: 410 }
   )
 }

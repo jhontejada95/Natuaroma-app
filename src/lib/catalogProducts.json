@@ -1,0 +1,670 @@
+{
+  "marca": "Natuaroma",
+  "origen": "Herbolaria quindiana · Salento, Quindío, Colombia",
+  "version": "2026-12-06",
+  "politica_editorial": {
+    "tono": "Cálido, natural, cercano, sin diminutivos ni exageraciones.",
+    "reglas_legales": "Sin afirmaciones médicas ni terapéuticas. Lenguaje sensorial y de bienestar. Sin precios, teléfonos ni direcciones.",
+    "fuentes_verificadas": [
+      "06-documentos/proyectos-especiales/natuaroma-holding/CATALOGO-PRODUCTOS-VIEJO-RAW.txt",
+      "C:/workspace/fotos-natuaroma (etiquetas reales de los 13 envases fotografiados)",
+      "C:/workspace/Natuaroma-app (productImages.ts, storeIngredients.ts, storePreview.ts)"
+    ]
+  },
+  "aprendizajes_investigacion": [
+    "Estructura ganadora del nicho (Saje, Aesop, Weleda, Pranarôm, dōTERRA, Loto del Sur): nombre claro, gancho sensorial breve (<=10 palabras), narrativa olfativa y táctil concreta, notas aromáticas, ritual de uso en pasos cortos, ingredientes transparentes y precauciones directas.",
+    "Longitud ideal: descripciones de 40 a 60 palabras (2 a 3 frases) evocan el aroma y la textura sin saturar la lectura en móvil; el modo de uso en máximo 3 pasos convierte el producto en un hábito cotidiano.",
+    "Voz y diferenciación: Saje conecta con momentos del día; Aesop y Loto del Sur elevan lo diario con precisión sensorial y raíz botánica regional; Weleda y Pranarôm generan confianza con rigor en ingredientes y uso seguro.",
+    "Enfoque legal y de bienestar: las marcas referentes evitan promesas clínicas o de alivio de síntomas y describen atmósferas y sensaciones ('aroma que invita a la calma', 'sensación de frescura'), logrando un posicionamiento más sólido y elegante.",
+    "Limpiadores naturales: convierten la limpieza en un gesto agradable destacando versatilidad en superficies, brillo limpio y aroma cítrico sin vapores sintéticos pesados.",
+    "Transparencia y seguridad: nombrar origen real (herbolaria quindiana, Salento), ingredientes verificados y precauciones claras (niños, no ingerir aceites, comprobación en piel, fotosensibilidad cítrica) genera confianza sin exageraciones.",
+    "Versión en inglés: funciona mejor aún más concisa (25 a 35 palabras), conservando la calidez botánica colombiana y la claridad práctica de uso."
+  ],
+  "productos": [
+    {
+      "slug": "aceite-esencial-eucalipto",
+      "categoria": "Aceites esenciales",
+      "presentacion": "5 ml",
+      "foto_referencia": "C:/workspace/fotos-natuaroma/Aceite Esencial Eucalipto/Front_Eucalipto.png",
+      "flags": {
+        "falta_foto": false,
+        "revisar_ingredientes": true,
+        "notas_revision": "Confirmar especie botánica exacta (p. ej. Eucalyptus globulus) si se incluirá nomenclatura INCI."
+      },
+      "es": {
+        "nombre": "Aceite Esencial de Eucalipto",
+        "frase_gancho": "Aire verde y despejado desde las montañas del Quindío.",
+        "descripcion": "Obtenido por destilación de hojas seleccionadas, este aceite esencial captura el carácter limpio y vigoroso del eucalipto quindiano. Su aroma verde y mentolado renueva el ambiente al instante, ideal para crear una sensación de frescura en el estudio, la ducha o tus pausas de respiración profunda durante la jornada.",
+        "notas_aromaticas": "Salida verde y alcanforada; corazón fresco y herbal; fondo limpio de madera clara.",
+        "como_usarlo": [
+          "Añade de 3 a 5 gotas en tu difusor con agua para ambientar la habitación.",
+          "Coloca 2 gotas en una esquina del piso de la ducha para disfrutar un vapor aromático.",
+          "Para contacto con la piel, diluye siempre 1 gota en una cucharada de aceite vegetal portador."
+        ],
+        "ingredientes": "Aceite esencial de hojas de eucalipto obtenido por destilación (100 % orgánico según etiqueta; confirmar especie botánica exacta).",
+        "precauciones": "Uso externo únicamente. No ingerir. Mantener fuera del alcance de niños y mascotas. Evitar el contacto con ojos y mucosas. Realizar una comprobación previa en una zona reducida de la piel antes de usar diluido."
+      },
+      "en": {
+        "nombre": "Eucalyptus Essential Oil",
+        "frase_gancho": "Crisp green freshness distilled in the Quindío mountains.",
+        "descripcion": "Distilled from selected eucalyptus leaves in Salento, this pure essential oil releases a clean, invigorating green scent. Ideal for diffusers, aromatic showers, and refreshing breathing pauses throughout the day.",
+        "notas_aromaticas": "Crisp camphoraceous top; fresh green herbal heart; clean light-wood base.",
+        "como_usarlo": [
+          "Add 3 to 5 drops to a water diffuser to refresh your space.",
+          "Place 2 drops in the corner of your shower floor for an aromatic steam.",
+          "Dilute 1 drop in a tablespoon of carrier oil before any skin application."
+        ],
+        "ingredientes": "Distilled eucalyptus leaf essential oil (100% organic per label; confirm exact botanical species).",
+        "precauciones": "External use only. Do not ingest. Keep out of reach of children and pets. Avoid eyes and mucous membranes. Patch-test diluted oil on skin before use."
+      }
+    },
+    {
+      "slug": "aceite-esencial-lavanda",
+      "categoria": "Aceites esenciales",
+      "presentacion": "5 ml",
+      "foto_referencia": "C:/workspace/fotos-natuaroma/Aceite Esencial Lavanda/Front_Lavanda.png",
+      "flags": {
+        "falta_foto": false,
+        "revisar_ingredientes": true,
+        "notas_revision": "No figura en el catálogo anterior; confirmar especie botánica exacta (p. ej. Lavandula angustifolia) y método de extracción."
+      },
+      "es": {
+        "nombre": "Aceite Esencial de Lavanda",
+        "frase_gancho": "Serenidad floral para cerrar el día sin prisa.",
+        "descripcion": "Destilado con cuidado para conservar su perfil más amable, el aceite esencial de lavanda envuelve los espacios en un aroma floral, suave y equilibrado. Su fragancia invita a la calma y acompaña momentos de lectura, descanso nocturno o rituales de autocuidado cuando buscas bajar el ritmo del día.",
+        "notas_aromaticas": "Salida floral ligera y fresca; corazón herbal dulce; fondo cálido y balsámico.",
+        "como_usarlo": [
+          "Agrega de 3 a 5 gotas en el difusor media hora antes de descansar.",
+          "Mezcla 2 gotas con agua en un atomizador para perfumar sábanas y cortinas a distancia.",
+          "Diluye 1 gota en aceite vegetal portador para un masaje aromático en muñecas o cuello."
+        ],
+        "ingredientes": "Aceite esencial de lavanda (100 % orgánico según etiqueta; confirmar especie botánica exacta y método de extracción).",
+        "precauciones": "Uso externo únicamente. No ingerir. Mantener fuera del alcance de niños y mascotas. Evitar el contacto con ojos y zonas sensibles. Realizar una comprobación previa en la piel antes de usar diluido."
+      },
+      "en": {
+        "nombre": "Lavender Essential Oil",
+        "frase_gancho": "Soft floral serenity to unwind at day's end.",
+        "descripcion": "Crafted to preserve its gentle botanical character, this pure lavender essential oil fills rooms with a balanced floral scent. Its calming aroma pairs naturally with evening reading, rest, and quiet self-care rituals.",
+        "notas_aromaticas": "Light floral top; sweet herbaceous heart; warm balsamic undertone.",
+        "como_usarlo": [
+          "Add 3 to 5 drops to your diffuser 30 minutes before bedtime.",
+          "Mist water with 2 drops from a distance over linens and curtains.",
+          "Dilute 1 drop in a carrier oil for an aromatic wrist or neck massage."
+        ],
+        "ingredientes": "Lavender essential oil (100% organic per label; confirm exact botanical species and extraction method).",
+        "precauciones": "External use only. Do not ingest. Keep out of reach of children and pets. Avoid eyes and sensitive areas. Perform a skin patch test before diluted use."
+      }
+    },
+    {
+      "slug": "aceite-esencial-naranja",
+      "categoria": "Aceites esenciales",
+      "presentacion": "5 ml",
+      "foto_referencia": "C:/workspace/fotos-natuaroma/Aceite Esencial Naranja/Front_Naranja.png",
+      "flags": {
+        "falta_foto": false,
+        "revisar_ingredientes": true,
+        "notas_revision": "Confirmar especie botánica exacta (p. ej. Citrus sinensis) y método de extracción (prensado en frío o destilación)."
+      },
+      "es": {
+        "nombre": "Aceite Esencial de Naranja",
+        "frase_gancho": "Calidez cítrica y luminosa para animar cualquier espacio.",
+        "descripcion": "Con la alegría natural de los cítricos frescos, nuestro aceite esencial de naranja llena tus ambientes de una nota dulce, brillante y acogedora. Es el compañero ideal para mañanas luminosas, jornadas creativas o encuentros en casa, aportando una sensación vibrante y cálida sin resultar invasivo.",
+        "notas_aromaticas": "Salida cítrica jugosa y chispeante; corazón dulce de cáscara madura; fondo suave y cálido.",
+        "como_usarlo": [
+          "Coloca de 4 a 6 gotas en tu difusor para llenar la sala o el escritorio de frescura cítrica.",
+          "Combínalo con 2 gotas de lavanda o ciprés en el difusor para crear una mezcla equilibrada.",
+          "Si lo aplicas sobre la piel, diluye 1 gota en aceite vegetal y evita exponerte al sol."
+        ],
+        "ingredientes": "Aceite esencial de naranja (100 % orgánico según etiqueta; confirmar especie botánica y método de extracción).",
+        "precauciones": "Uso externo únicamente. No ingerir. Mantener fuera del alcance de niños y mascotas. Fotosensible: si se aplica diluido en la piel, evitar la exposición solar directa durante las 12 horas siguientes. Realizar comprobación previa en piel."
+      },
+      "en": {
+        "nombre": "Orange Essential Oil",
+        "frase_gancho": "Bright citrus warmth to uplift any room.",
+        "descripcion": "Capturing the cheerful freshness of ripe citrus peel, our orange essential oil brings a sweet, radiant aroma to your home. Ideal for bright mornings, creative work, and welcoming gatherings.",
+        "notas_aromaticas": "Sparkling juicy citrus top; sweet ripe peel heart; soft warm dry-down.",
+        "como_usarlo": [
+          "Add 4 to 6 drops to your diffuser to brighten living or workspaces.",
+          "Blend with 2 drops of lavender or cypress for a balanced aroma.",
+          "Always dilute 1 drop in carrier oil for skin use and avoid sunlight afterward."
+        ],
+        "ingredientes": "Orange essential oil (100% organic per label; confirm botanical species and extraction method).",
+        "precauciones": "External use only. Do not ingest. Keep out of reach of children and pets. Photosensitive: avoid direct sun exposure for 12 hours after diluted skin application. Patch-test first."
+      }
+    },
+    {
+      "slug": "aceite-esencial-romero",
+      "categoria": "Aceites esenciales",
+      "presentacion": "5 ml",
+      "foto_referencia": "C:/workspace/fotos-natuaroma/Aceite Esencial Romero/Front_Romero.png",
+      "flags": {
+        "falta_foto": false,
+        "revisar_ingredientes": true,
+        "notas_revision": "Confirmar especie botánica exacta (Rosmarinus officinalis / Salvia rosmarinus) y método de destilación."
+      },
+      "es": {
+        "nombre": "Aceite Esencial de Romero",
+        "frase_gancho": "Aroma herbal y vivo para enfocar tus mañanas.",
+        "descripcion": "El aceite esencial de romero recoge el carácter intenso y campestre de esta planta aromática tradicional. Sus notas herbales, limpias y ligeramente amaderadas aportan una sensación de claridad y vigor al ambiente, convirtiéndolo en un aliado cotidiano para espacios de trabajo, estudio o rituales de cuidado personal.",
+        "notas_aromaticas": "Salida herbal intensa y alcanforada; corazón verde aromático; fondo seco y amaderado.",
+        "como_usarlo": [
+          "Añade de 3 a 4 gotas en tu difusor durante sesiones de estudio o trabajo.",
+          "Inhala suavemente desde un pañuelo con 1 gota para una pausa aromática despejada.",
+          "Mezcla 1 gota en aceite vegetal portador o en tu porción de shampoo al momento de usarlo."
+        ],
+        "ingredientes": "Aceite esencial de romero (100 % orgánico según etiqueta; confirmar especie botánica y método de destilación).",
+        "precauciones": "Uso externo únicamente. No ingerir. Mantener fuera del alcance de niños y mascotas. Evitar el contacto con ojos y mucosas. Realizar una comprobación previa en la piel antes de usar diluido."
+      },
+      "en": {
+        "nombre": "Rosemary Essential Oil",
+        "frase_gancho": "Crisp herbal clarity to energize your mornings.",
+        "descripcion": "This pure rosemary essential oil captures the vibrant, garden-fresh character of a classic aromatic herb. Its clean, woody-herbal notes bring a crisp sense of focus to study spaces and daily care routines.",
+        "notas_aromaticas": "Vibrant camphoraceous herbal top; green aromatic heart; dry woody base.",
+        "como_usarlo": [
+          "Add 3 to 4 drops to a diffuser during work or study hours.",
+          "Place 1 drop on a tissue and inhale gently for a crisp aromatic pause.",
+          "Mix 1 drop into a carrier oil or a single serving of shampoo before use."
+        ],
+        "ingredientes": "Rosemary essential oil (100% organic per label; confirm botanical species and distillation method).",
+        "precauciones": "External use only. Do not ingest. Keep out of reach of children and pets. Avoid eyes and mucous membranes. Patch-test diluted oil before skin use."
+      }
+    },
+    {
+      "slug": "aceite-esencial-cipres",
+      "categoria": "Aceites esenciales",
+      "presentacion": "5 ml",
+      "foto_referencia": "C:/workspace/fotos-natuaroma/Aceite Esencial de Ciprés/Front_Cipres.png",
+      "flags": {
+        "falta_foto": false,
+        "revisar_ingredientes": true,
+        "notas_revision": "Confirmar especie botánica exacta (p. ej. Cupressus sempervirens / lusitanica) y parte destilada."
+      },
+      "es": {
+        "nombre": "Aceite Esencial de Ciprés",
+        "frase_gancho": "Bosque andino, madera serena y calma en cada gota.",
+        "descripcion": "Inspirado en la quietud de los bosques de niebla de Salento, el aceite esencial de ciprés ofrece una fragancia verde, resinosa y profundamente serena. Su carácter amaderado aporta sensación de orden y arraigo al hogar, ideal para momentos de contemplación, tardes lluviosas o masajes aromáticos bien diluidos.",
+        "notas_aromaticas": "Salida verde de hojas frescas; corazón resinoso y balsámico; fondo amaderado y terroso.",
+        "como_usarlo": [
+          "Agrega de 3 a 5 gotas al difusor para crear una atmósfera tranquila de bosque.",
+          "Combínalo con aceite de naranja o eucalipto para equilibrar notas frescas y amaderadas.",
+          "Diluye 1 gota en aceite vegetal portador para disfrutar su aroma durante un masaje corporal."
+        ],
+        "ingredientes": "Aceite esencial de ciprés (100 % orgánico según etiqueta; confirmar especie botánica y parte destilada).",
+        "precauciones": "Uso externo únicamente. No ingerir. Mantener fuera del alcance de niños y mascotas. Evitar el contacto con ojos y mucosas. Realizar una comprobación de sensibilidad en la piel antes de usar diluido."
+      },
+      "en": {
+        "nombre": "Cypress Essential Oil",
+        "frase_gancho": "Andean forest stillness and serene woody notes.",
+        "descripcion": "Inspired by Salento's cloud forests, this pure cypress essential oil delivers a green, resinous, and grounding aroma. Ideal for rainy afternoons, quiet reflection, and diluted aromatic massages.",
+        "notas_aromaticas": "Fresh evergreen top; resinous balsamic heart; earthy woody base.",
+        "como_usarlo": [
+          "Add 3 to 5 drops to your diffuser for a peaceful woodland atmosphere.",
+          "Pair with orange or eucalyptus oil to balance fresh and woody notes.",
+          "Dilute 1 drop in a carrier oil for a calming body massage."
+        ],
+        "ingredientes": "Cypress essential oil (100% organic per label; confirm botanical species and distilled plant part).",
+        "precauciones": "External use only. Do not ingest. Keep out of reach of children and pets. Avoid eyes and mucous membranes. Patch-test diluted oil before topical use."
+      }
+    },
+    {
+      "slug": "aceite-esencial-menta",
+      "categoria": "Aceites esenciales",
+      "presentacion": "5 ml",
+      "foto_referencia": "C:/workspace/fotos-natuaroma/Aceite Esencial de Menta/Front_Menta.png",
+      "flags": {
+        "falta_foto": false,
+        "revisar_ingredientes": true,
+        "notas_revision": "En el catálogo anterior solo aparecía listado en 'Otros aceites esenciales'; confirmar especie botánica exacta (Mentha piperita o Mentha spicata)."
+      },
+      "es": {
+        "nombre": "Aceite Esencial de Menta",
+        "frase_gancho": "Frescura intensa que despierta los sentidos al instante.",
+        "descripcion": "Fresco, nítido y lleno de vitalidad, nuestro aceite esencial de menta transforma cualquier habitación en segundos. Su estela mentolada y limpia despierta los sentidos en las mañanas o tras horas frente a la pantalla, brindando una sensación refrescante y ligera que renueva el aire de tus espacios.",
+        "notas_aromaticas": "Salida mentolada intensa y fría; corazón verde crujiente; fondo limpio y ligeramente dulce.",
+        "como_usarlo": [
+          "Añade de 2 a 4 gotas en el difusor para refrescar salas, oficinas o áreas de lectura.",
+          "Coloca 1 gota en un pañuelo de tela y acércalo sin tocar la piel para una inhalación fresca.",
+          "Diluye 1 gota en una cucharada de aceite vegetal antes de aplicarlo en nuca o muñecas, lejos de los ojos."
+        ],
+        "ingredientes": "Aceite esencial de menta (100 % orgánico según etiqueta; confirmar especie botánica exacta y método de destilación).",
+        "precauciones": "Uso externo únicamente. No ingerir. Mantener fuera del alcance de niños y mascotas. Evitar estrictamente el contacto con ojos, rostro y mucosas. Realizar comprobación de sensibilidad en la piel antes de usar diluido."
+      },
+      "en": {
+        "nombre": "Peppermint Essential Oil",
+        "frase_gancho": "Crisp cooling freshness that awakens the senses.",
+        "descripcion": "Bright, clean, and invigorating, our pure mint essential oil refreshes any room in seconds. Its crisp mentholated aroma brings an airy lift to mornings and long afternoons at your desk.",
+        "notas_aromaticas": "Cool crisp menthol top; fresh green leaf heart; clean, lightly sweet base.",
+        "como_usarlo": [
+          "Diffuse 2 to 4 drops to bring crisp freshness to living or work areas.",
+          "Place 1 drop on a cloth and inhale gently without touching the skin.",
+          "Dilute 1 drop in a tablespoon of carrier oil for neck or wrist application, away from eyes."
+        ],
+        "ingredientes": "Mint essential oil (100% organic per label; confirm exact botanical species and distillation method).",
+        "precauciones": "External use only. Do not ingest. Keep out of reach of children and pets. Avoid eyes, face, and mucous membranes. Patch-test diluted oil before use."
+      }
+    },
+    {
+      "slug": "aceite-esencial-limoncillo",
+      "categoria": "Aceites esenciales",
+      "presentacion": "Consultar presentación",
+      "foto_referencia": null,
+      "flags": {
+        "falta_foto": true,
+        "revisar_ingredientes": true,
+        "notas_revision": "Sin carpeta en C:/workspace/fotos-natuaroma (el archivo aceite-limoncillo.webp en Natuaroma-app no identifica el producto con etiqueta). Confirmar presentación en ml, especie botánica (Cymbopogon citratus) y extracción."
+      },
+      "es": {
+        "nombre": "Aceite Esencial de Limoncillo",
+        "frase_gancho": "Notas cítricas y verdes con el sello del Quindío.",
+        "descripcion": "El aceite esencial de limoncillo concentra el aroma chispeante y campestre de las hierbas frescas recién cortadas en el Eje Cafetero. Con un equilibrio vibrante entre lo cítrico y lo verde, renueva la energía del hogar y convierte cualquier espacio cotidiano en un entorno luminoso, limpio y acogedor.",
+        "notas_aromaticas": "Salida cítrica verde y brillante; corazón herbal fresco; fondo cálido y terroso suave.",
+        "como_usarlo": [
+          "Agrega de 3 a 5 gotas en tu difusor para perfumar cocinas, salas o terrazas.",
+          "Mezcla 2 gotas con aceite de eucalipto o lavanda para personalizar tu ambiente.",
+          "Para uso sobre la piel, diluye siempre 1 gota en abundante aceite vegetal portador."
+        ],
+        "ingredientes": "Aceite esencial de limoncillo (confirmar especie botánica exacta, método de extracción y presentación real en ml).",
+        "precauciones": "Uso externo únicamente. No ingerir. Mantener fuera del alcance de niños y mascotas. Evitar el contacto con ojos y mucosas. Realizar una comprobación previa en la piel antes de usar diluido."
+      },
+      "en": {
+        "nombre": "Lemongrass Essential Oil",
+        "frase_gancho": "Vibrant green citrus notes from the Quindío highlands.",
+        "descripcion": "Concentrating the crisp aroma of freshly cut herbs from Colombia's coffee region, this essential oil balances bright citrus and green notes to bring clean, welcoming energy to any room.",
+        "notas_aromaticas": "Bright green citrus top; crisp herbal heart; soft earthy undertone.",
+        "como_usarlo": [
+          "Add 3 to 5 drops to your diffuser to brighten kitchens, living rooms, or terraces.",
+          "Blend 2 drops with eucalyptus or lavender oil for a custom room scent.",
+          "Always dilute 1 drop in ample carrier oil before topical application."
+        ],
+        "ingredientes": "Lemongrass essential oil (confirm exact botanical species, extraction method, and bottle volume).",
+        "precauciones": "External use only. Do not ingest. Keep out of reach of children and pets. Avoid eyes and mucous membranes. Patch-test diluted oil before skin use."
+      }
+    },
+    {
+      "slug": "aceite-oregano",
+      "categoria": "Herbolaria culinaria",
+      "presentacion": "250 ml",
+      "foto_referencia": "C:/workspace/fotos-natuaroma/Aceite_Oregano/Front_Aceite_oregano.png",
+      "flags": {
+        "falta_foto": false,
+        "revisar_ingredientes": true,
+        "notas_revision": "ATENCIÓN: la foto real Front_Aceite_oregano.png corresponde a 'Aceite de Oliva Orégano' (macerado culinario de 250 ml para carnes, pescados y pastas), NO a un aceite esencial puro de 5 ml. Confirmar variedad de aceite de oliva y si existe aparte un aceite esencial de orégano de 5 ml (que hoy no tiene foto)."
+      },
+      "es": {
+        "nombre": "Aceite de Oliva con Orégano",
+        "frase_gancho": "Macerado artesanal de orégano en aceite de oliva.",
+        "descripcion": "Elaborado mediante maceración natural de orégano en aceite de oliva, este aceite de cocina lleva el carácter aromático de la herbolaria a tu mesa diaria. Sus notas cálidas, especiadas y verdes realzan carnes, pescados, pastas, ensaladas y panes artesanales con un sabor limpio, redondo y profundamente natural.",
+        "notas_aromaticas": "Salida herbal especiada de orégano; corazón cálido y mediterráneo; fondo suave y afrutado de oliva.",
+        "como_usarlo": [
+          "Rocía en crudo sobre pastas recién hechas, ensaladas, vegetales asados o pan tostado.",
+          "Úsalo como toque final o adobo aromático para carnes blancas, rojas y pescados.",
+          "Agita suavemente la botella antes de servir para integrar sus aromas naturales."
+        ],
+        "ingredientes": "Aceite de oliva y orégano natural macerado (verificado en etiqueta de 250 ml; confirmar grado del aceite de oliva y si existe presentación adicional en aceite esencial de 5 ml).",
+        "precauciones": "Producto alimenticio de uso culinario. Conservar bien cerrado en un lugar fresco, seco y protegido de la luz directa. Mantener fuera del alcance de niños pequeños para evitar derrames. Verificar sensibilidad individual a sus ingredientes."
+      },
+      "en": {
+        "nombre": "Oregano-Infused Olive Oil",
+        "frase_gancho": "Artisanal oregano naturally infused in olive oil.",
+        "descripcion": "Crafted by naturally macerating oregano in olive oil, this culinary oil brings warm herbal depth to everyday cooking. Its savory, aromatic notes pair effortlessly with meats, fish, pasta, and fresh salads.",
+        "notas_aromaticas": "Spiced herbal oregano top; warm Mediterranean heart; smooth fruity olive finish.",
+        "como_usarlo": [
+          "Drizzle raw over warm pasta, fresh salads, roasted vegetables, or crusty bread.",
+          "Use as a finishing oil or aromatic marinade for meats and fish.",
+          "Gently shake the bottle before pouring to blend its natural aroma."
+        ],
+        "ingredientes": "Olive oil and naturally macerated oregano (per 250 ml bottle label; confirm olive oil grade and whether a separate 5 ml essential oil exists).",
+        "precauciones": "Culinary food product. Store tightly sealed in a cool, dry place away from direct sunlight. Keep out of reach of young children. Check for individual ingredient sensitivities."
+      }
+    },
+    {
+      "slug": "ambientador-siete-yerbas",
+      "categoria": "Aromas para el hogar",
+      "presentacion": "120 ml",
+      "foto_referencia": "C:/workspace/fotos-natuaroma/Ambientador_Siete_yerbas/front.png",
+      "flags": {
+        "falta_foto": false,
+        "revisar_ingredientes": true,
+        "notas_revision": "Los 7 componentes botánicos coinciden entre etiqueta y catálogo anterior; falta declarar vehículo/base líquida completa y actualizar la etiqueta física para retirar afirmaciones médicas heredadas."
+      },
+      "es": {
+        "nombre": "Ambientador Siete Yerbas",
+        "frase_gancho": "Siete plantas andinas para renovar el aire de casa.",
+        "descripcion": "Nuestra mezcla insignia reúne siete notas botánicas de la tradición quindiana en un spray ligero de uso diario. Al atomizarlo, despliega un contraste armónico entre frescura herbal, cítricos brillantes y un fondo cálido de resinas que transforma salas, dormitorios y ropa de cama en espacios acogedores y serenos.",
+        "notas_aromaticas": "Salida cítrica y verde de naranja, limoncillo y eucalipto; corazón herbal de limonaria y ciprés; fondo cálido de cúrcuma y benjuí.",
+        "como_usarlo": [
+          "Agita suavemente el frasco antes de cada aplicación.",
+          "Atomiza dos o tres veces al aire en el centro de la habitación para renovar el ambiente.",
+          "Rocía a unos 30 cm de distancia sobre almohadas, cobijas o cortinas antes de descansar."
+        ],
+        "ingredientes": "Eucalipto, naranja, ciprés, limonaria, limoncillo, cúrcuma y benjuí (120 ml; confirmar vehículo o base líquida para declaración completa).",
+        "precauciones": "Uso ambiental y en textiles. No ingerir. Mantener fuera del alcance de niños y mascotas. Evitar el contacto directo con ojos, rostro y superficies delicadas. Si se aplica cerca de la piel, realizar primero una comprobación en una zona reducida."
+      },
+      "en": {
+        "nombre": "Seven Herbs Room Mist",
+        "frase_gancho": "Seven Andean botanicals to refresh your home.",
+        "descripcion": "Our signature mist blends seven botanical notes from Quindío herbal tradition into a light daily spray. Crisp citrus, fresh herbs, and warm resinous undertones turn living rooms and linens into welcoming, calm spaces.",
+        "notas_aromaticas": "Bright orange, lemongrass, and eucalyptus top; herbaceous cypress heart; warm turmeric and benzoin base.",
+        "como_usarlo": [
+          "Shake the bottle gently before each use.",
+          "Spritz two to three times into the air to refresh any room.",
+          "Mist pillows, blankets, or curtains from about 30 cm away before resting."
+        ],
+        "ingredientes": "Eucalyptus, orange, cypress, limonaria (lemongrass), limoncillo, turmeric, and benzoin (120 ml; confirm liquid carrier base).",
+        "precauciones": "For room and linen use. Do not ingest. Keep out of reach of children and pets. Avoid direct contact with eyes, face, and delicate surfaces."
+      }
+    },
+    {
+      "slug": "ambientador-brisas-andinas",
+      "categoria": "Aromas para el hogar",
+      "presentacion": "Consultar presentación",
+      "foto_referencia": null,
+      "flags": {
+        "falta_foto": true,
+        "revisar_ingredientes": true,
+        "notas_revision": "Sin carpeta en C:/workspace/fotos-natuaroma (solo existe foto antigua de baja resolución en Natuaroma-app/public/products/ambientador-brisas-andinas.webp). Confirmar presentación en ml y base líquida."
+      },
+      "es": {
+        "nombre": "Ambientador Brisas Andinas",
+        "frase_gancho": "Frescura de montaña con notas cítricas y cardamomo.",
+        "descripcion": "Evoca el aire limpio de las mañanas en la cordillera con una combinación fresca, luminosa y sutilmente especiada. Las notas verdes de limonaria, limoncillo y ciprés se funden con el toque chispeante del limón y la calidez del cardamomo, creando un aroma que invita a la calma y renueva cada rincón.",
+        "notas_aromaticas": "Salida vibrante de limón, limoncillo y limonaria; corazón verde de ciprés; fondo especiado y cálido de cardamomo.",
+        "como_usarlo": [
+          "Agita el envase suavemente para mezclar sus esencias botánicas.",
+          "Atomiza hacia el centro de la sala, el estudio o el dormitorio según la intensidad deseada.",
+          "Aplica a distancia moderada sobre cortinas o textiles del hogar para prolongar su estela."
+        ],
+        "ingredientes": "Limonaria, limoncillo, ciprés, limón y cardamomo (según catálogo anterior; confirmar presentación en ml y base líquida).",
+        "precauciones": "Uso ambiental. No ingerir. Mantener fuera del alcance de niños y mascotas. Evitar el contacto con ojos, piel irritada y muebles barnizados. Conservar en lugar fresco y lejos del sol directo."
+      },
+      "en": {
+        "nombre": "Andean Breeze Room Mist",
+        "frase_gancho": "Mountain freshness with crisp citrus and warm cardamom.",
+        "descripcion": "Evoking clear mornings in the Andean highlands, this room mist pairs green lemongrass and cypress with zesty lemon and subtle cardamom. A bright, calm fragrance that refreshes every corner of your home.",
+        "notas_aromaticas": "Zesty lemon and lemongrass top; green cypress heart; warm spiced cardamom base.",
+        "como_usarlo": [
+          "Gently shake the bottle before spraying.",
+          "Mist into the center of living rooms, studies, or bedrooms.",
+          "Spray curtains or home textiles from a safe distance for a lasting trail."
+        ],
+        "ingredientes": "Lemongrass, limoncillo, cypress, lemon, and cardamom (per legacy catalog; confirm volume and liquid base).",
+        "precauciones": "For room use only. Do not ingest. Keep out of reach of children and pets. Avoid eyes, irritated skin, and varnished furniture."
+      }
+    },
+    {
+      "slug": "aromatica-limoncillo",
+      "categoria": "Aromáticas",
+      "presentacion": "400 g",
+      "foto_referencia": "C:/workspace/fotos-natuaroma/Aromática_limoncillo/Front_aromatica_limoncillo.png",
+      "flags": {
+        "falta_foto": false,
+        "revisar_ingredientes": false,
+        "notas_revision": "Ingredientes y peso neto (400 g) verificados en la etiqueta física Front_aromatica_limoncillo.png."
+      },
+      "es": {
+        "nombre": "Aromática Orgánica de Limoncillo",
+        "frase_gancho": "Dulzor de panela orgánica y frescura de limoncillo.",
+        "descripcion": "Inspirada en las sobremesas tranquilas del Quindío, esta aromática combina la calidez de la panela orgánica con el perfume cítrico y limpio del aceite esencial de limoncillo. Lista en minutos, se disfruta caliente en tardes frescas o fría con hielo, acompañando cualquier pausa con un sabor natural y reconfortante.",
+        "notas_aromaticas": "Aroma cítrico herbal de limoncillo fresco sobre un fondo dulce, acaramelado y cálido de panela orgánica.",
+        "como_usarlo": [
+          "Disuelve una cucharada en una taza de agua caliente o fría, ajustando la cantidad a tu gusto.",
+          "Mezcla bien hasta integrar completamente la panela orgánica.",
+          "Disfrútala sola, con hielo y limón en días cálidos, o tibia al finalizar la jornada."
+        ],
+        "ingredientes": "Panela orgánica y aceite esencial de limoncillo (verificado en etiqueta de 400 g).",
+        "precauciones": "Producto alimenticio. Conservar bien cerrado en un lugar fresco y seco para evitar humedad. Mantener fuera del alcance de niños pequeños al manipular agua caliente. Verificar sensibilidad individual a sus ingredientes."
+      },
+      "en": {
+        "nombre": "Organic Lemongrass Herbal Infusion",
+        "frase_gancho": "Organic panela sweetness meets crisp lemongrass aroma.",
+        "descripcion": "Inspired by unhurried afternoons in Quindío, this instant infusion blends organic panela with aromatic lemongrass essential oil. Ready in moments, enjoy it steaming warm or over ice for a comforting botanical break.",
+        "notas_aromaticas": "Fresh citrus-herbal lemongrass top over warm caramelized organic panela.",
+        "como_usarlo": [
+          "Dissolve one spoonful in a cup of hot or cold water to taste.",
+          "Stir well until the organic panela dissolves completely.",
+          "Enjoy warm at dusk or chilled over ice on sunny afternoons."
+        ],
+        "ingredientes": "Organic panela (unrefined cane sugar) and lemongrass essential oil (400 g).",
+        "precauciones": "Food product. Keep tightly sealed in a cool, dry place to prevent clumping. Handle hot water carefully around children."
+      }
+    },
+    {
+      "slug": "brillador-multiusos",
+      "categoria": "Cuidado del hogar",
+      "presentacion": "120 ml",
+      "foto_referencia": "C:/workspace/fotos-natuaroma/Brillador/Front_Brillador.png",
+      "flags": {
+        "falta_foto": false,
+        "revisar_ingredientes": true,
+        "notas_revision": "El catálogo anterior cita naranja, lima, limón y toronja; la etiqueta de 120 ml dice 'Aroma cítrico y herbal' sin lista detallada. Confirmar fórmula completa y base."
+      },
+      "es": {
+        "nombre": "Brillador Multiusos",
+        "frase_gancho": "Brillo natural con aroma cítrico para tus objetos.",
+        "descripcion": "Formulado a partir de extractos cítricos, este brillador multiusos devuelve limpieza y luminosidad a tus objetos cotidianos sin aromas sintéticos pesados. Ideal para vidrios, gafas, pantallas, accesorios metálicos, calzado y artículos de cuero, deja un acabado pulcro y una estela fresca y limpia tras cada pasada.",
+        "notas_aromaticas": "Salida chispeante de naranja, lima, limón y toronja; corazón fresco y ligero; fondo cítrico limpio.",
+        "como_usarlo": [
+          "Atomiza una porción moderada sobre un paño suave de microfibra o directamente sobre la superficie.",
+          "Frota con movimientos suaves y circulares hasta retirar suciedad y marcas.",
+          "Pasa el lado seco del paño para resaltar el brillo natural; comcomprobación antes en materiales delicados."
+        ],
+        "ingredientes": "Extractos cítricos de naranja, lima, limón y toronja (catálogo anterior; la etiqueta de 120 ml indica «aroma cítrico y herbal» sin desglose — confirmar lista completa de ingredientes).",
+        "precauciones": "Producto para limpieza de superficies. No ingerir ni aplicar sobre la piel. Mantener fuera del alcance de niños y mascotas. Evitar el contacto con los ojos. En pantallas electrónicas, aplicar siempre primero sobre el paño y nunca directo al equipo."
+      },
+      "en": {
+        "nombre": "Multi-Purpose Citrus Shine Spray",
+        "frase_gancho": "Natural citrus shine for everyday surfaces and gear.",
+        "descripcion": "Crafted with citrus extracts, this multi-purpose spray brings clean shine to glasses, screens, leather, footwear, glass, and metal accessories without heavy synthetic fumes, leaving behind a crisp, fresh finish.",
+        "notas_aromaticas": "Sparkling orange, lime, lemon, and grapefruit top with a clean fresh finish.",
+        "como_usarlo": [
+          "Spray a moderate amount onto a soft microfiber cloth or directly onto sturdy surfaces.",
+          "Wipe gently in circular motions to lift smudges and dust.",
+          "Buff with the dry side of the cloth; test first on delicate materials."
+        ],
+        "ingredientes": "Citrus extracts of orange, lime, lemon, and grapefruit (per legacy catalog; 120 ml label notes citrus-herbal scent — confirm full ingredient list).",
+        "precauciones": "Surface cleaner only. Do not ingest or apply to skin. Keep out of reach of children and pets. Avoid eyes. For electronics, always spray onto the cloth first."
+      }
+    },
+    {
+      "slug": "ciclobacter",
+      "categoria": "Concentrados botánicos",
+      "presentacion": "20 ml",
+      "foto_referencia": "C:/workspace/fotos-natuaroma/Ciclobacter/Front_Ciclobacter.png",
+      "flags": {
+        "falta_foto": false,
+        "revisar_ingredientes": true,
+        "notas_revision": "ALERTA REGULATORIA: la etiqueta declara 'Aceite de cymbopogon citratus principio activo 3% o más' (20 ml) sin detallar el 97% restante, y el catálogo anterior incluía uso oral y promesas clínicas prohibidas. Confirmar vehículo/portador, categoría legal INVIMA y conveniencia comercial del nombre 'Ciclobacter' antes de publicar."
+      },
+      "es": {
+        "nombre": "Ciclobacter",
+        "frase_gancho": "Concentrado botánico de limonaria con frescura herbal limpia.",
+        "descripcion": "Elaborado con aceite de limonaria (Cymbopogon citratus) en una presentación práctica con gotero, este concentrado botánico destaca por su perfil cítrico, verde e intenso. Pensado para quienes aprecian la pureza de las plantas quindianas, aporta una nota herbal nítida y refrescante a tus rituales aromáticos cotidianos.",
+        "notas_aromaticas": "Salida cítrica verde e intensa de limonaria; corazón herbal fresco y vibrante; fondo limpio y seco.",
+        "como_usarlo": [
+          "Añade de 2 a 4 gotas en tu difusor con agua para llenar el ambiente de frescura herbal.",
+          "Coloca 1 gota en un pañuelo o piedra difusora para disfrutar su aroma durante el día.",
+          "Para contacto con la piel, diluye previamente en un aceite vegetal portador y realiza comprobación de sensibilidad."
+        ],
+        "ingredientes": "Aceite de Cymbopogon citratus (limonaria), principio activo 3 % o más (etiqueta de 20 ml; confirmar vehículo/portador restante y registro sanitario).",
+        "precauciones": "Uso aromático y externo diluido. No ingerir. Mantener fuera del alcance de niños y mascotas. Evitar el contacto con ojos y mucosas. Realizar comprobación de sensibilidad en la piel antes de usar diluido."
+      },
+      "en": {
+        "nombre": "Ciclobacter Botanical Dropper",
+        "frase_gancho": "Botanical lemongrass concentrate with crisp herbal clarity.",
+        "descripcion": "Formulated with Cymbopogon citratus (lemongrass) oil in a convenient 20 ml dropper bottle, this botanical concentrate delivers a sharp, clean citrus-herbal profile for refreshing daily aromatic routines.",
+        "notas_aromaticas": "Sharp green citrus lemongrass top; vibrant herbal heart; clean dry finish.",
+        "como_usarlo": [
+          "Add 2 to 4 drops to a water diffuser for crisp herbal freshness.",
+          "Place 1 drop on a cloth or ceramic stone for daytime aroma.",
+          "Dilute well in a carrier oil and patch-test before any skin contact."
+        ],
+        "ingredientes": "Cymbopogon citratus (lemongrass) oil, 3% or more active content (20 ml label; confirm carrier base and regulatory classification).",
+        "precauciones": "Aromatic and diluted external use only. Do not ingest. Keep out of reach of children and pets. Avoid eyes and mucous membranes. Patch-test diluted oil before use."
+      }
+    },
+    {
+      "slug": "shampoo-romero",
+      "categoria": "Cuidado personal",
+      "presentacion": "280 ml",
+      "foto_referencia": "C:/workspace/fotos-natuaroma/Shampoo_Romero/Front_Shampoo.png",
+      "flags": {
+        "falta_foto": false,
+        "revisar_ingredientes": true,
+        "notas_revision": "DISCREPANCIA: el catálogo anterior indica cortezas cítricas y aceites esenciales de romero y ciprés, mientras la etiqueta de la foto (280 ml) dice '21 Aceites Esenciales Exóticos, plantas, aceites, vitaminas y minerales' y contiene promesas capilares prohibidas. Confirmar fórmula INCI real y renovar etiqueta."
+      },
+      "es": {
+        "nombre": "Shampoo de Romero",
+        "frase_gancho": "Limpieza botánica diaria con aroma herbal de romero.",
+        "descripcion": "Pensado para convertir el lavado diario en una pausa refrescante, nuestro shampoo combina notas herbales de romero y ciprés con un toque cítrico limpio. Su espuma suave limpia el cuero cabelludo y el cabello con delicadeza, dejando una sensación ligera de frescura y un aroma natural muy agradable.",
+        "notas_aromaticas": "Salida fresca de cortezas cítricas; corazón herbal de romero; fondo verde y suave de ciprés.",
+        "como_usarlo": [
+          "Aplica una cantidad moderada sobre el cabello húmedo desde la raíz hasta las puntas.",
+          "Masajea suavemente el cuero cabelludo con las yemas de los dedos durante un minuto.",
+          "Enjuaga con abundante agua limpia y repite si deseas una sensación más fresca."
+        ],
+        "ingredientes": "Según catálogo anterior: cortezas cítricas y aceites esenciales de romero y ciprés. Según etiqueta actual (280 ml): «21 aceites esenciales, plantas, aceites, vitaminas y minerales» sin desglose — confirmar fórmula INCI real.",
+        "precauciones": "Uso externo capilar. No ingerir. Mantener fuera del alcance de los niños. Evitar el contacto directo con los ojos; en caso de ocurrir, enjuagar con abundante agua. Realizar comprobación previa si tienes cuero cabelludo sensible y suspender ante irritación."
+      },
+      "en": {
+        "nombre": "Rosemary Botanical Shampoo",
+        "frase_gancho": "Gentle daily cleansing with crisp rosemary notes.",
+        "descripcion": "Designed to turn everyday washing into a refreshing moment, this shampoo pairs herbal rosemary and cypress notes with bright citrus accents. Its gentle lather cleanses hair and scalp, leaving a clean, airy scent.",
+        "notas_aromaticas": "Fresh citrus peel top; aromatic rosemary heart; soft green cypress finish.",
+        "como_usarlo": [
+          "Apply a moderate amount to wet hair from roots to ends.",
+          "Massage the scalp gently with fingertips for one minute.",
+          "Rinse thoroughly with clean water and repeat if desired."
+        ],
+        "ingredientes": "Legacy catalog lists citrus peels, rosemary, and cypress essential oils; current 280 ml label states 21 plant extracts and essential oils — confirm full INCI list.",
+        "precauciones": "External hair use only. Do not ingest. Keep out of reach of children. Avoid eyes; rinse thoroughly if contact occurs. Discontinue if skin irritation appears."
+      }
+    },
+    {
+      "slug": "crema-miorrelajante",
+      "categoria": "Cuidado personal",
+      "presentacion": "280 ml",
+      "foto_referencia": "C:/workspace/fotos-natuaroma/crema_miorrelajante/Front_crema.png",
+      "flags": {
+        "falta_foto": false,
+        "revisar_ingredientes": true,
+        "notas_revision": "Confirmar lista INCI completa (el catálogo anterior cita eucalipto, pronto alivio, ciprés, aceites vegetales y cera de abejas). Revisar el nombre comercial 'Miorrelajante' ante normativa cosmética INVIMA y la ortografía del envase ('MIORELAJANTE')."
+      },
+      "es": {
+        "nombre": "Crema Miorrelajante",
+        "frase_gancho": "Textura cálida con botánica quindiana para tus masajes.",
+        "descripcion": "Elaborada con cera de abejas, aceites vegetales y esencias de eucalipto, pronto alivio y ciprés, esta crema corporal ofrece una textura rica que se desliza con suavidad durante el masaje. Su aroma herbal envolvente y su sensación cálida acompañan el descanso nocturno y dejan la piel hidratada y confortable.",
+        "notas_aromaticas": "Salida fresca y alcanforada de eucalipto; corazón herbal de pronto alivio; fondo cálido de ciprés y cera de abejas.",
+        "como_usarlo": [
+          "Toma una porción moderada y entíbiala brevemente entre las palmas de las manos.",
+          "Aplica sobre la zona deseada con un masaje lento y circular, preferiblemente al final del día.",
+          "Lava tus manos después de la aplicación y evita el contacto con ojos o mucosas."
+        ],
+        "ingredientes": "Eucalipto, pronto alivio, ciprés, aceites vegetales y cera de abejas (según catálogo anterior; confirmar lista INCI completa para envase de 280 ml).",
+        "precauciones": "Uso externo corporal únicamente. No ingerir. Mantener fuera del alcance de los niños. Realizar una comprobación previa en una zona reducida de la piel antes de aplicar. No usar sobre piel irritada y evitar el contacto con los ojos."
+      },
+      "en": {
+        "nombre": "Warming Botanical Massage Cream",
+        "frase_gancho": "Rich warming cream crafted for unhurried evening massages.",
+        "descripcion": "Made with beeswax, plant oils, and aromatic notes of eucalyptus, pronto alivio, and cypress, this rich body cream glides smoothly during massage. Its warming feel and herbal scent pair naturally with evening rest while leaving skin soft.",
+        "notas_aromaticas": "Crisp eucalyptus top; local herbal pronto alivio heart; warm cypress and beeswax base.",
+        "como_usarlo": [
+          "Warm a moderate amount briefly between your palms.",
+          "Massage slowly in circular motions over the body, ideally at day's end.",
+          "Wash hands after use and avoid contact with eyes or sensitive areas."
+        ],
+        "ingredientes": "Eucalyptus, pronto alivio, cypress, plant oils, and beeswax (per legacy catalog; confirm full INCI list for 280 ml jar).",
+        "precauciones": "External body use only. Do not ingest. Keep out of reach of children. Perform a skin patch test before use. Avoid eyes and irritated skin."
+      }
+    },
+    {
+      "slug": "spray-miorrelajante",
+      "categoria": "Cuidado personal",
+      "presentacion": "Consultar presentación",
+      "foto_referencia": null,
+      "flags": {
+        "falta_foto": true,
+        "revisar_ingredientes": true,
+        "notas_revision": "Sin carpeta en C:/workspace/fotos-natuaroma (solo foto antigua spa-miorrelajante.webp en Natuaroma-app). En el catálogo anterior figura como 'Crema miorrelajante en Spray' sin ingredientes ni volumen. Confirmar fórmula, presentación y nombre comercial ante INVIMA."
+      },
+      "es": {
+        "nombre": "Spray Miorrelajante",
+        "frase_gancho": "Bruma herbal ligera de absorción rápida para masajes.",
+        "descripcion": "Una alternativa práctica en atomizador para llevar el aroma herbal de Natuaroma a tu rutina diaria o después de una jornada activa. Su formato ligero se aplica con facilidad sin sensación pesada, envolviendo la piel en una brisa fresca y aromática que acompaña momentos de pausa y masaje suave.",
+        "notas_aromaticas": "Perfil herbal fresco y verde con matices boscosos suaves (confirmar notas finales según fórmula exacta).",
+        "como_usarlo": [
+          "Agita suavemente el atomizador antes de aplicar.",
+          "Rocía a una distancia de 15 a 20 cm sobre la piel limpia y seca.",
+          "Distribuye con un masaje suave y deja absorber; lava tus manos al terminar."
+        ],
+        "ingredientes": "Pendiente de confirmar fórmula exacta y volumen en ml (no figuran ingredientes en el catálogo anterior ni legibles en la foto antigua).",
+        "precauciones": "Uso externo corporal únicamente. No ingerir. Mantener fuera del alcance de los niños. Realizar una comprobación previa en una zona reducida de la piel. Evitar el contacto con ojos, mucosas y piel irritada."
+      },
+      "en": {
+        "nombre": "Botanical Massage Body Mist",
+        "frase_gancho": "Light, fast-absorbing herbal mist for daily massage.",
+        "descripcion": "A practical spray format that brings Natuaroma's crisp herbal character to active days and evening pauses. Its lightweight mist spreads effortlessly without residue, wrapping skin in a fresh, comforting aroma.",
+        "notas_aromaticas": "Fresh green herbal profile with soft woodland undertones (confirm notes once formula is verified).",
+        "como_usarlo": [
+          "Shake the spray bottle gently before use.",
+          "Mist onto clean, dry skin from 15 to 20 cm away.",
+          "Massage gently until absorbed and wash hands afterward."
+        ],
+        "ingredientes": "Pending formula verification and bottle size (not listed in legacy catalog).",
+        "precauciones": "External body use only. Do not ingest. Keep out of reach of children. Patch-test on skin before use. Avoid eyes and irritated skin."
+      }
+    },
+    {
+      "slug": "sales-marinas-exfoliantes",
+      "categoria": "Cuidado personal",
+      "presentacion": "Consultar presentación",
+      "foto_referencia": null,
+      "flags": {
+        "falta_foto": true,
+        "revisar_ingredientes": true,
+        "notas_revision": "Sin carpeta en C:/workspace/fotos-natuaroma (solo foto antigua sales.webp en Natuaroma-app). Confirmar peso neto, origen de la sal marina (etiqueta antigua dice Mar Rojo) y aromas vigentes (rosas, brisa marina, eucalipto, ylang-ylang, lavanda)."
+      },
+      "es": {
+        "nombre": "Sales Marinas Exfoliantes",
+        "frase_gancho": "Exfoliación suave en la ducha para una piel renovada.",
+        "descripcion": "Nuestras sales marinas convierten la ducha en un ritual sencillo de cuidado corporal. Al masajearlas sobre la piel húmeda, sus cristales retiran con delicadeza las impurezas superficiales y dejan una sensación de suavidad, limpieza y frescura, acompañando tu rutina semanal con notas aromáticas sutiles y envolventes.",
+        "notas_aromaticas": "Brisa marina limpia con notas aromáticas florales y herbales según variedad disponible (confirmar aromas activos en producción).",
+        "como_usarlo": [
+          "Con la piel húmeda en la ducha, toma una porción moderada de sales en la palma de tu mano.",
+          "Masajea con movimientos circulares suaves sobre brazos, piernas y cuerpo, evitando el rostro.",
+          "Enjuaga con abundante agua tibia y úsalas de dos a tres veces por semana."
+        ],
+        "ingredientes": "Sal marina (catálogo anterior; la foto antigua indica sal marina del Mar Rojo y variedades con rosas, brisa marina, eucalipto, ylang-ylang y lavanda — confirmar fórmula y peso neto).",
+        "precauciones": "Uso externo corporal únicamente. No ingerir. Mantener fuera del alcance de los niños. No aplicar sobre piel irritada, recién depilada o sensible, y evitar el contacto con ojos. Realizar comprobación previa en una zona reducida."
+      },
+      "en": {
+        "nombre": "Exfoliating Sea Salts",
+        "frase_gancho": "Gentle shower exfoliation for soft, refreshed skin.",
+        "descripcion": "Turn your shower into a simple body-care ritual. Massaged onto damp skin, these sea salt crystals gently buff away surface buildup, leaving skin feeling smooth, clean, and delicately scented.",
+        "notas_aromaticas": "Clean sea breeze with subtle floral or herbal accents depending on active variety.",
+        "como_usarlo": [
+          "Take a moderate amount in your palm while in the shower on damp skin.",
+          "Massage gently in circular motions over the body, avoiding the face.",
+          "Rinse well with warm water; use two to three times per week."
+        ],
+        "ingredientes": "Sea salt (per legacy catalog; old photo mentions Red Sea salt and rose, sea breeze, eucalyptus, ylang-ylang, and lavender variants — confirm formula and net weight).",
+        "precauciones": "External body use only. Do not ingest. Keep out of reach of children. Do not apply to irritated or freshly shaved skin. Avoid eyes and patch-test first."
+      }
+    }
+  ],
+  "referencias_bajo_pedido_catalogo_viejo": [
+    {
+      "grupo": "Otros aceites esenciales",
+      "referencias": ["Cedro", "Cúrcuma", "Pronto alivio", "Cardamomo", "Limonaria"],
+      "falta_foto": true,
+      "revisar_ingredientes": true,
+      "nota": "Solo aparecen listados por nombre en el catálogo anterior, sin ficha ni foto actual."
+    },
+    {
+      "grupo": "Especies nativas",
+      "referencias": ["Anisillo", "Cordoncillo", "Flor de salvia", "Jazmín de pantano", "Trébol"],
+      "falta_foto": true,
+      "revisar_ingredientes": true,
+      "nota": "Solo aparecen listados por nombre en el catálogo anterior, sin ficha ni foto actual."
+    }
+  ]
+}

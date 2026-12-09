@@ -4,6 +4,7 @@ const BALARIA_ICON_PATHS = {
   agua: 'M12 3C9 8 5 12 5 16a7 7 0 0 0 14 0c0-4-4-8-7-13z',
   amanecer: 'M3 18h18 M6 15a6 6 0 0 1 12 0 M12 3v4 M3 7l3 3 M21 7l-3 3',
   aroma: 'M6 21h12V10l-3-3H9l-3 3z M9 7V3h6v4 M9 15h6',
+  bolsa: 'M6 8h12l-1 12H7L6 8z M9 8V6a3 3 0 0 1 6 0v2',
   calendario: 'M4 6h16v15H4z M8 3v6 M16 3v6 M4 11h16',
   confirmar: 'M4 12l5 5L20 6',
   diario: 'M5 3h12a2 2 0 0 1 2 2v16H5z M8 8h8 M8 12h8 M8 16h5',
@@ -20,7 +21,10 @@ const BALARIA_ICON_PATHS = {
   menu: 'M4 6h16 M4 12h16 M4 18h16',
   movimiento: 'M4 13l5-3 4 3 7-6 M15 7h5v5 M6 18h12',
   objetivo: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10',
+  ojo: 'M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12z M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6',
+  ojoCerrado: 'M3 3l18 18 M10 6.2A11 11 0 0 1 12 6c6 0 10 6 10 6a16 16 0 0 1-3.2 3.5 M6 7.7C3.5 9.3 2 12 2 12s4 6 10 6c1.4 0 2.7-.3 3.9-.8 M9.9 9.9a3 3 0 0 0 4.2 4.2',
   pausa: 'M8 5v14 M16 5v14',
+  perfil: 'M12 4a4 4 0 1 0 0 8a4 4 0 1 0 0-8 M5 20a7 7 0 0 1 14 0',
   progreso: 'M4 20V4 M4 20h16 M7 15l5-5 4 3 4-7',
   racha: 'M12 3c2 5 7 7 7 12a7 7 0 0 1-14 0c0-3 2-5 4-7l1 5z',
   recordatorio: 'M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16 M12 8v5l3 2 M3 4l3-2 M21 4l-3-2',
@@ -30,6 +34,7 @@ const BALARIA_ICON_PATHS = {
   sonido: 'M3 9h4l5-5v16l-5-5H3z M16 8q6 4 0 8 M19 5q9 7 0 14',
   sueno: 'M20 15A9 9 0 0 1 9 4 9 9 0 1 0 20 15z',
   temporizador: 'M9 3h6 M12 3v3 M12 7a8 8 0 1 0 0 16a8 8 0 1 0 0-16 M12 11v5l3 2',
+  tienda: 'M3 9l1.5-5h15L21 9M4 9v11h16V9M9 20v-6h6v6M3 9a3 3 0 0 0 6 0a3 3 0 0 0 6 0a3 3 0 0 0 6 0',
 } as const
 
 export type BalariaIconName = keyof typeof BALARIA_ICON_PATHS

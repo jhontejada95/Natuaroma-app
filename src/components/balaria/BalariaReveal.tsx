@@ -21,7 +21,7 @@ export function BalariaReveal({ children, className = '', delayMs = 0 }: Balaria
 
     const rect = el.getBoundingClientRect()
     // Si ya está visible en el viewport inicial, no lo retrasamos
-    if (rect.top < window.innerHeight * 0.95) return
+    if (rect.top < window.innerHeight * 0.94) return
 
     setState('pending')
 
@@ -34,7 +34,7 @@ export function BalariaReveal({ children, className = '', delayMs = 0 }: Balaria
           }
         }
       },
-      { rootMargin: '0px 0px -6% 0px', threshold: 0.05 }
+      { rootMargin: '0px 0px -4% 0px', threshold: 0.04 }
     )
 
     observer.observe(el)

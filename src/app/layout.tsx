@@ -35,18 +35,17 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'Natuaroma - Bienestar que se siente, se respira y se vive',
-  description: 'Aceites esenciales, velas aromáticas y rituales naturales artesanales 100% hechos en Colombia.',
-  keywords: ['aceites esenciales', 'velas aromáticas', 'bienestar natural', 'aromaterapia', 'Colombia', 'wellness'],
-  manifest: '/manifest.webmanifest',
+  title: 'Natuaroma — Aromas para habitar a tu manera',
+  description: 'Aceites esenciales, aromas para el hogar y productos de cuidado cotidiano hechos en Colombia.',
+  keywords: ['aceites esenciales', 'aromas para el hogar', 'cuidado cotidiano', 'Natuaroma', 'Colombia'],
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
     title: 'Natuaroma',
   },
   openGraph: {
-    title: 'Natuaroma - Bienestar que se siente, se respira y se vive',
-    description: 'Productos naturales artesanales de Colombia.',
+    title: 'Natuaroma — Aromas para habitar a tu manera',
+    description: 'Aceites esenciales, aromas para el hogar y cuidado cotidiano hechos en Colombia.',
     url: siteUrl,
     siteName: 'Natuaroma',
     locale: 'es_CO',

@@ -58,7 +58,7 @@ const MOMENTS: RitualMoment[] = [
     label: 'Pausa',
     headline: 'Respira',
     headlineItalic: 'a tu ritmo.',
-    copy: 'A mitad de la jornada, cuando todo acelera, Balaria te recuerda bajar un cambio. Dos minutos de pausa guiada para volver a ti y recuperar tu propia energía.',
+    copy: 'A mitad de la jornada, cuando todo acelera, puedes hacer dos minutos de pausa guiada para volver a tu ritmo.',
     aromaNote: 'Roll-on botánico en muñecas',
     duration: '2 minutos',
     gesture: 'Soltar hombros · Exhalar largo',
@@ -81,7 +81,7 @@ const MOMENTS: RitualMoment[] = [
     label: 'Noche',
     headline: 'Dale al día',
     headlineItalic: 'un cierre tranquilo.',
-    copy: 'Bajar las luces, encender una vela aromática y dejar el teléfono a un lado. Un cierre cálido que marca la diferencia entre seguir corriendo y descansar de verdad.',
+    copy: 'Bajar las luces, elegir un aroma y dejar el teléfono a un lado. Un cierre cálido para marcar el final de la jornada.',
     aromaNote: 'Vela aromática · Lavanda y madera',
     duration: '6 minutos',
     gesture: 'Luz tenue · Guardar tres gratitudes',
@@ -152,6 +152,7 @@ export function BalariaRitualMoments() {
                   aria-controls={`ritual-panel-${moment.id}`}
                   id={`ritual-tab-${moment.id}`}
                   onClick={() => setActiveIndex(idx)}
+                  onKeyDown={event => { if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); const next = (idx + (event.key === 'ArrowRight' ? 1 : -1) + MOMENTS.length) % MOMENTS.length; setActiveIndex(next); document.getElementById(`ritual-tab-${MOMENTS[next].id}`)?.focus() } }}
                   className={`inline-flex min-h-[44px] items-center gap-2.5 rounded-full border px-4 py-2 text-sm font-medium transition-[background-color,color,border-color,transform] duration-200 active:scale-[0.98] ${
                     selected
                       ? `${current.accentBgClass} ${current.accentInkClass} border-transparent`
@@ -193,6 +194,7 @@ export function BalariaRitualMoments() {
             <p className={`mt-5 max-w-[52ch] text-base leading-[1.75] sm:text-lg ${current.mutedClass}`}>
               {current.copy}
             </p>
+            <a href={`/app?experiencia=${current.id === 'manana' ? 'aromas' : current.id === 'pausa' ? 'respirar' : 'descanso'}#biblioteca`} className={`mt-6 inline-flex min-h-11 items-center rounded-full px-6 py-3 text-sm font-semibold ${current.accentBgClass} ${current.accentInkClass}`}>{current.id === 'manana' ? 'Explorar aromas para tu espacio' : current.id === 'pausa' ? 'Iniciar respiración guiada' : 'Explorar cierre tranquilo'} <span aria-hidden="true" className="ml-3">↗</span></a>
 
             {/* Ficha sensorial minimalista en filetes */}
             <dl className={`mt-10 grid gap-6 border-t pt-7 sm:grid-cols-3 ${current.borderClass}`}>
@@ -254,9 +256,9 @@ export function BalariaRitualMoments() {
                     <BalariaIcon name={current.icon} size={14} />
                     {current.label} · {current.duration}
                   </span>
-                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#F6F3EA] text-[#0F2D23] shadow-sm">
+                  <a href={`/app?experiencia=${current.id === 'manana' ? 'aromas' : current.id === 'pausa' ? 'respirar' : 'descanso'}#biblioteca`} aria-label={`Abrir guía de ${current.label}`} className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#F6F3EA] text-[#0F2D23] shadow-sm">
                     <BalariaIcon name="reproducir" size={14} />
-                  </span>
+                  </a>
                 </div>
               </div>
 

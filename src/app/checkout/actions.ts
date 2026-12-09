@@ -8,6 +8,8 @@ import { MercadoPagoConfig, Preference } from 'mercadopago'
 import { DEPARTMENTS, getShippingCost } from '@/lib/shipping'
 import { randomBytes } from 'node:crypto'
 import { CHECKOUT_POLICY_VERSION } from '@/lib/legal'
+import { createClient } from '@/lib/supabase/server'
+import { getMemberBenefit } from '@/lib/memberBenefit'
 
 const MP_ACCESS_TOKEN = process.env.MERCADO_PAGO_ACCESS_TOKEN ?? ''
 
@@ -25,6 +27,11 @@ export async function createOrder(formData: FormData) {
   const db = createAdminClient()
 
   const email = (formData.get('email') as string).trim().toLowerCase()
+  const auth = await createClient()
+  const { data: { user } } = await auth.auth.getUser()
+  const benefit = await getMemberBenefit()
+  const memberPercent = benefit.enabled && user?.email?.toLowerCase() === email ? benefit.percent : 0
+  const memberPrice = (price: number) => Math.round(price * (1 - memberPercent / 100))
   const nombre_completo = (formData.get('nombre_completo') as string).trim()
   const cedula = (formData.get('cedula') as string).trim()
   const telefono = (formData.get('telefono') as string).trim()
@@ -86,7 +93,7 @@ export async function createOrder(formData: FormData) {
 
   const subtotal = cartItems.reduce((acc, item) => {
     const p = productMap.get(item.id)!
-    return acc + p.price * item.quantity
+    return acc + memberPrice(p.price) * item.quantity
   }, 0)
 
   // ── C-03: Validar que el total sea positivo ──────────────────────────
@@ -129,7 +136,7 @@ export async function createOrder(formData: FormData) {
       order_id: order.id,
       product_id: item.id,
       product_name: p.name,
-      price: p.price,
+      price: memberPrice(p.price),
       quantity: item.quantity,
     }
   })
@@ -152,7 +159,7 @@ export async function createOrder(formData: FormData) {
       id: item.id,
       title: p.name,
       quantity: item.quantity,
-      unit_price: p.price,
+      unit_price: memberPrice(p.price),
       currency_id: 'COP',
     }
   })

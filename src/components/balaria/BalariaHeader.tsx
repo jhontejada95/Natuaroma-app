@@ -10,9 +10,9 @@ import { BalariaIcon } from '@/components/balaria/BalariaIcon'
 const LANDING_NAV = [
   { href: '#ritual', label: 'Ritual' },
   { href: '#biblioteca', label: 'Biblioteca' },
-  { href: '#habitos', label: 'Hábitos' },
+  { href: '#habitos', label: 'Práctica' },
   { href: '#puente', label: 'Ecosistema' },
-  { href: '#activar', label: 'Activar' },
+  { href: '#activar', label: 'Acceso' },
 ]
 
 interface BalariaHeaderProps {
@@ -113,26 +113,25 @@ export function BalariaHeader({ variant = 'landing' }: BalariaHeaderProps) {
 
         <div className="hidden items-center gap-4 lg:flex">
           <Link
-            href="/wellness/login"
+            href="/wellness/demo"
             className="inline-flex min-h-[44px] items-center px-3 text-[13px] font-medium text-[#DDE8DE] transition-colors duration-200 hover:text-[#F6F3EA]"
           >
-            Ingresar
+            Conocer {APP_NAME}
           </Link>
           <Link
-            href="/wellness/activar"
+            href="/wellness/login"
             className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#E7D7C6] px-5 py-2.5 text-[13px] font-semibold text-[#0F2D23] transition-[background-color,transform] duration-200 hover:bg-[#F6F3EA] active:scale-[0.98]"
           >
-            <span>Activar con mi código</span>
-            <span aria-hidden="true">→</span>
+            <span>Entrar a {APP_NAME}</span>
           </Link>
         </div>
 
         <div className="flex items-center gap-2 lg:hidden">
           <Link
-            href="/wellness/activar"
+            href="/wellness/login"
             className="inline-flex min-h-[44px] items-center rounded-full bg-[#E7D7C6] px-3.5 py-2 text-xs font-semibold text-[#0F2D23] transition-colors duration-200 hover:bg-[#F6F3EA]"
           >
-            Activar
+            Entrar
           </Link>
           <button
             type="button"
@@ -162,27 +161,23 @@ export function BalariaHeader({ variant = 'landing' }: BalariaHeaderProps) {
               className="flex min-h-[48px] items-center justify-between border-b border-[#DDE8DE]/12 font-display text-2xl font-normal text-[#F6F3EA] transition-colors duration-200 hover:text-[#E7D7C6]"
             >
               <span>{item.label}</span>
-              <span aria-hidden="true" className="text-sm text-[#DDE8DE]">
-                ↗
-              </span>
             </a>
           ))}
         </nav>
         <div className="mt-6 flex flex-col gap-3">
           <Link
-            href="/wellness/activar"
+            href="/wellness/login"
             onClick={() => setMenuOpen(false)}
             className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#E7D7C6] px-6 text-sm font-semibold text-[#0F2D23] transition-colors duration-200 hover:bg-[#F6F3EA]"
           >
-            Activar con mi código
-            <span aria-hidden="true">→</span>
+            Entrar a {APP_NAME}
           </Link>
           <Link
-            href="/wellness/login"
+            href="/wellness/demo"
             onClick={() => setMenuOpen(false)}
             className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-[#DDE8DE]/35 px-6 text-sm font-medium text-[#F6F3EA] transition-colors duration-200 hover:bg-white/10"
           >
-            Ingresar a mi espacio
+            Conocer {APP_NAME}
           </Link>
         </div>
       </div>

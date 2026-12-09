@@ -198,3 +198,118 @@ export async function sendWellnessCode(params: {
     logError('[email] Error enviando código wellness', err)
   }
 }
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
+
+export interface BalariaReadableData {
+  fullName: string
+  accountEmail: string
+  createdAt: string
+  ownedProducts: string[]
+  dailyRecords: Array<{
+    recorded_on: string
+    mood?: string | null
+    rest?: string | null
+    journal?: string | null
+    habit_completed?: boolean
+  }>
+}
+
+function balariaDataRequestHtml(data: BalariaReadableData): string {
+  const productsHtml = data.ownedProducts.length
+    ? `<ul style="margin:8px 0 0;padding-left:20px;color:#2b3f33;line-height:1.6;">${data.ownedProducts
+        .map((name) => `<li>${escapeHtml(name)}</li>`)
+        .join('')}</ul>`
+    : '<p style="margin:6px 0 0;color:#5a6e61;font-size:14px;">Sin productos registrados todavía.</p>'
+
+  const recordsHtml = data.dailyRecords.length
+    ? `<table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;color:#2b3f33;">
+        <thead>
+          <tr>
+            <th style="text-align:left;padding:8px 6px;border-bottom:1px solid #d6dfd3;">Fecha</th>
+            <th style="text-align:left;padding:8px 6px;border-bottom:1px solid #d6dfd3;">Ánimo</th>
+            <th style="text-align:left;padding:8px 6px;border-bottom:1px solid #d6dfd3;">Descanso</th>
+            <th style="text-align:left;padding:8px 6px;border-bottom:1px solid #d6dfd3;">Nota</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${data.dailyRecords
+            .map(
+              (rec) => `<tr>
+                <td style="padding:8px 6px;border-bottom:1px solid #eef2ec;white-space:nowrap;">${escapeHtml(rec.recorded_on)}</td>
+                <td style="padding:8px 6px;border-bottom:1px solid #eef2ec;">${escapeHtml(rec.mood || '—')}</td>
+                <td style="padding:8px 6px;border-bottom:1px solid #eef2ec;">${escapeHtml(rec.rest || '—')}</td>
+                <td style="padding:8px 6px;border-bottom:1px solid #eef2ec;">${escapeHtml(rec.journal || '—')}</td>
+              </tr>`
+            )
+            .join('')}
+        </tbody>
+      </table>`
+    : '<p style="margin:6px 0 0;color:#5a6e61;font-size:14px;">Sin registros diarios guardados todavía.</p>'
+
+  return `<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Solicitud de datos — Balaria</title></head>
+<body style="margin:0;padding:0;background:#f6f3ea;font-family:Inter,Arial,sans-serif;color:#0f2d23;">
+  <div style="max-width:620px;margin:32px auto;background:#fbf9f4;border-radius:24px;overflow:hidden;border:1px solid #d6dfd3;">
+    <div style="background:#0f2d23;padding:36px 32px;text-align:center;">
+      <p style="color:#e7d7c6;font-size:11px;letter-spacing:4px;text-transform:uppercase;margin:0 0 10px;">Balaria · Ley 1581 de 2012</p>
+      <h1 style="color:#f6f3ea;font-family:Georgia,serif;font-size:26px;font-weight:400;margin:0;line-height:1.25;">Recibimos tu solicitud de datos; estos son los datos que tenemos sobre ti</h1>
+    </div>
+    <div style="padding:32px;">
+      <p style="margin:0 0 18px;font-size:15px;line-height:1.6;color:#2b3f33;">Hola <strong>${escapeHtml(data.fullName || 'miembro de Balaria')}</strong>, aquí tienes el resumen legible de la información asociada a tu espacio en Balaria:</p>
+
+      <div style="background:#f6f3ea;border-radius:16px;padding:18px;margin-bottom:20px;">
+        <p style="margin:0 0 8px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#425b4c;font-weight:600;">Tu cuenta</p>
+        <p style="margin:4px 0;font-size:14px;"><strong>Nombre:</strong> ${escapeHtml(data.fullName || 'No registrado')}</p>
+        <p style="margin:4px 0;font-size:14px;"><strong>Correo:</strong> ${escapeHtml(data.accountEmail)}</p>
+        <p style="margin:4px 0;font-size:14px;"><strong>Miembro desde:</strong> ${escapeHtml(data.createdAt)}</p>
+      </div>
+
+      <div style="background:#f6f3ea;border-radius:16px;padding:18px;margin-bottom:20px;">
+        <p style="margin:0 0 4px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#425b4c;font-weight:600;">Productos en tu botica</p>
+        ${productsHtml}
+      </div>
+
+      <div style="background:#f6f3ea;border-radius:16px;padding:18px;">
+        <p style="margin:0 0 4px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#425b4c;font-weight:600;">Tus registros recientes</p>
+        ${recordsHtml}
+      </div>
+
+      <p style="margin:24px 0 0;font-size:12px;line-height:1.6;color:#5a6e61;">Responsable del tratamiento: Natuaroma (Holding Natuaroma), Salento, Quindío, Colombia.</p>
+    </div>
+  </div>
+</body>
+</html>`
+}
+
+export async function sendBalariaDataRequestEmail(params: {
+  to: string
+  data: BalariaReadableData
+}): Promise<{ sent: boolean }> {
+  const resendClient = getResendClient()
+  if (!resendClient || !FROM_EMAIL) {
+    log('[email] RESEND_API_KEY no configurado; solicitud de datos Balaria registrada para envío posterior')
+    return { sent: false }
+  }
+  try {
+    await resendClient.emails.send({
+      from: FROM_EMAIL,
+      to: params.to,
+      subject: 'Recibimos tu solicitud de datos — Balaria',
+      html: balariaDataRequestHtml(params.data),
+    })
+    log('[email] Copia de datos Balaria enviada')
+    return { sent: true }
+  } catch (err) {
+    logError('[email] Error enviando copia de datos Balaria', err)
+    return { sent: false }
+  }
+}

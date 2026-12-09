@@ -1,0 +1,304 @@
+{
+    "version":  "2026-12-07",
+    "app":  "Balaria",
+    "marca":  "Natuaroma",
+    "idioma":  "es-CO",
+    "saludos_por_momento":  {
+                                "madrugada":  {
+                                                  "etiqueta_franja":  "Madrugada tranquila",
+                                                  "con_nombre":  "Hola, {nombre}.",
+                                                  "sin_nombre":  "Hola.",
+                                                  "subtitulo":  "Todo puede ir despacio a esta hora.",
+                                                  "pregunta_checkin":  "¿Cómo te sientes en este momento?"
+                                              },
+                                "manana":  {
+                                               "etiqueta_franja":  "Por la mañana",
+                                               "con_nombre":  "Buenos días, {nombre}.",
+                                               "sin_nombre":  "Buenos días.",
+                                               "subtitulo":  "Un respiro breve antes de entrar en el ritmo del día.",
+                                               "pregunta_checkin":  "¿Cómo se siente tu mañana?"
+                                           },
+                                "tarde":  {
+                                              "etiqueta_franja":  "Por la tarde",
+                                              "con_nombre":  "Buenas tardes, {nombre}.",
+                                              "sin_nombre":  "Buenas tardes.",
+                                              "subtitulo":  "Un buen momento para soltar hombros y cambiar de aire.",
+                                              "pregunta_checkin":  "¿Cómo va tu tarde?"
+                                          },
+                                "noche":  {
+                                              "etiqueta_franja":  "Por la noche",
+                                              "con_nombre":  "Buenas noches, {nombre}.",
+                                              "sin_nombre":  "Buenas noches.",
+                                              "subtitulo":  "Ya puedes bajar el ritmo y cerrar el día a tu manera.",
+                                              "pregunta_checkin":  "¿Cómo terminas tu día?"
+                                          }
+                            },
+    "constancia_suave":  {
+                             "sin_registros_aun":  "Tu espacio está listo. Cuando quieras, registra tu primera pausa del día.",
+                             "primer_dia":  "Hoy elegiste darte una pausa. Un gesto pequeño ya cuenta.",
+                             "un_dia_semana":  "1 día elegiste cuidarte esta semana.",
+                             "varios_dias_semana":  "{dias} días elegiste cuidarte esta semana.",
+                             "semana_completa":  "Acompañaste tu ritmo los 7 días de esta semana.",
+                             "resumen_mes":  "{dias} días con pausa este mes.",
+                             "regreso_amable":  "Qué bueno verte de vuelta. Hoy puedes retomar a tu ritmo.",
+                             "subtitulo_checkin":  "Un toque basta, sin prisa.",
+                             "habito_completado":  "Anotado para hoy.",
+                             "checkin_guardado":  "Tu registro de hoy quedó guardado.",
+                             "pausa_completada":  "Gracias por darte estos minutos. Tu pausa quedó registrada.",
+                             "cierre_respiracion":  "Pausa consciente para estar presente."
+                         },
+    "estados_vacios":  {
+                           "mis_productos_en_casa":  {
+                                                         "titulo":  "Tu estante botánico aún está vacío",
+                                                         "descripcion":  "Marca los productos Natuaroma que ya tienes en casa para activar sus rituales, recetas y guías de uso seguro.",
+                                                         "cta_primario":  "Marcar los productos que ya tengo",
+                                                         "cta_secundario":  "Explorar catálogo con mi beneficio",
+                                                         "nota_qr":  "Si compras en nuestra tienda de Salento o en un punto de venta aliado, también puedes escanear el código QR del mostrador o exhibidor para abrir la ficha del producto al instante."
+                                                     },
+                           "mis_productos_me_interesan":  {
+                                                              "titulo":  "Aún no guardas productos aquí",
+                                                              "descripcion":  "Mientras lees una receta o exploras un ritual, toca el corazón para guardar los productos que quieras incluir en tu próximo pedido.",
+                                                              "cta_primario":  "Explorar novedades y recetas"
+                                                          },
+                           "experiencias_filtro":  {
+                                                       "titulo":  "No hay experiencias en esta selección",
+                                                       "descripcion":  "Cambia el filtro o registra tus productos Natuaroma para ver los rituales que se activan con ellos.",
+                                                       "cta_primario":  "Ver todas las experiencias"
+                                                   },
+                           "novedades_filtro":  {
+                                                    "titulo":  "Sin publicaciones en esta categoría",
+                                                    "descripcion":  "Vuelve a Todo para explorar las recetas, guías de aromas e historias de Salento disponibles hoy.",
+                                                    "cta_primario":  "Ver todas las novedades"
+                                                },
+                           "pedidos_online":  {
+                                                  "titulo":  "Aún no tienes pedidos en línea vinculados",
+                                                  "descripcion":  "Cuando compres en la tienda Natuaroma con este correo, tus pedidos aparecerán aquí y sus productos se sumarán automáticamente a Mis productos.",
+                                                  "cta_primario":  "Explorar productos con mi beneficio"
+                                              },
+                           "diario_breve":  {
+                                                "titulo":  "Un lugar privado para tus notas",
+                                                "descripcion":  "Anota en dos líneas cómo te sentiste hoy o qué aroma te acompañó mejor. Solo tú puedes leer estas entradas.",
+                                                "cta_primario":  "Escribir mi primera nota"
+                                            },
+                           "bolsa":  {
+                                         "titulo":  "Tu bolsa está vacía",
+                                         "descripcion":  "Añade los productos que quieras reponer o descubrir. Tu beneficio de cliente registrado se aplica automáticamente al pasar a pago.",
+                                         "cta_primario":  "Ver catálogo Natuaroma"
+                                     },
+                           "busqueda_catalogo":  {
+                                                     "titulo":  "No encontramos ese producto",
+                                                     "descripcion":  "Revisa el nombre o filtra por categoría para encontrar tu producto Natuaroma.",
+                                                     "cta_primario":  "Limpiar búsqueda"
+                                                 }
+                       },
+    "bienvenida_3_pasos":  {
+                               "boton_omitir":  "Omitir",
+                               "pie_marca":  "BALARIA · Herbolaria cotidiana Natuaroma",
+                               "paso_1":  {
+                                              "indicador_con_producto":  "Paso 1 de 3 · Tu primer producto ya está en casa",
+                                              "indicador_sin_producto":  "Paso 1 de 3 · Tu espacio en Balaria",
+                                              "titulo_con_nombre":  "Te damos la bienvenida, {nombre}.",
+                                              "titulo_sin_nombre":  "Te damos la bienvenida.",
+                                              "subtitulo_con_producto":  "Tu {producto} ya activó {cantidad} rituales para acompañar tu día.",
+                                              "subtitulo_sin_producto":  "Aquí encontrarás pausas guiadas gratuitas y rituales que se activan con cada producto Natuaroma que tengas en casa.",
+                                              "insignia_agregado":  "Añadido a Mis productos",
+                                              "cta_con_producto":  "Continuar",
+                                              "cta_sin_producto":  "Elegir los productos que ya tengo",
+                                              "cta_secundario_sin_producto":  "Seguir sin registrar todavía"
+                                          },
+                               "paso_2":  {
+                                              "indicador":  "Paso 2 de 3",
+                                              "titulo":  "Cuéntanos cómo te gusta cuidarte",
+                                              "subtitulo":  "Elige lo que resuena contigo hoy. Puedes ajustarlo cuando quieras en Yo.",
+                                              "intereses":  [
+                                                                {
+                                                                    "clave":  "descanso",
+                                                                    "etiqueta":  "Dormir mejor"
+                                                                },
+                                                                {
+                                                                    "clave":  "pausas",
+                                                                    "etiqueta":  "Pausas en el día"
+                                                                },
+                                                                {
+                                                                    "clave":  "aromas_espacio",
+                                                                    "etiqueta":  "Aromas para mi espacio"
+                                                                },
+                                                                {
+                                                                    "clave":  "cocina_hierbas",
+                                                                    "etiqueta":  "Cocina con hierbas"
+                                                                },
+                                                                {
+                                                                    "clave":  "cuidado_hogar",
+                                                                    "etiqueta":  "Cuidado del hogar"
+                                                                }
+                                                            ],
+                                              "cta_primario":  "Guardar preferencias",
+                                              "cta_secundario":  "Omitir por ahora"
+                                          },
+                               "paso_3":  {
+                                              "indicador":  "Paso 3 de 3 · Tu pausa de bienvenida",
+                                              "titulo":  "Tu primera pausa gratuita",
+                                              "tarjeta_etiqueta":  "Disponible siempre · 2 min",
+                                              "tarjeta_titulo":  "Respiración 4 · 4 · 6",
+                                              "tarjeta_descripcion":  "Una pausa guiada sin prisa para volver al presente cuando lo necesites.",
+                                              "cta_pausa":  "Empezar mi primera pausa",
+                                              "nota_beneficio":  "Tu beneficio de cliente registrado Natuaroma ya está activo en Mis productos y en tu bolsa.",
+                                              "cta_ir_hoy":  "Ir a Hoy"
+                                          }
+                           },
+    "nubaria":  {
+                    "tarjeta_hoy":  {
+                                        "etiqueta":  "Nubaria · Concepto en desarrollo",
+                                        "titulo":  "Un santuario sensorial en gestación en Salento.",
+                                        "descripcion":  "Cuéntanos qué experiencia te gustaría vivir cuando abra sus puertas.",
+                                        "cta":  "Conocer y dejar mi idea"
+                                    },
+                    "bloque_novedades":  {
+                                             "etiqueta":  "Próximamente · Holding Natuaroma",
+                                             "titulo":  "Nubaria: el futuro santuario de montaña",
+                                             "descripcion":  "Todavía está en etapa conceptual y sin reservas abiertas. Puedes compartirnos tus ideas o escribirnos si quieres ser aliado.",
+                                             "cta":  "Explorar el concepto"
+                                         },
+                    "pantalla":  {
+                                     "etiqueta_superior":  "Holding Natuaroma",
+                                     "insignia_hero":  "Concepto en desarrollo · Salento, Quindío",
+                                     "titulo":  "Nubaria",
+                                     "descripcion_honesta":  "Un futuro santuario sensorial entre bosque, aromas y pausa en el Quindío. Hoy está en etapa de diseño conceptual y próximamente compartiremos avances oficiales; por ahora no cuenta con fechas ni reservas abiertas.",
+                                     "pie_galeria":  "Entorno de inspiración · Proyecto conceptual"
+                                 },
+                    "buzon_ideas":  {
+                                        "titulo":  "Imagínalo con nosotros",
+                                        "descripcion":  "¿Qué experiencia te gustaría vivir cuando Nubaria abra sus puertas?",
+                                        "chips":  [
+                                                      "Aromaterapia",
+                                                      "Baños y agua",
+                                                      "Cocina botánica",
+                                                      "Descanso en bosque",
+                                                      "Talleres"
+                                                  ],
+                                        "placeholder":  "Cuéntanos brevemente tu idea (máx. 600 caracteres)...",
+                                        "checkbox_avisos":  "Avísame cuando haya avances de Nubaria",
+                                        "cta_enviar":  "Enviar mi idea al buzón",
+                                        "gracias_titulo":  "Gracias por imaginar este lugar con nosotros",
+                                        "gracias_descripcion":  "Guardamos tu idea en el buzón de Nubaria. Cada aporte nos ayuda a darle forma a este proyecto con los pies en la tierra."
+                                    },
+                    "aliados":  {
+                                    "titulo":  "¿Quieres ser aliado de Nubaria?",
+                                    "descripcion":  "Si representas una marca afín, exploras inversión de impacto o aportas talento en bienestar, arquitectura u hospitalidad, déjanos tus datos.",
+                                    "campos":  {
+                                                   "nombre":  "Nombre completo",
+                                                   "correo":  "Correo electrónico",
+                                                   "whatsapp":  "WhatsApp (opcional)",
+                                                   "mensaje":  "Cuéntanos brevemente cómo te gustaría participar"
+                                               },
+                                    "tipos_alianza":  [
+                                                          "Alianza comercial",
+                                                          "Inversión",
+                                                          "Experiencia y talento",
+                                                          "Otro"
+                                                      ],
+                                    "autorizacion_datos":  "Autorizo el tratamiento de mis datos personales para responder esta solicitud conforme a la Ley 1581 de 2012.",
+                                    "cta_enviar":  "Enviar solicitud de aliado",
+                                    "gracias_titulo":  "Recibimos tu solicitud",
+                                    "gracias_descripcion":  "Gracias por tu interés en Nubaria. Nuestro equipo revisará tu mensaje y te responderá al correo indicado."
+                                }
+                },
+    "errores_y_confirmaciones":  {
+                                     "errores":  {
+                                                     "codigo_invalido":  "No reconocimos ese código de acceso. Verifica las letras y números o consulta el correo que recibiste al comprar.",
+                                                     "codigo_expirado":  "Este código venció. Escríbenos a soporte de Natuaroma con tu correo de compra para emitir uno nuevo.",
+                                                     "codigo_ya_usado":  "Este código ya fue activado. Si ya creaste tu cuenta, inicia sesión con tu correo y contraseña.",
+                                                     "credenciales_invalidas":  "El correo o la contraseña no coinciden. Verifica tus datos o solicita restablecer tu contraseña.",
+                                                     "correo_invalido":  "Ingresa un correo electrónico válido para continuar.",
+                                                     "contrasena_corta":  "Usa al menos 8 caracteres para proteger tu cuenta.",
+                                                     "contrasenas_no_coinciden":  "Las contraseñas no coinciden. Escríbelas nuevamente.",
+                                                     "campos_obligatorios":  "Completa los campos requeridos antes de continuar.",
+                                                     "consentimiento_requerido":  "Necesitamos tu autorización de tratamiento de datos (Ley 1581 de 2012) para continuar.",
+                                                     "limite_intentos":  "Recibimos varios intentos seguidos. Espera unos minutos antes de intentarlo nuevamente.",
+                                                     "sin_conexion":  "Parece que no tienes conexión en este momento. Revisa tu red e intenta otra vez.",
+                                                     "audio_no_disponible":  "No pudimos cargar el audio en este instante. Puedes seguir el guion escrito en pantalla o reintentar en unos segundos.",
+                                                     "guardar_fallido":  "No pudimos guardar este cambio ahora mismo. Intenta nuevamente en un momento.",
+                                                     "checkout_fallido":  "No pudimos abrir el pago en este momento. Tus productos siguen seguros en tu bolsa; intenta nuevamente."
+                                                 },
+                                     "confirmaciones":  {
+                                                            "compra_registrada_uno":  "Añadimos {producto} a Mis productos y activamos {cantidad} rituales para ti.",
+                                                            "compra_registrada_varios":  "Añadimos {productos} productos a Mis productos y activamos {cantidad} rituales nuevos.",
+                                                            "producto_guardado_interesa":  "Guardado en Me interesan para tu próximo pedido.",
+                                                            "producto_retirado_interesa":  "Retirado de Me interesan.",
+                                                            "producto_agregado_bolsa":  "{producto} se agregó a tu bolsa con tu beneficio de cliente registrado.",
+                                                            "fecha_apertura_actualizada":  "Actualizamos la fecha de apertura de tu producto.",
+                                                            "descanso_guardado":  "Tu registro de descanso quedó guardado.",
+                                                            "diario_guardado":  "Tu nota quedó guardada en privado.",
+                                                            "preferencias_guardadas":  "Actualizamos tus preferencias de Balaria.",
+                                                            "nombre_actualizado":  "Actualizamos tu nombre.",
+                                                            "contrasena_actualizada":  "Tu contraseña se actualizó correctamente.",
+                                                            "recuperacion_enviada":  "Si ese correo tiene una cuenta activa, enviamos un enlace para restablecer tu contraseña.",
+                                                            "solicitud_datos_enviada":  "Recibimos tu solicitud; te la enviaremos en las próximas 48 horas.",
+                                                            "sesion_cerrada":  "Cerraste sesión. Vuelve cuando quieras tomarte una pausa.",
+                                                            "eliminar_cuenta_titulo":  "¿Seguro que quieres eliminar tu cuenta?",
+                                                            "eliminar_cuenta_descripcion":  "Esta acción elimina tu perfil, productos registrados, hábitos, check-ins y notas privadas de Balaria de forma permanente. Los comprobantes de compras ya pagadas en Natuaroma se conservan únicamente por el plazo exigido por la normativa tributaria y contable en Colombia.",
+                                                            "eliminar_cuenta_cta_confirmar":  "Sí, eliminar mi cuenta",
+                                                            "eliminar_cuenta_cta_cancelar":  "Conservar mi cuenta",
+                                                            "cuenta_eliminada":  "Tu cuenta y tus registros personales fueron eliminados."
+                                                        }
+                                 },
+    "privacidad_ley_1581":  {
+                                "titulo":  "Privacidad y tus datos (Ley 1581 de 2012)",
+                                "introduccion":  "En Natuaroma y Balaria cuidamos tu información personal con respeto y transparencia, conforme a la Ley Estatutaria 1581 de 2012 y sus decretos reglamentarios en Colombia.",
+                                "responsable":  "Responsable del tratamiento: Natuaroma (Holding Natuaroma), Salento, Quindío, Colombia.",
+                                "secciones":  [
+                                                  {
+                                                      "titulo":  "Qué datos tratamos",
+                                                      "texto":  "Los datos básicos de tu cuenta (nombre y correo), los productos Natuaroma que registras o compras en línea, tus preferencias de la app y, solo si decides usarlos, tus registros de ánimo, descanso, hábitos, diario breve y mensajes enviados a Nubaria."
+                                                  },
+                                                  {
+                                                      "titulo":  "Para qué los usamos",
+                                                      "texto":  "Para mantener tu acceso activo a Balaria, activar los rituales asociados a tus productos, aplicar tu beneficio de cliente registrado al comprar, responder solicitudes enviadas a Nubaria y, únicamente si lo autorizas, adaptar sugerencias de uso y novedades a tus intereses."
+                                                  },
+                                                  {
+                                                      "titulo":  "Qué no hacemos con tu información",
+                                                      "texto":  "No vendemos ni alquilamos tus datos a terceros. Tus notas de diario y check-ins son privados. No enviamos correos comerciales ni recordatorios promocionales sin tu autorización expresa, y respetamos los horarios y límites de contacto vigentes en Colombia."
+                                                  },
+                                                  {
+                                                      "titulo":  "Tus derechos como titular",
+                                                      "texto":  "Puedes conocer, actualizar y rectificar tus datos, revocar en cualquier momento tus permisos opcionales, solicitar una copia legible de tus datos desde esta pantalla y solicitar la supresión de tu cuenta. Cuando solicites la eliminación, los soportes de órdenes y facturación ya emitidos se conservan exclusivamente durante el término exigido por la ley tributaria y comercial."
+                                                  }
+                                              ],
+                                "toggles":  {
+                                                "personalizacion_etiqueta":  "Personalizar recomendaciones según mis productos y registros",
+                                                "personalizacion_ayuda":  "Opcional. Puedes activarlo o revocarlo cuando quieras sin perder acceso a Balaria.",
+                                                "correos_etiqueta":  "Recibir novedades de Natuaroma y recordatorios por correo",
+                                                "correos_ayuda":  "Opcional. Solo te escribiremos si marcas esta casilla."
+                                            },
+                                "acciones":  {
+                                                 "solicitar_datos":  "Solicitar mis datos",
+                                                 "politica_completa":  "Ver política completa de tratamiento de datos",
+                                                 "cerrar_sesion":  "Cerrar sesión",
+                                                 "eliminar_cuenta":  "Eliminar mi cuenta y mis datos"
+                                             }
+                            },
+    "terminos_beneficio_cliente":  {
+                                       "titulo":  "Beneficio de cliente registrado Natuaroma",
+                                       "insignia_activa":  "Cliente registrado Natuaroma · Condiciones del beneficio",
+                                       "resumen":  "Como miembro activo de Balaria cuentas con un beneficio preferencial de compra en los productos elegibles de Natuaroma cada vez que haces un pedido con tu sesión iniciada.",
+                                       "condiciones":  [
+                                                           {
+                                                               "titulo":  "Aplicación automática y verificada",
+                                                               "texto":  "El beneficio se calcula automáticamente en el servidor al pasar desde Balaria al checkout de Natuaroma con tu cuenta autenticada. No necesitas ingresar cupones manuales."
+                                                           },
+                                                           {
+                                                               "titulo":  "Sobre qué aplica",
+                                                               "texto":  "Aplica sobre el subtotal de los productos elegibles del catálogo Natuaroma. El costo de envío se calcula de forma independiente según tu departamento y ciudad de destino, y verás el desglose completo antes de confirmar el pago."
+                                                           },
+                                                           {
+                                                               "titulo":  "Alcance y vigencia",
+                                                               "texto":  "Es un beneficio personal e intransferible vinculado a tu cuenta activa en Balaria. No es canjeable por dinero ni acumulable con otras promociones vigentes, salvo que una campaña indique expresamente lo contrario."
+                                                           },
+                                                           {
+                                                               "titulo":  "Transparencia y derechos del consumidor",
+                                                               "texto":  "Todas las compras realizadas con tu beneficio mantienen las garantías, condiciones de envío y derecho de retracto previstos en el Estatuto del Consumidor en Colombia (Ley 1480 de 2011)."
+                                                           }
+                                                       ],
+                                       "nota_bolsa":  "Tu beneficio de cliente registrado se verifica y refleja automáticamente en el resumen antes de pagar."
+                                   }
+}

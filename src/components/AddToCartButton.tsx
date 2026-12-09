@@ -7,9 +7,10 @@ import { Check } from 'lucide-react'
 type Props = {
   product: { id: string; name: string; price: number; image_url: string }
   disabled?: boolean
+  disabledLabel?: string
 }
 
-export function AddToCartButton({ product, disabled }: Props) {
+export function AddToCartButton({ product, disabled, disabledLabel = 'Agotado' }: Props) {
   const addItem = useCartStore((state) => state.addItem)
   const [phase, setPhase] = useState<'idle' | 'loading' | 'added'>('idle')
 
@@ -26,7 +27,7 @@ export function AddToCartButton({ product, disabled }: Props) {
         disabled
         className="min-h-12 w-full bg-surface-container-high py-3 text-sm font-semibold text-on-surface-variant cursor-not-allowed"
       >
-        Agotado
+        {disabledLabel}
       </button>
     )
   }
