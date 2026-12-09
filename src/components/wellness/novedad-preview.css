@@ -1,0 +1,237 @@
+/* Estilos espejo de .wellness-blog-* únicamente para la Vista previa del editor en /admin/novedades */
+.balaria-novedad-preview {
+  --ink: #223426;
+  --muted: #5a655c;
+  --line: #dcd8ce;
+  --surface: #ffffff;
+  --sand: #efeae0;
+  --bg: #f8f5ef;
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  padding: 24px;
+}
+
+.balaria-novedad-preview .wellness-blog {
+  display: grid;
+  gap: 20px;
+}
+
+.balaria-novedad-preview .wellness-blog-hero {
+  display: grid;
+  gap: 10px;
+}
+
+.balaria-novedad-preview .wellness-eyebrow {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.balaria-novedad-preview .wellness-blog-hero h1 {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 28px;
+  line-height: 1.15;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.balaria-novedad-preview .wellness-blog-lead {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.balaria-novedad-preview .wellness-blog-cover {
+  width: 100%;
+  aspect-ratio: 16/10;
+  border-radius: 20px;
+  overflow: hidden;
+  max-height: 300px;
+  background: var(--sand);
+}
+
+.balaria-novedad-preview .wellness-blog-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.balaria-novedad-preview .wellness-blog-body {
+  display: grid;
+  gap: 16px;
+}
+
+.balaria-novedad-preview .wellness-blog-heading {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+  margin-top: 6px;
+}
+
+.balaria-novedad-preview .wellness-blog-paragraph {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.balaria-novedad-preview .wellness-blog-paragraph strong,
+.balaria-novedad-preview .wellness-blog-list strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.balaria-novedad-preview .wellness-blog-list {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.balaria-novedad-preview ul.wellness-blog-list {
+  list-style: disc;
+}
+
+.balaria-novedad-preview ol.wellness-blog-list {
+  list-style: decimal;
+}
+
+.balaria-novedad-preview .wellness-blog-quote {
+  margin: 0;
+  padding: 16px 18px;
+  border-left: 3px solid #7ea681;
+  border-radius: 0 18px 18px 0;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  gap: 6px;
+}
+
+.balaria-novedad-preview .wellness-blog-quote small {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.balaria-novedad-preview .wellness-blog-quote p {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 19px;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.balaria-novedad-preview .wellness-blog-divider {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 6px 0;
+}
+
+.balaria-novedad-preview .wellness-blog-figure {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.balaria-novedad-preview .wellness-blog-figure-inner {
+  width: 100%;
+  aspect-ratio: 16/9;
+  max-height: 180px;
+  padding: 14px;
+  border-radius: 14px;
+  background: #f6f3ea;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.balaria-novedad-preview .wellness-blog-figure-inner img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.balaria-novedad-preview .wellness-blog-figure figcaption {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.balaria-novedad-preview .wellness-blog-link-card {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+}
+
+.balaria-novedad-preview .wellness-blog-link-card strong {
+  display: block;
+  font-size: 14px;
+}
+
+.balaria-novedad-preview .wellness-blog-link-card small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.balaria-novedad-preview .wellness-blog-link-card > span:last-child {
+  margin-left: auto;
+}
+
+.balaria-novedad-preview .wellness-thumb-frame {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #f6f3ea;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  overflow: hidden;
+}
+
+.balaria-novedad-preview .wellness-thumb-frame img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.balaria-novedad-preview .wellness-row-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--sand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}

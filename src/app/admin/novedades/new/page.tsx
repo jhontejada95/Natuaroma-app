@@ -2,8 +2,10 @@ import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
 import { createClient } from '@/lib/supabase/server'
+import { createAdminClient } from '@/lib/supabase/admin'
+import { getProductImage } from '@/lib/productImages'
 import { createNovedad } from '../actions'
-import { NovedadForm } from '../NovedadForm'
+import { NovedadForm, type CatalogProductOption } from '../NovedadForm'
 
 export default async function NewNovedadPage({
   searchParams,
@@ -27,7 +29,29 @@ export default async function NewNovedadPage({
     redirect('/')
   }
 
-  const { error: errorMsg } = await searchParams
+  const [{ error: errorMsg }, { data: rawProducts }] = await Promise.all([
+    searchParams,
+    createAdminClient()
+      .from('products')
+      .select('slug, name, images, status, price, categories(name)')
+      .order('name', { ascending: true }),
+  ])
+
+  const catalogProducts: CatalogProductOption[] = (rawProducts ?? []).map((p) => {
+    const cat = Array.isArray(p.categories) ? p.categories[0] : p.categories
+    return {
+      slug: p.slug,
+      name: p.name,
+      image: getProductImage(p.images, `${p.slug} ${p.name}`),
+      isActive: p.status === 'active',
+      detail: [
+        cat?.name ?? null,
+        Number(p.price) > 0 ? `$${Number(p.price).toLocaleString('es-CO')}` : null,
+      ]
+        .filter(Boolean)
+        .join(' · '),
+    }
+  })
 
   return (
     <div className="mx-auto max-w-4xl space-y-8 p-8">
@@ -53,7 +77,11 @@ export default async function NewNovedadPage({
         </p>
       )}
 
-      <NovedadForm mode="create" action={createNovedad} />
+      <NovedadForm
+        mode="create"
+        action={createNovedad}
+        catalogProducts={catalogProducts}
+      />
     </div>
   )
 }

@@ -1,5 +1,5 @@
 import { createAdminClient } from "@/lib/supabase/admin"
-import { ShoppingCart, Package, Leaf, TrendingUp, Clock, CheckCircle, AlertCircle } from 'lucide-react'
+import { ShoppingCart, Package, ShieldCheck, Users, TrendingUp, Clock, CheckCircle, AlertCircle } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import Link from 'next/link'
 
@@ -10,12 +10,12 @@ export default async function AdminDashboard() {
   const [
     { data: allOrders },
     { data: products },
-    { data: wellnessAccess },
+    { data: balariaAcceso },
     { data: recentOrders },
   ] = await Promise.all([
     supabase.from('orders').select('id, total, payment_status, order_status, created_at'),
     supabase.from('products').select('id, status'),
-    supabase.from('wellness_access').select('id, activated_at'),
+    supabase.from('balaria_acceso').select('user_id, estado'),
     supabase.from('orders').select('id, order_number, customer_email, total, payment_status, order_status, created_at').order('created_at', { ascending: false }).limit(8),
   ])
 
@@ -23,7 +23,9 @@ export default async function AdminDashboard() {
   const pending = (allOrders ?? []).filter((o) => o.payment_status === 'pending')
   const totalRevenue = paid.reduce((s, o) => s + (o.total ?? 0), 0)
   const activeProducts = (products ?? []).filter((p) => p.status === 'active').length
-  const wellnessActivated = (wellnessAccess ?? []).filter((w) => w.activated_at).length
+  const registeredUsers = balariaAcceso ?? []
+  const activeUsers = registeredUsers.filter((u) => u.estado === 'activo').length
+  const inReviewUsers = registeredUsers.filter((u) => u.estado === 'en_revision').length
 
   const today = new Date()
   today.setHours(0, 0, 0, 0)
@@ -63,10 +65,10 @@ export default async function AdminDashboard() {
       bg: 'bg-tertiary-fixed',
     },
     {
-      label: 'Wellness Activados',
-      value: wellnessActivated,
-      sub: `de ${wellnessAccess?.length ?? 0} codigos`,
-      icon: Leaf,
+      label: 'Usuarios registrados',
+      value: registeredUsers.length,
+      sub: `${activeUsers} activos · ${inReviewUsers} en revisión`,
+      icon: Users,
       color: 'text-primary',
       bg: 'bg-primary-fixed-dim/40',
     },
@@ -191,15 +193,15 @@ export default async function AdminDashboard() {
             <p className="text-xs text-on-surface-variant">Agregar al catalogo</p>
           </div>
         </a>
-        <a href="/admin/wellness" className="flex items-center gap-4 p-5 bg-surface rounded-2xl border border-outline-variant hover:border-primary/30 hover:shadow-md transition-all group">
+        <Link href="/admin/acceso" className="flex items-center gap-4 p-5 bg-surface rounded-2xl border border-outline-variant hover:border-primary/30 hover:shadow-md transition-all group">
           <div className="w-10 h-10 bg-tertiary-fixed rounded-xl flex items-center justify-center">
-            <Leaf size={18} className="text-primary" />
+            <ShieldCheck size={18} className="text-primary" />
           </div>
           <div>
-            <p className="font-semibold text-sm text-primary group-hover:underline">Usuarios Wellness</p>
-            <p className="text-xs text-on-surface-variant">Ver codigos y accesos</p>
+            <p className="font-semibold text-sm text-primary group-hover:underline">Acceso a Balaria</p>
+            <p className="text-xs text-on-surface-variant">Revisar solicitudes y accesos</p>
           </div>
-        </a>
+        </Link>
         <Link href="/admin/orders?status=pending" className="flex items-center gap-4 p-5 bg-surface rounded-2xl border border-outline-variant hover:border-primary/30 hover:shadow-md transition-all group">
           <div className="w-10 h-10 bg-error-container rounded-xl flex items-center justify-center">
             <Clock size={18} className="text-error" />

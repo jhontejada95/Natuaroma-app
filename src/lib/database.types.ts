@@ -47,6 +47,7 @@ export type Database = {
           created_at: string
           id: string
           image_url: string | null
+          productos_enlazados: string[] | null
           published_at: string | null
           slug: string
           summary: string | null
@@ -57,6 +58,7 @@ export type Database = {
           created_at?: string
           id?: string
           image_url?: string | null
+          productos_enlazados?: string[] | null
           published_at?: string | null
           slug: string
           summary?: string | null
@@ -67,6 +69,7 @@ export type Database = {
           created_at?: string
           id?: string
           image_url?: string | null
+          productos_enlazados?: string[] | null
           published_at?: string | null
           slug?: string
           summary?: string | null
@@ -189,7 +192,11 @@ export type Database = {
           created_at: string | null
           id: string
           images: string[] | null
+          ingredients: string | null
           long_description: string | null
+          presentation: string | null
+          usage: string | null
+          warnings: string | null
           name: string
           price: number
           short_description: string | null
@@ -206,7 +213,11 @@ export type Database = {
           created_at?: string | null
           id?: string
           images?: string[] | null
+          ingredients?: string | null
           long_description?: string | null
+          presentation?: string | null
+          usage?: string | null
+          warnings?: string | null
           name: string
           price: number
           short_description?: string | null
@@ -223,7 +234,11 @@ export type Database = {
           created_at?: string | null
           id?: string
           images?: string[] | null
+          ingredients?: string | null
           long_description?: string | null
+          presentation?: string | null
+          usage?: string | null
+          warnings?: string | null
           name?: string
           price?: number
           short_description?: string | null

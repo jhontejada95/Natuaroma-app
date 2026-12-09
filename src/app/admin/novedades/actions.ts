@@ -33,22 +33,64 @@ function normalizeNewlines(value: string): string {
   return value.replace(/\r\n?/g, '\n')
 }
 
-function parsePublishedAt(raw: string, intent: string): { value: string | null; error?: string } {
+function parseLinkedProducts(raw: FormDataEntryValue | null): string[] {
+  if (typeof raw !== 'string' || !raw.trim()) return []
+  try {
+    const parsed = JSON.parse(raw)
+    if (!Array.isArray(parsed)) return []
+    const seen = new Set<string>()
+    const result: string[] = []
+    for (const item of parsed) {
+      const clean = typeof item === 'string' ? item.trim().toLowerCase() : ''
+      if (clean && SLUG_REGEX.test(clean) && !seen.has(clean)) {
+        seen.add(clean)
+        result.push(clean)
+      }
+    }
+    return result
+  } catch {
+    return []
+  }
+}
+
+function parsePublishedAt(
+  raw: string,
+  intent: string,
+  wasAlreadyPublished: boolean
+): { value: string | null; savedKey: string; error?: string } {
   if (intent === 'publish') {
-    return { value: new Date().toISOString() }
+    return { value: new Date().toISOString(), savedKey: 'publicada' }
   }
   if (intent === 'unpublish') {
-    return { value: null }
+    return { value: null, savedKey: 'despublicada' }
   }
+
+  // intent === 'save': NUNCA publica un borrador por accidente.
   const trimmed = raw.trim()
   if (!trimmed) {
-    return { value: null }
+    return { value: null, savedKey: wasAlreadyPublished ? 'despublicada' : 'borrador' }
   }
+
   const parsed = new Date(trimmed)
   if (Number.isNaN(parsed.getTime())) {
-    return { value: null, error: 'La fecha de publicación no es válida.' }
+    return { value: null, savedKey: 'borrador', error: 'La fecha de publicación no es válida.' }
   }
-  return { value: parsed.toISOString() }
+
+  const nowMs = Date.now()
+  if (parsed.getTime() > nowMs) {
+    return { value: parsed.toISOString(), savedKey: 'programada' }
+  }
+
+  if (!wasAlreadyPublished) {
+    return {
+      value: null,
+      savedKey: 'borrador',
+      error:
+        'Guardar nunca publica de inmediato. Deja la fecha vacía para guardar como borrador, elige una fecha futura para programar o usa el botón Publicar.',
+    }
+  }
+
+  return { value: parsed.toISOString(), savedKey: 'actualizada' }
 }
 
 function validateImageUrl(raw: string): string | null {
@@ -87,6 +129,7 @@ export async function createNovedad(formData: FormData) {
   const imageUrl = String(formData.get('image_url') || '').trim()
   const publishedAtRaw = String(formData.get('published_at') || '')
   const intent = String(formData.get('intent') || 'save').trim()
+  const linkedProducts = parseLinkedProducts(formData.get('productos_enlazados'))
 
   if (title.length < 3) {
     redirect('/admin/novedades/new?error=' + encodeURIComponent('El título debe tener al menos 3 caracteres.'))
@@ -104,7 +147,7 @@ export async function createNovedad(formData: FormData) {
     redirect('/admin/novedades/new?error=' + encodeURIComponent(imageError))
   }
 
-  const published = parsePublishedAt(publishedAtRaw, intent)
+  const published = parsePublishedAt(publishedAtRaw, intent, false)
   if (published.error) {
     redirect('/admin/novedades/new?error=' + encodeURIComponent(published.error))
   }
@@ -116,18 +159,19 @@ export async function createNovedad(formData: FormData) {
     body: body || null,
     image_url: imageUrl || null,
     published_at: published.value,
+    productos_enlazados: linkedProducts,
   })
 
   if (error) {
     const msg =
       error.code === '23505'
         ? 'Ya existe una novedad con ese slug. Elige otro.'
-        : 'No pudimos guardar la novedad. Verifica que la migración 2026-12-10_novedades_editor.sql esté aplicada.'
+        : 'No pudimos guardar la novedad. Verifica que las migraciones 2026-12-10_novedades_editor.sql y 2026-12-11_novedades_productos.sql estén aplicadas.'
     redirect('/admin/novedades/new?error=' + encodeURIComponent(msg))
   }
 
   revalidateNovedades(slug)
-  redirect('/admin/novedades?saved=' + encodeURIComponent(intent === 'publish' ? 'publicada' : 'creada'))
+  redirect('/admin/novedades?saved=' + encodeURIComponent(published.savedKey))
 }
 
 export async function updateNovedad(id: string, formData: FormData) {
@@ -147,6 +191,7 @@ export async function updateNovedad(id: string, formData: FormData) {
   const imageUrl = String(formData.get('image_url') || '').trim()
   const publishedAtRaw = String(formData.get('published_at') || '')
   const intent = String(formData.get('intent') || 'save').trim()
+  const linkedProducts = parseLinkedProducts(formData.get('productos_enlazados'))
 
   if (title.length < 3) {
     redirect(`/admin/novedades/${id}/edit?error=` + encodeURIComponent('El título debe tener al menos 3 caracteres.'))
@@ -157,7 +202,17 @@ export async function updateNovedad(id: string, formData: FormData) {
     redirect(`/admin/novedades/${id}/edit?error=` + encodeURIComponent(imageError))
   }
 
-  const published = parsePublishedAt(publishedAtRaw, intent)
+  const { data: current } = await supabase
+    .from('novedades')
+    .select('published_at')
+    .eq('id', id)
+    .maybeSingle()
+
+  const wasAlreadyPublished = Boolean(
+    current?.published_at && new Date(current.published_at).getTime() <= Date.now()
+  )
+
+  const published = parsePublishedAt(publishedAtRaw, intent, wasAlreadyPublished)
   if (published.error) {
     redirect(`/admin/novedades/${id}/edit?error=` + encodeURIComponent(published.error))
   }
@@ -170,6 +225,7 @@ export async function updateNovedad(id: string, formData: FormData) {
       body: body || null,
       image_url: imageUrl || null,
       published_at: published.value,
+      productos_enlazados: linkedProducts,
     })
     .eq('id', id)
     .select('slug')
@@ -178,14 +234,12 @@ export async function updateNovedad(id: string, formData: FormData) {
   if (error) {
     redirect(
       `/admin/novedades/${id}/edit?error=` +
-        encodeURIComponent('No pudimos actualizar la novedad. Verifica permisos y la migración.')
+        encodeURIComponent('No pudimos actualizar la novedad. Verifica permisos y la migración 2026-12-11_novedades_productos.sql.')
     )
   }
 
   revalidateNovedades(updated?.slug)
-  const savedKey =
-    intent === 'publish' ? 'publicada' : intent === 'unpublish' ? 'despublicada' : 'actualizada'
-  redirect('/admin/novedades?saved=' + encodeURIComponent(savedKey))
+  redirect('/admin/novedades?saved=' + encodeURIComponent(published.savedKey))
 }
 
 export async function togglePublishNovedad(formData: FormData) {

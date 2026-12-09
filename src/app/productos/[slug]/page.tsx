@@ -17,6 +17,14 @@ export async function generateStaticParams() {
   return []
 }
 
+type EditableProductFields = {
+  presentation?: string | null
+  long_description?: string | null
+  ingredients?: string | null
+  usage?: string | null
+  warnings?: string | null
+  benefits?: string[] | null
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
@@ -55,17 +63,46 @@ export default async function ProductPage({
   const editorial = findHookProduct(slug, product.name)
   const productMoment = momentForProduct(slug)
 
+  const extra = product as typeof product & EditableProductFields
+  const dbPresentation = typeof extra.presentation === 'string' && extra.presentation.trim() ? extra.presentation.trim() : null
+  const dbLongDescription = typeof extra.long_description === 'string' && extra.long_description.trim() ? extra.long_description.trim() : null
+  const dbIngredients = typeof extra.ingredients === 'string' && extra.ingredients.trim() ? extra.ingredients.trim() : null
+  const dbUsage = typeof extra.usage === 'string' && extra.usage.trim() ? extra.usage.trim() : null
+  const dbWarnings = typeof extra.warnings === 'string' && extra.warnings.trim() ? extra.warnings.trim() : null
+  const dbBenefits = Array.isArray(extra.benefits)
+    ? extra.benefits.map((b) => (typeof b === 'string' ? b.trim() : '')).filter(Boolean)
+    : []
+  const usageLines = dbUsage
+    ? dbUsage
+        .replace(/\r\n?/g, '\n')
+        .split('\n')
+        .map((line) => line.replace(/^(\d+\.|-)\s+/, '').trim())
+        .filter(Boolean)
+    : []
+  const hasLegacyCopy = Boolean(editorial || catalogItem)
+
   const category = product.categories as { name?: string } | null
-  const imageUrl = getProductImage(product.images, slug + ' ' + product.name)
-  const gallery = /siete-yerbas/.test(slug)
-    ? [imageUrl, '/products/ambientador-siete-yerbas-lateral.webp', '/products/ambientador-siete-yerbas-trasera.webp']
-    : [imageUrl]
+  const uploadedImages = Array.isArray(product.images)
+    ? product.images.filter((url): url is string => typeof url === 'string' && (/^https?:\/\//.test(url) || url.startsWith('/')))
+    : []
+  const hasStorageUploads = uploadedImages.some((url) => url.includes('/storage/v1/object/public/productos/'))
+  const imageUrl = hasStorageUploads
+    ? uploadedImages[0]
+    : getProductImage(product.images, slug + ' ' + product.name)
+  const gallery = hasStorageUploads
+    ? uploadedImages
+    : uploadedImages.length > 1 && uploadedImages[0] === imageUrl
+      ? uploadedImages
+      : /siete-yerbas/.test(slug)
+        ? [imageUrl, '/products/ambientador-siete-yerbas-lateral.webp', '/products/ambientador-siete-yerbas-trasera.webp']
+        : [imageUrl]
+
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.natuaroma.shop'
   const productJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: product.name,
-    description: editorial?.descripcion_corta ?? safeProductDescription(product.name, slug),
+    description: editorial?.descripcion_corta ?? (product.short_description?.trim() || null) ?? safeProductDescription(product.name, slug),
     image: [new URL(imageUrl, siteUrl).toString()],
     sku: product.id,
     brand: { '@type': 'Brand', name: 'Natuaroma' },
@@ -121,9 +158,9 @@ export default async function ProductPage({
 
           {/* Right: info */}
           <div className="space-y-7 lg:sticky lg:top-24 lg:pt-8">
-            {category?.name && (
+            {(category?.name || dbPresentation) && (
               <p className="text-sm font-medium text-on-surface-variant">
-                {category.name}
+                {[category?.name, dbPresentation].filter(Boolean).join(' · ')}
               </p>
             )}
 
@@ -132,15 +169,57 @@ export default async function ProductPage({
             </h1>
 
               <p className="max-w-xl text-lg text-on-surface-variant leading-8">
-                {editorial?.descripcion_corta ?? catalogItem?.es.descripcion ?? safeProductDescription(product.name, slug)}
+                {editorial?.descripcion_corta ?? catalogItem?.es.descripcion ?? (product.short_description?.trim() || null) ?? safeProductDescription(product.name, slug)}
               </p>
 
             {aroma && <p className="border-l-2 border-primary pl-4 text-sm text-on-surface-variant">Nota protagonista <strong className="ml-2 font-medium text-primary">{aroma}</strong></p>}
-            <div className="grid gap-4 border-y border-outline-variant py-5 text-sm text-on-surface-variant sm:grid-cols-2">
-              <div><h2 className="font-semibold text-primary">Perfil y uso</h2><p className="mt-2 leading-6">{catalogItem?.es.notas_aromaticas ?? 'Consulta la etiqueta para las indicaciones de uso de esta referencia.'}</p></div>
-              <div><h2 className="font-semibold text-primary">Ingredientes</h2><p className="mt-2 leading-6">{catalogItem?.es.ingredientes ?? 'Consulta la etiqueta o escríbenos antes de comprar.'}</p></div>
-            </div>
-            {catalogItem && <div className="border-b border-outline-variant pb-5 text-sm text-on-surface-variant"><h2 className="font-semibold text-primary">Cómo usarlo</h2><ol className="mt-2 list-decimal space-y-1 pl-5">{catalogItem.es.como_usarlo.map(step => <li key={step}>{step}</li>)}</ol><p className="mt-3">{catalogItem.es.precauciones}</p></div>}
+
+            {hasLegacyCopy ? (
+              <div className="grid gap-4 border-y border-outline-variant py-5 text-sm text-on-surface-variant sm:grid-cols-2">
+                <div><h2 className="font-semibold text-primary">Perfil y uso</h2><p className="mt-2 leading-6">{catalogItem?.es.notas_aromaticas ?? 'Consulta la etiqueta para las indicaciones de uso de esta referencia.'}</p></div>
+                <div><h2 className="font-semibold text-primary">Ingredientes</h2><p className="mt-2 leading-6 whitespace-pre-line">{dbIngredients ?? catalogItem?.es.ingredientes ?? 'Consulta la etiqueta o escríbenos antes de comprar.'}</p></div>
+              </div>
+            ) : dbIngredients ? (
+              <div className="border-y border-outline-variant py-5 text-sm text-on-surface-variant">
+                <h2 className="font-semibold text-primary">Ingredientes</h2>
+                <p className="mt-2 leading-6 whitespace-pre-line">{dbIngredients}</p>
+              </div>
+            ) : null}
+
+            {(usageLines.length > 0 || dbWarnings) ? (
+              <div className="border-b border-outline-variant pb-5 text-sm text-on-surface-variant">
+                {usageLines.length > 0 && (
+                  <>
+                    <h2 className="font-semibold text-primary">Cómo usarlo</h2>
+                    {usageLines.length > 1 ? (
+                      <ol className="mt-2 list-decimal space-y-1 pl-5">
+                        {usageLines.map((step, idx) => <li key={idx}>{step}</li>)}
+                      </ol>
+                    ) : (
+                      <p className="mt-2 leading-6">{usageLines[0]}</p>
+                    )}
+                  </>
+                )}
+                {dbWarnings && (
+                  <div className={usageLines.length > 0 ? 'mt-3' : ''}>
+                    {usageLines.length === 0 && <h2 className="font-semibold text-primary">Uso seguro</h2>}
+                    <p className={usageLines.length === 0 ? 'mt-2 leading-6 whitespace-pre-line' : 'leading-6 whitespace-pre-line'}>{dbWarnings}</p>
+                  </div>
+                )}
+              </div>
+            ) : catalogItem ? (
+              <div className="border-b border-outline-variant pb-5 text-sm text-on-surface-variant"><h2 className="font-semibold text-primary">Cómo usarlo</h2><ol className="mt-2 list-decimal space-y-1 pl-5">{catalogItem.es.como_usarlo.map(step => <li key={step}>{step}</li>)}</ol><p className="mt-3">{catalogItem.es.precauciones}</p></div>
+            ) : null}
+
+            {dbBenefits.length > 0 && (
+              <div className="border-b border-outline-variant pb-5 text-sm text-on-surface-variant">
+                <h2 className="font-semibold text-primary">Beneficios</h2>
+                <ul className="mt-2 list-disc space-y-1 pl-5">
+                  {dbBenefits.map((benefit, idx) => <li key={idx}>{benefit}</li>)}
+                </ul>
+              </div>
+            )}
+
             {/* Price */}
             <div className="flex items-baseline gap-3 py-5 border-y border-outline-variant">
               <span className="font-display text-3xl text-primary">
@@ -176,10 +255,12 @@ export default async function ProductPage({
             />}
 
             {/* Story box */}
-            <div className="border-t border-outline-variant pt-6 space-y-3">
-              <p className="font-display text-sm italic text-primary">Alma botánica</p>
-              <p className="font-body text-sm text-on-surface-variant leading-relaxed">{editorial?.descripcion_larga ?? catalogItem?.es.frase_gancho ?? 'Consulta la etiqueta para conocer los detalles de esta referencia.'}</p>
-            </div>
+            {(dbLongDescription || hasLegacyCopy) && (
+              <div className="border-t border-outline-variant pt-6 space-y-3">
+                <p className="font-display text-sm italic text-primary">Alma botánica</p>
+                <p className="font-body text-sm text-on-surface-variant leading-relaxed whitespace-pre-line">{dbLongDescription ?? editorial?.descripcion_larga ?? catalogItem?.es.frase_gancho ?? 'Consulta la etiqueta para conocer los detalles de esta referencia.'}</p>
+              </div>
+            )}
 
             {/* Trust badges */}
             <div className="flex flex-wrap gap-x-7 gap-y-3 border-t border-outline-variant pt-6">

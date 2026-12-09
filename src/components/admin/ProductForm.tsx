@@ -1,0 +1,432 @@
+'use client'
+
+import { useState } from 'react'
+import { useFormStatus } from 'react-dom'
+import { Plus, X } from 'lucide-react'
+import { ProductImagesUploader } from '@/components/admin/ProductImagesUploader'
+import { slugifyText } from '@/lib/supabase/storageUpload'
+
+const inputClass =
+  'w-full px-4 py-2.5 bg-surface-dim border border-outline-variant rounded-lg focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/10 transition-colors text-sm'
+const labelClass = 'block text-sm font-semibold text-foreground mb-1.5'
+
+export interface ProductFormInitial {
+  name: string
+  slug: string
+  short_description: string
+  price: number
+  stock: number
+  status: string
+  category_id: string
+  visible_natuaroma: boolean
+  visible_balaria: boolean
+  images: string[]
+  presentation: string
+  long_description: string
+  ingredients: string
+  usage: string
+  warnings: string
+  benefits: string[]
+}
+
+function SubmitButton({ mode, uploading }: { mode: 'create' | 'edit'; uploading: boolean }) {
+  const { pending } = useFormStatus()
+  const disabled = pending || uploading
+
+  return (
+    <button
+      type="submit"
+      disabled={disabled}
+      className="bg-primary text-surface px-8 py-2.5 rounded-lg hover:bg-primary-container transition-colors font-semibold shadow-sm disabled:cursor-wait disabled:opacity-60"
+    >
+      {pending
+        ? 'Guardando…'
+        : mode === 'create'
+          ? 'Guardar producto'
+          : 'Guardar cambios'}
+    </button>
+  )
+}
+
+export function ProductForm({
+  mode,
+  action,
+  categories,
+  initial,
+}: {
+  mode: 'create' | 'edit'
+  action: (formData: FormData) => void | Promise<void>
+  categories: Array<{ id: string; name: string }>
+  initial?: ProductFormInitial
+}) {
+  const [name, setName] = useState(initial?.name ?? '')
+  const [slug, setSlug] = useState(initial?.slug ?? '')
+  const [slugTouched, setSlugTouched] = useState(mode === 'edit' || Boolean(initial?.slug))
+  const [benefits, setBenefits] = useState<string[]>(initial?.benefits ?? [])
+  const [benefitDraft, setBenefitDraft] = useState('')
+  const [uploading, setUploading] = useState(false)
+
+  const defaultStatus = mode === 'create' ? 'draft' : (initial?.status || 'draft')
+  const defaultVisibleNatuaroma = mode === 'create' ? false : (initial?.visible_natuaroma ?? false)
+  const defaultVisibleBalaria = mode === 'create' ? false : (initial?.visible_balaria ?? false)
+
+  function handleNameChange(nextName: string) {
+    setName(nextName)
+    if (mode === 'create' && !slugTouched) {
+      setSlug(slugifyText(nextName, 96))
+    }
+  }
+
+  function handleSlugChange(nextSlug: string) {
+    setSlugTouched(true)
+    setSlug(nextSlug.toLowerCase().replace(/[^a-z0-9-]/g, ''))
+  }
+
+  function addBenefit() {
+    const clean = benefitDraft.trim()
+    if (!clean) return
+    setBenefits((prev) => [...prev, clean])
+    setBenefitDraft('')
+  }
+
+  function updateBenefit(index: number, value: string) {
+    setBenefits((prev) => prev.map((item, idx) => (idx === index ? value : item)))
+  }
+
+  function removeBenefit(index: number) {
+    setBenefits((prev) => prev.filter((_, idx) => idx !== index))
+  }
+
+  const normalizedBenefits = [
+    ...benefits.map((b) => b.trim()),
+    ...(benefitDraft.trim() ? [benefitDraft.trim()] : []),
+  ].filter(Boolean)
+
+  return (
+    <form action={action} className="space-y-6">
+      <input type="hidden" name="benefits_json" value={JSON.stringify(normalizedBenefits)} />
+
+      {/* Información básica */}
+      <div className="bg-surface rounded-xl border border-outline-variant p-6 space-y-6">
+        <h2 className="font-display font-semibold text-primary border-b border-outline-variant pb-3">
+          Información básica
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label htmlFor="name" className={labelClass}>
+              Nombre del producto
+            </label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              required
+              value={name}
+              onChange={(e) => handleNameChange(e.target.value)}
+              placeholder="Ej: Aceite Esencial de Lavanda"
+              className={inputClass}
+            />
+          </div>
+          <div>
+            <label htmlFor="slug" className={labelClass}>
+              Slug (URL)
+            </label>
+            <input
+              type="text"
+              id="slug"
+              name="slug"
+              required
+              value={slug}
+              onChange={(e) => handleSlugChange(e.target.value)}
+              placeholder="aceite-esencial-lavanda"
+              className={`${inputClass} font-mono`}
+            />
+            {mode === 'create' && (
+              <p className="mt-1.5 text-xs text-on-surface-variant">
+                Se genera automáticamente desde el nombre; puedes ajustarlo antes de guardar.
+              </p>
+            )}
+          </div>
+        </div>
+        <div>
+          <label htmlFor="description" className={labelClass}>
+            Descripción corta (opcional)
+          </label>
+          <textarea
+            id="description"
+            name="description"
+            rows={3}
+            defaultValue={initial?.short_description ?? ''}
+            placeholder="Resumen breve para el catálogo y la cabecera del producto..."
+            className={`${inputClass} resize-y`}
+          />
+        </div>
+      </div>
+
+      {/* Precio e inventario */}
+      <div className="bg-surface rounded-xl border border-outline-variant p-6 space-y-6">
+        <h2 className="font-display font-semibold text-primary border-b border-outline-variant pb-3">
+          Precio e inventario
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div>
+            <label htmlFor="price" className={labelClass}>
+              Precio (COP)
+            </label>
+            <div className="relative">
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-foreground/50 text-sm font-medium">
+                $
+              </span>
+              <input
+                type="number"
+                id="price"
+                name="price"
+                required
+                min="0"
+                step="100"
+                defaultValue={initial?.price ?? ''}
+                placeholder="45000"
+                className={`${inputClass} pl-7`}
+              />
+            </div>
+          </div>
+          <div>
+            <label htmlFor="stock" className={labelClass}>
+              {mode === 'create' ? 'Inventario inicial (opcional)' : 'Inventario'}
+            </label>
+            <input
+              type="number"
+              id="stock"
+              name="stock"
+              min="0"
+              defaultValue={mode === 'create' ? 0 : (initial?.stock ?? 0)}
+              className={inputClass}
+            />
+          </div>
+          <div>
+            <label htmlFor="status" className={labelClass}>
+              Estado
+            </label>
+            <select id="status" name="status" defaultValue={defaultStatus} className={inputClass}>
+              <option value="draft">Sin publicar — oculto</option>
+              <option value="active">Activo — visible según canales</option>
+            </select>
+          </div>
+        </div>
+        {mode === 'create' && (
+          <p className="text-xs text-on-surface-variant">
+            Puedes guardar el borrador solo con nombre, slug y precio, y completar el resto después.
+          </p>
+        )}
+      </div>
+
+      {/* Organización */}
+      <div className="bg-surface rounded-xl border border-outline-variant p-6 space-y-6">
+        <h2 className="font-display font-semibold text-primary border-b border-outline-variant pb-3">
+          Organización y visibilidad
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label htmlFor="category_id" className={labelClass}>
+              Categoría (opcional)
+            </label>
+            <select
+              id="category_id"
+              name="category_id"
+              defaultValue={initial?.category_id ?? ''}
+              className={inputClass}
+            >
+              <option value="">Sin categoría</option>
+              {categories.map((cat) => (
+                <option key={cat.id} value={cat.id}>
+                  {cat.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="flex flex-col justify-center gap-3 pt-1">
+            <span className="block text-sm font-semibold text-foreground">Canales visibles</span>
+            <label className="inline-flex items-center gap-2.5 text-sm text-foreground cursor-pointer">
+              <input
+                type="checkbox"
+                name="visible_natuaroma"
+                defaultChecked={defaultVisibleNatuaroma}
+                className="h-4 w-4 accent-primary rounded"
+              />
+              <span>Visible en Natuaroma</span>
+            </label>
+            <label className="inline-flex items-center gap-2.5 text-sm text-foreground cursor-pointer">
+              <input
+                type="checkbox"
+                name="visible_balaria"
+                defaultChecked={defaultVisibleBalaria}
+                className="h-4 w-4 accent-primary rounded"
+              />
+              <span>Visible en Balaria</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      {/* Imágenes (Supabase Storage) */}
+      <div className="bg-surface rounded-xl border border-outline-variant p-6 space-y-4">
+        <h2 className="font-display font-semibold text-primary border-b border-outline-variant pb-3">
+          Imágenes del producto (opcional)
+        </h2>
+        <ProductImagesUploader
+          slug={slug}
+          productName={name}
+          initialImages={initial?.images ?? []}
+          onUploadingChange={setUploading}
+        />
+      </div>
+
+      {/* Página del producto (opcional) */}
+      <div className="bg-surface rounded-xl border border-outline-variant p-6 space-y-6">
+        <div className="border-b border-outline-variant pb-3">
+          <h2 className="font-display font-semibold text-primary">
+            Página del producto (opcional)
+          </h2>
+          <p className="mt-1 text-xs text-on-surface-variant">
+            Cada bloque se muestra en la página pública solo si tiene contenido. Si los dejas vacíos en un producto ya existente, conserva los textos editoriales actuales.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label htmlFor="presentation" className={labelClass}>
+              Presentación
+            </label>
+            <input
+              type="text"
+              id="presentation"
+              name="presentation"
+              defaultValue={initial?.presentation ?? ''}
+              placeholder="Ej: 250 ml, 5 ml, 400 g"
+              className={inputClass}
+            />
+          </div>
+        </div>
+
+        <div>
+          <label htmlFor="long_description" className={labelClass}>
+            Descripción larga
+          </label>
+          <textarea
+            id="long_description"
+            name="long_description"
+            rows={4}
+            defaultValue={initial?.long_description ?? ''}
+            placeholder="Historia, perfil sensorial o detalles adicionales del producto..."
+            className={`${inputClass} resize-y`}
+          />
+        </div>
+
+        <div>
+          <label htmlFor="ingredients" className={labelClass}>
+            Ingredientes
+          </label>
+          <textarea
+            id="ingredients"
+            name="ingredients"
+            rows={3}
+            defaultValue={initial?.ingredients ?? ''}
+            placeholder="Lista clara de ingredientes botánicos..."
+            className={`${inputClass} resize-y`}
+          />
+        </div>
+
+        <div>
+          <label htmlFor="usage" className={labelClass}>
+            Modo de uso
+          </label>
+          <textarea
+            id="usage"
+            name="usage"
+            rows={4}
+            defaultValue={initial?.usage ?? ''}
+            placeholder={'Escribe un paso por línea si quieres mostrarlo numerado:\nAgita suavemente antes de usar.\nAplica de 3 a 5 gotas en el difusor.'}
+            className={`${inputClass} resize-y`}
+          />
+        </div>
+
+        <div>
+          <label htmlFor="warnings" className={labelClass}>
+            Advertencias y uso seguro
+          </label>
+          <textarea
+            id="warnings"
+            name="warnings"
+            rows={3}
+            defaultValue={initial?.warnings ?? ''}
+            placeholder="Uso externo únicamente. Mantener fuera del alcance de niños y mascotas..."
+            className={`${inputClass} resize-y`}
+          />
+        </div>
+
+        <div className="space-y-3">
+          <span className={labelClass}>Beneficios</span>
+          <div className="flex gap-2">
+            <input
+              type="text"
+              value={benefitDraft}
+              onChange={(e) => setBenefitDraft(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  e.preventDefault()
+                  addBenefit()
+                }
+              }}
+              placeholder="Ej: Aroma herbal fresco para renovar espacios"
+              className={inputClass}
+            />
+            <button
+              type="button"
+              onClick={addBenefit}
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-outline-variant bg-surface-container px-4 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-primary-fixed"
+            >
+              <Plus size={15} />
+              Agregar
+            </button>
+          </div>
+
+          {benefits.length > 0 && (
+            <ul className="space-y-2">
+              {benefits.map((item, idx) => (
+                <li key={idx} className="flex items-center gap-2">
+                  <input
+                    type="text"
+                    value={item}
+                    onChange={(e) => updateBenefit(idx, e.target.value)}
+                    aria-label={`Beneficio ${idx + 1}`}
+                    className={inputClass}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => removeBenefit(idx)}
+                    aria-label={`Quitar beneficio ${idx + 1}`}
+                    title="Quitar"
+                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant transition-colors hover:bg-error-container hover:text-error"
+                  >
+                    <X size={15} />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
+
+      {/* Acciones */}
+      <div className="flex justify-end gap-4 pt-2">
+        <a
+          href="/admin/products"
+          className="px-6 py-2.5 text-foreground/70 hover:text-foreground font-medium transition-colors border border-outline-variant rounded-lg"
+        >
+          Cancelar
+        </a>
+        <SubmitButton mode={mode} uploading={uploading} />
+      </div>
+    </form>
+  )
+}

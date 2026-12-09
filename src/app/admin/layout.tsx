@@ -1,5 +1,5 @@
 import { createClient } from '@/lib/supabase/server'
-import { LayoutDashboard, Package, ShoppingCart, Leaf, LogOut, ShieldCheck, Newspaper } from 'lucide-react'
+import { LayoutDashboard, Package, ShoppingCart, Leaf, LogOut, ShieldCheck, Newspaper, Tag } from 'lucide-react'
 import Link from 'next/link'
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -28,12 +28,12 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <a href="/admin/products" className="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors font-medium text-sm">
             <Package size={18} /> Catálogo
           </a>
+          <Link href="/admin/categories" className="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors font-medium text-sm">
+            <Tag size={18} /> Categorías
+          </Link>
           <Link href="/admin/orders" className="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors font-medium text-sm">
             <ShoppingCart size={18} /> Pedidos
           </Link>
-          <a href="/admin/wellness" className="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors font-medium text-sm">
-            <Leaf size={18} /> Wellness
-          </a>
           <Link href="/admin/benefit" className="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors font-medium text-sm">
             <Leaf size={18} /> Beneficio clientes
           </Link>

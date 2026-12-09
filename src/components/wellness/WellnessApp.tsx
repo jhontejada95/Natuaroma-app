@@ -21,6 +21,7 @@ import type { WellnessCatalogItem } from '@/lib/wellnessCatalog'
 import { useCartStore } from '@/lib/store/cartStore'
 import { CheckoutView } from '@/app/checkout/page'
 import { getProductImage, PRODUCT_PLACEHOLDER } from '@/lib/productImages'
+import { buildNovedadBlocks, NovedadBodyRenderer, type EditorialBlock, type LinkedProductItem } from './NovedadBodyRenderer'
 
 const nav: { href: string; label: string; icon: BalariaIconName }[] = [
   { href: '/wellness', label: 'Hoy', icon: 'inicio' },
@@ -153,18 +154,20 @@ const BREATHING_GUIDE_LINES = [
   'Repite el ritmo mientras el audio te acompaña, sin forzar el cuerpo.',
 ]
 
-type EditorialBlock =
-  | { tipo: 'texto'; contenido: string }
-  | { tipo: 'subtitulo'; contenido: string }
-  | { tipo: 'lista'; ordenada: boolean; items: string[] }
-  | { tipo: 'cita'; contenido: string; etiqueta?: string }
-  | { tipo: 'imagen'; src: string; alt: string; caption?: string; contained?: boolean; href?: string }
-  | { tipo: 'enlace_interno'; texto: string; href: string; detalle?: string; image?: string }
-  | { tipo: 'enlace_externo'; texto: string; url: string; detalle?: string }
-
 type EditorialEntry = (typeof editorialContent.novedades)[number] & {
   imagen?: string | null
   bloques?: EditorialBlock[]
+}
+
+function toLinkedProductItems(list: typeof products): LinkedProductItem[] {
+  return list.map(prod => ({
+    slug: prod.slug,
+    name: prod.name,
+    image: prod.image,
+    detail: `${prod.type} · Ver usos y rituales`,
+    href: '/wellness/producto/' + prod.slug,
+    caption: `${prod.name} · ${prod.presentation} — ${prod.note}`,
+  }))
 }
 
 function getEditorialMedia(item: EditorialEntry) {
@@ -183,99 +186,14 @@ function buildEditorialBlocks(entry?: EditorialEntry, dbNews?: WellnessNews): Ed
   if (entry?.bloques && Array.isArray(entry.bloques) && entry.bloques.length > 0) {
     return entry.bloques
   }
-  const rawBody = (entry?.cuerpo || dbNews?.body || '').replace(/\r\n?/g, '\n')
-  const chunks = rawBody.split(/\n{2,}/).map(part => part.trim()).filter(Boolean)
-  const blocks: EditorialBlock[] = []
-  const media = entry ? getEditorialMedia(entry) : null
-  let insertedSecondaryImage = false
+  const rawBody = entry?.cuerpo || dbNews?.body || ''
+  const linkedProducts: LinkedProductItem[] = dbNews
+    ? (dbNews.linked_products || [])
+    : entry
+      ? toLinkedProductItems(getEditorialMedia(entry).linkedProducts)
+      : []
 
-  chunks.forEach((chunk, index) => {
-    const lines = chunk.split('\n').map(l => l.trim()).filter(Boolean)
-    const firstLine = lines[0] || ''
-    const restLines = lines.slice(1)
-    const isListOnly = lines.length >= 1 && lines.every(l => /^(\d+\.|-)\s+/.test(l))
-    const hasHeadingAndList = lines.length > 1 && restLines.every(l => /^(\d+\.|-)\s+/.test(l))
-
-    if (/^(Cuidado del producto|Consejo de conservación|Uso seguro|Precauciones|Recordatorio de uso seguro|Idea adicional)/i.test(chunk)) {
-      const colonIdx = chunk.indexOf(':')
-      if (colonIdx > 0 && colonIdx < 48) {
-        blocks.push({
-          tipo: 'cita',
-          etiqueta: chunk.slice(0, colonIdx).trim(),
-          contenido: chunk.slice(colonIdx + 1).trim(),
-        })
-      } else {
-        blocks.push({ tipo: 'cita', contenido: chunk })
-      }
-      return
-    }
-
-    if (hasHeadingAndList) {
-      blocks.push({ tipo: 'subtitulo', contenido: firstLine.replace(/:$/, '') })
-      const ordenada = /^\d+\./.test(restLines[0] || '')
-      blocks.push({
-        tipo: 'lista',
-        ordenada,
-        items: restLines.map(l => l.replace(/^(\d+\.|-)\s+/, '').trim()),
-      })
-    } else if (isListOnly) {
-      const ordenada = /^\d+\./.test(firstLine)
-      blocks.push({
-        tipo: 'lista',
-        ordenada,
-        items: lines.map(l => l.replace(/^(\d+\.|-)\s+/, '').trim()),
-      })
-    } else if (index === 0 && chunks.length >= 3) {
-      blocks.push({ tipo: 'cita', contenido: chunk })
-    } else {
-      const urlMatch = chunk.match(/https:\/\/[^\s)]+/)
-      blocks.push({ tipo: 'texto', contenido: chunk })
-      if (urlMatch) {
-        blocks.push({
-          tipo: 'enlace_externo',
-          texto: 'Abrir recurso relacionado',
-          url: urlMatch[0],
-          detalle: urlMatch[0].replace(/^https:\/\//, ''),
-        })
-      }
-    }
-
-    if (!insertedSecondaryImage && index === 1 && media && media.linkedProducts.length > 1) {
-      const secondProd = media.linkedProducts[1]
-      blocks.push({
-        tipo: 'imagen',
-        src: secondProd.image,
-        alt: secondProd.name,
-        caption: `${secondProd.name} · ${secondProd.presentation} — ${secondProd.note}`,
-        contained: true,
-        href: '/wellness/producto/' + secondProd.slug,
-      })
-      insertedSecondaryImage = true
-    }
-  })
-
-  if (rawBody.toLowerCase().includes('cierre tranquilo')) {
-    blocks.push({
-      tipo: 'enlace_interno',
-      texto: 'Escuchar audio: Cierre tranquilo',
-      detalle: 'Audio guiado · Experiencia con audífonos en Balaria',
-      href: '/wellness/experiencias/audio/cierre-tranquilo?from=novedades',
-    })
-  }
-
-  if (media?.linkedProducts.length) {
-    media.linkedProducts.forEach(prod => {
-      blocks.push({
-        tipo: 'enlace_interno',
-        texto: prod.name,
-        detalle: `${prod.type} · Ver usos y rituales`,
-        href: '/wellness/producto/' + prod.slug,
-        image: prod.image,
-      })
-    })
-  }
-
-  return blocks
+  return buildNovedadBlocks(rawBody, { linkedProducts })
 }
 const EMPTY_OWNED: string[] = []
 type DailyRecord = { date: string; mood?: string; rest?: string; journal?: string; habit?: boolean; points?: number }
@@ -658,13 +576,14 @@ function NewsCarousel({ news }: { news: WellnessNews[] }) {
       if (seen.has(item.slug)) continue
       seen.add(item.slug)
       const img = item.image_url?.trim() || null
+      const linkedImg = item.linked_products?.[0]?.image || null
       slides.push({
         slug: item.slug,
         eyebrow: 'Novedades',
         title: item.title,
         cta: 'Leer novedad',
         bannerImage: img,
-        productImage: img ? null : products[0]?.image || '/products/aceite-lavanda.webp',
+        productImage: img ? null : linkedImg || products[0]?.image || '/products/aceite-lavanda.webp',
       })
     }
   } else {
@@ -1933,6 +1852,7 @@ export function WellnessScreen({
       <div className="wellness-news-grid">
         {news.length > 0 ? news.map(item => {
           const banner = item.image_url?.trim() || null
+          const cardProductImage = item.linked_products?.[0]?.image || products[0]?.image || '/products/aceite-lavanda.webp'
           return (
           <Link
             key={item.slug}
@@ -1950,7 +1870,7 @@ export function WellnessScreen({
             </div>
             {!banner && (
               <div className="wellness-news-product-frame" aria-hidden="true">
-                <img src={products[0]?.image || '/products/aceite-lavanda.webp'} alt="" />
+                <img src={cardProductImage} alt="" />
               </div>
             )}
           </Link>
@@ -1990,7 +1910,10 @@ export function WellnessScreen({
       const media = !dbNewsItem && editorialItem ? getEditorialMedia(editorialItem) : null
       const dbBanner = dbNewsItem?.image_url?.trim() || null
       const heroBanner = dbNewsItem ? dbBanner : media?.bannerImage || null
-      const heroProduct = media?.linkedProducts[0] || null
+      const dbHeroLinked = dbNewsItem?.linked_products?.[0] || null
+      const heroProduct = dbNewsItem
+        ? (dbHeroLinked ? { name: dbHeroLinked.name, type: dbHeroLinked.detail, href: dbHeroLinked.href, image: dbHeroLinked.image } : null)
+        : (media?.linkedProducts[0] ? { name: media.linkedProducts[0].name, type: media.linkedProducts[0].type, href: '/wellness/producto/' + media.linkedProducts[0].slug, image: media.linkedProducts[0].image } : null)
       const heroImage = heroBanner || heroProduct?.image || products[0]?.image || '/products/aceite-lavanda.webp'
       const blocks = dbNewsItem ? buildEditorialBlocks(undefined, dbNewsItem) : buildEditorialBlocks(editorialItem, dbNewsItem)
       const titleText = dbNewsItem?.title || editorialItem?.titulo || 'Novedades'
@@ -2020,89 +1943,13 @@ export function WellnessScreen({
                   <div className="wellness-blog-product-meta">
                     <small>{heroProduct.type}</small>
                     <strong>{heroProduct.name}</strong>
-                    <Link href={'/wellness/producto/' + heroProduct.slug}>Ver ficha del producto →</Link>
+                    <Link href={heroProduct.href}>Ver ficha del producto →</Link>
                   </div>
                 )}
               </div>
             )}
           </header>
-          <div className="wellness-blog-body">
-            {blocks.map((block, idx) => {
-              if (block.tipo === 'subtitulo') {
-                return <h2 key={idx} className="wellness-blog-heading">{block.contenido}</h2>
-              }
-              if (block.tipo === 'texto') {
-                return <p key={idx} className="wellness-blog-paragraph">{block.contenido}</p>
-              }
-              if (block.tipo === 'lista') {
-                return block.ordenada ? (
-                  <ol key={idx} className="wellness-blog-list">
-                    {block.items.map((li, liIdx) => <li key={liIdx}>{li}</li>)}
-                  </ol>
-                ) : (
-                  <ul key={idx} className="wellness-blog-list">
-                    {block.items.map((li, liIdx) => <li key={liIdx}>{li}</li>)}
-                  </ul>
-                )
-              }
-              if (block.tipo === 'cita') {
-                return (
-                  <blockquote key={idx} className="wellness-blog-quote">
-                    {block.etiqueta && <small>{block.etiqueta}</small>}
-                    <p>{block.contenido}</p>
-                  </blockquote>
-                )
-              }
-              if (block.tipo === 'imagen') {
-                const figure = (
-                  <figure className={'wellness-blog-figure' + (block.contained ? ' is-contained' : '')}>
-                    <div className={block.contained ? 'wellness-blog-figure-inner' : ''}>
-                      <img src={block.src} alt={block.alt} />
-                    </div>
-                    {block.caption && <figcaption>{block.caption}</figcaption>}
-                  </figure>
-                )
-                return block.href ? <Link key={idx} href={block.href} className="wellness-blog-figure-link">{figure}</Link> : <div key={idx}>{figure}</div>
-              }
-              if (block.tipo === 'enlace_interno') {
-                return (
-                  <Link key={idx} href={block.href} className="wellness-blog-link-card">
-                    {block.image ? (
-                      <span className="wellness-thumb-frame wellness-thumb-sm" aria-hidden="true">
-                        <img src={block.image} alt="" />
-                      </span>
-                    ) : (
-                      <span className="wellness-row-icon" aria-hidden="true"><Icon name="sonido" size={18} /></span>
-                    )}
-                    <span>
-                      <strong>{block.texto}</strong>
-                      {block.detalle && <small>{block.detalle}</small>}
-                    </span>
-                    <span aria-hidden="true">→</span>
-                  </Link>
-                )
-              }
-              if (block.tipo === 'enlace_externo') {
-                return (
-                  <a
-                    key={idx}
-                    href={block.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="wellness-blog-link-card is-external"
-                  >
-                    <span className="wellness-row-icon" aria-hidden="true"><Icon name="explorar" size={18} /></span>
-                    <span>
-                      <strong>{block.texto}</strong>
-                      {block.detalle && <small>{block.detalle}</small>}
-                    </span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                )
-              }
-              return null
-            })}
-          </div>
+          <NovedadBodyRenderer blocks={blocks} />
         </article>
       )
     })()}

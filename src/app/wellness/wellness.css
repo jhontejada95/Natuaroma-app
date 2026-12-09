@@ -287,6 +287,8 @@ html[data-balaria-theme-transition]::view-transition-new(root){animation:wellnes
 .wellness-blog-quote{margin:0;padding:16px 18px;border-left:3px solid #7ea681;border-radius:0 18px 18px 0;background:var(--surface);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;gap:6px}
 .wellness-blog-quote small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--muted)}
 .wellness-blog-quote p{font-family:var(--font-balaria-editorial),Georgia,serif;font-size:20px;line-height:1.35;color:var(--ink)}
+.wellness-blog-divider{border:0;border-top:1px solid var(--line);margin:6px 0}
+.wellness-blog-paragraph strong,.wellness-blog-list strong{color:var(--ink);font-weight:600}
 .wellness-blog-figure{margin:0;border:1px solid var(--line);border-radius:20px;background:var(--surface);padding:16px;display:grid;gap:10px;overflow:hidden}
 .wellness-blog-figure-inner{width:100%;aspect-ratio:16/9;max-height:220px;padding:18px;border-radius:16px;background:#f6f3ea;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .wellness-blog-figure-inner img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;mix-blend-mode:multiply;display:block}

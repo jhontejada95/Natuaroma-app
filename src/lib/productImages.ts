@@ -26,6 +26,8 @@ function normalize(value: string) {
 }
 
 export function getProductImage(images: string[] | null | undefined, slugOrName = ''): string {
+  const storageImg = images?.find((url) => url.includes('/storage/v1/object/public/productos/'))
+  if (storageImg) return storageImg
   const match = localPhotos.find(([pattern]) => pattern.test(normalize(slugOrName)))
   if (match) return `/products/${match[1]}.webp`
   return images?.find((url) => /^https:\/\//.test(url)) ?? PRODUCT_PLACEHOLDER

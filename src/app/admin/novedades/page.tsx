@@ -7,7 +7,9 @@ import { deleteNovedad, togglePublishNovedad } from './actions'
 import { DeleteNovedadModalButton } from './DeleteNovedadModalButton'
 
 const SAVED_MESSAGES: Record<string, string> = {
-  creada: 'Novedad guardada correctamente.',
+  creada: 'Borrador guardado correctamente. Aún no es visible en Balaria.',
+  borrador: 'Borrador guardado correctamente. Aún no es visible en Balaria.',
+  programada: 'Novedad programada correctamente.',
   actualizada: 'Cambios guardados correctamente.',
   publicada: 'Novedad publicada. Ya se ve en Balaria.',
   despublicada: 'Novedad pasada a borrador.',
@@ -178,13 +180,13 @@ export default async function AdminNovedadesPage({
                       <span
                         className={`inline-block rounded-full px-2.5 py-1 text-xs font-semibold ${
                           isPublished
-                            ? 'bg-secondary-fixed text-secondary-fixed-variant'
+                            ? 'bg-primary-fixed text-primary'
                             : isScheduled
-                              ? 'bg-primary-fixed text-primary'
-                              : 'bg-surface-container text-foreground/60'
+                              ? 'bg-secondary-fixed text-on-secondary-fixed'
+                              : 'border border-outline-variant/70 bg-surface-container text-foreground/65'
                         }`}
                       >
-                        {isPublished ? 'Publicada' : isScheduled ? 'Borrador (programada)' : 'Borrador'}
+                        {isPublished ? 'Publicada' : isScheduled ? 'Programada' : 'Borrador'}
                       </span>
                     </td>
 
