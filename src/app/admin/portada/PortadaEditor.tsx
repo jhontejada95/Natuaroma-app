@@ -78,7 +78,29 @@ function BlockEditor({ block, title, rows: serverRows, products }: { block: Bloc
     </li>)}</ol>
     {draft && <div className="mt-6 space-y-4 border-t border-outline-variant pt-5"><h3 className="font-semibold text-primary">{draft.id ? 'Editar elemento' : 'Nuevo elemento'}</h3>
       <div><span className="mb-1 block text-sm font-medium">Imagen</span>{draft.imagen_url && <Image src={draft.imagen_url} alt="Vista previa" width={176} height={128} unoptimized className="mb-2 h-32 w-44 rounded object-cover" />}
-        <label className="inline-block cursor-pointer rounded-lg border border-primary px-3 py-2 text-sm text-primary">Subir imagen desde el equipo<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" className="sr-only" onChange={async event => { const file = event.target.files?.[0]; if (!file) return; setUploading(true); setError(''); const result = await uploadAdminImage({ bucket: 'productos', folder: 'portada', file }); setUploading(false); if (result.error) setError(result.error); else if (result.publicUrl) update('imagen_url', result.publicUrl) }} /></label>{uploading && <span className="ml-2 text-sm" aria-live="polite">Subiendo…</span>}</div>
+        <label className="inline-block cursor-pointer rounded-lg border border-primary px-3 py-2 text-sm text-primary">Subir imagen desde el equipo<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" className="sr-only" onChange={async event => { const file = event.target.files?.[0]; if (!file) return; setUploading(true); setError(''); const result = await uploadAdminImage({ bucket: 'productos', folder: 'portada', file }); setUploading(false); if (result.error) setError(result.error); else if (result.publicUrl) update('imagen_url', result.publicUrl) }} /></label>{uploading && <span className="ml-2 text-sm" aria-live="polite">Subiendo…</span>}
+        <div className="mt-3 rounded-lg border border-outline-variant bg-background p-3 text-sm text-on-surface-variant">
+          {block === 'slides' ? <>
+            <p className="font-semibold text-primary">Medida exacta: 2000 × 688 px (horizontal, proporción 2,9 : 1). WebP o JPG, menos de 400 KB.</p>
+            <ul className="mt-1 list-disc space-y-0.5 pl-5">
+              <li><strong>El producto va a la derecha del centro:</strong> su centro entre el 55 % y el 65 % del ancho (ni en el borde derecho, ni en el centro exacto).</li>
+              <li><strong>Deja libre el 30 % izquierdo:</strong> en computador el título va encima, y en celular esa parte se recorta.</li>
+              <li>Nada importante en el 12 % del borde derecho: en celular se corta.</li>
+              <li>Producto centrado en vertical, con aire arriba y abajo. Fondo sencillo en los extremos.</li>
+            </ul>
+            <p className="mt-2">En celular solo se ve una franja del 55 % del ancho (de 16 : 10). Por eso la misma imagen debe servir para las dos pantallas.</p>
+            <p className="mt-2"><strong>Si tu imagen no tiene esa medida o el producto queda mal ubicado, pídele a la IA que la ajuste.</strong> Prompt sugerido, adjuntando tu imagen:</p>
+            <p className="mt-1 select-all rounded bg-surface p-2 text-xs text-primary">Redimensiona esta imagen a 2000 × 688 px (horizontal) sin deformarla ni cambiar el producto ni sus colores. Reubica el producto principal para que su centro quede al 60 % del ancho, centrado en vertical, y deja libre el 30 % izquierdo de la imagen con el fondo continuo y sin detalles. Nada importante en el 12 % del borde derecho. Extiende el fondo de forma natural donde haga falta. Entrega WebP o JPG.</p>
+          </> : <>
+            <p className="font-semibold text-primary">Medida recomendada: 1200 × 700 px (horizontal, 16 : 9). WebP o JPG, menos de 250 KB.</p>
+            <ul className="mt-1 list-disc space-y-0.5 pl-5">
+              <li><strong>Producto o escena centrados</strong> en horizontal y en vertical.</li>
+              <li>La tarjeta recorta un poco arriba y abajo, y en celular también a los lados: deja aire alrededor del producto.</li>
+            </ul>
+            <p className="mt-2"><strong>Si no tiene esa medida, pídele a la IA que la ajuste.</strong> Prompt sugerido, adjuntando tu imagen:</p>
+            <p className="mt-1 select-all rounded bg-surface p-2 text-xs text-primary">Redimensiona esta imagen a 1200 × 700 px (horizontal) sin deformarla ni cambiar el producto. Deja el producto principal centrado en horizontal y en vertical, con espacio libre alrededor, y extiende el fondo de forma natural. Entrega WebP o JPG.</p>
+          </>}
+        </div></div>
       <div className="grid gap-4 sm:grid-cols-2"><label className="text-sm">Título<input value={draft.titulo} onChange={e => update('titulo', e.target.value)} className={inputClass} /></label><label className="text-sm">Texto del botón<input value={draft.cta} onChange={e => update('cta', e.target.value)} className={inputClass} /></label>
       {block === 'slides' ? <><label className="text-sm sm:col-span-2">Subtítulo<textarea value={draft.subtitulo} onChange={e => update('subtitulo', e.target.value)} className={inputClass} /></label><label className="text-sm">Posición de la imagen (opcional)<input value={draft.object_position} onChange={e => update('object_position', e.target.value)} placeholder="center center" className={inputClass} /></label></> : <><label className="text-sm">Espacio / etiqueta<input value={draft.etiqueta} onChange={e => update('etiqueta', e.target.value)} className={inputClass} /></label><label className="text-sm sm:col-span-2">Texto de la tarjeta<textarea value={draft.texto} onChange={e => update('texto', e.target.value)} className={inputClass} /></label></>}
       <label className="text-sm">Alt de la imagen<input value={draft.alt} onChange={e => update('alt', e.target.value)} className={inputClass} /></label>
