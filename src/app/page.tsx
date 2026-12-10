@@ -14,9 +14,8 @@ import { ExpertSection } from '@/components/ExpertSection'
 import { IngredientVisual } from '@/components/IngredientVisual'
 import { ingredients } from '@/lib/storeIngredients'
 import hooks from '@/lib/storeHooks.json'
+import { getHomeEspacios, getHomeSlides, toCampaignSlides } from '@/lib/portada'
 
-const spaces = hooks.microcopys_tienda.explora_tu_manera_4_espacios.cards_4_espacios
-const spaceImages = ['/campaigns/lavanda.webp', '/ingredientes/romero.webp', '/ingredientes/eucalipto.webp', '/products/ambientador-siete-yerbas-foto-1.webp']
 const MARQUEE_TEXT = 'Hecho en Colombia · Inspiración botánica · Destilado en Salento desde 1991'
 
 export const metadata: Metadata = buildPageMetadata({
@@ -28,13 +27,14 @@ export const metadata: Metadata = buildPageMetadata({
 })
 
 export default async function HomePage() {
+  const [slides, spaces] = await Promise.all([getHomeSlides(), getHomeEspacios()])
   const supabase = await createClient()
   const { data: products } = await supabase.from('products').select('*, categories(name)')
     .eq('status', 'active').eq('visible_natuaroma', true).order('created_at', { ascending: false }).limit(4)
 
   return (
     <main className="storefront bg-background text-on-surface overflow-x-hidden">
-      <CampaignCarousel />
+      <CampaignCarousel key={slides.map(slide => slide.id).join(',')} campaigns={toCampaignSlides(slides)} />
       <section className="store-hero mx-auto grid max-w-[1600px] grid-cols-1 lg:grid-cols-[49%_51%] border-b border-outline-variant">
         <HeroDepth />
         <div className="flex flex-col justify-center px-6 py-20 sm:px-12 lg:px-[clamp(3rem,7vw,8rem)] lg:py-28">
@@ -85,11 +85,11 @@ export default async function HomePage() {
           </div>
           <Link href="/tienda" className="nat-btn-secondary">Toda la tienda</Link>
         </div>
-        <div className="nat-space-grid grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="nat-space-grid grid grid-cols-2 gap-3 lg:grid-cols-4">
           {spaces.map((space, i) => (
-            <Link key={space.id} href={`/productos/${space.slugs_relacionados[0]}`} className={`nat-space-card nat-space-card-${i + 1} group focus-visible:outline-2 focus-visible:outline-primary`}>
-              <span className="nat-space-photo"><Image src={spaceImages[i]} alt="" fill loading="lazy" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 48vw, 25vw" className="object-cover" /></span>
-              <span className="nat-space-copy"><small>{space.espacio}</small><strong>{space.titulo_card}</strong><span>{space.hook_en_card}</span><span className="nat-space-cta">{space.cta}<ArrowUpRight size={17} aria-hidden="true" /></span></span>
+            <Link key={space.id} href={space.enlace} className={`nat-space-card nat-space-card-${(i % 4) + 1} group focus-visible:outline-2 focus-visible:outline-primary`}>
+              <span className="nat-space-photo"><Image src={space.imagen_url} alt={space.alt} fill loading="lazy" sizes="(max-width: 1024px) 48vw, 25vw" className="object-cover" /></span>
+              <span className="nat-space-copy"><small>{space.etiqueta}</small><strong>{space.titulo}</strong><span>{space.texto}</span><span className="nat-space-cta">{space.cta}<ArrowUpRight size={17} aria-hidden="true" /></span></span>
             </Link>
           ))}
         </div>

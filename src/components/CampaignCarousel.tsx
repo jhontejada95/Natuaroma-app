@@ -3,9 +3,9 @@
 import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
-import { campaigns } from '@/lib/storeCampaigns'
+import type { CampaignSlide } from '@/lib/storeCampaigns'
 
-export function CampaignCarousel() {
+export function CampaignCarousel({ campaigns }: { campaigns: CampaignSlide[] }) {
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
   const [reduced, setReduced] = useState(false)
@@ -52,7 +52,7 @@ export function CampaignCarousel() {
     if (paused || reduced || !visible || !tabVisible || isMobile) return
     const timer = window.setTimeout(() => setActive(i => (i + 1) % campaigns.length), 5000)
     return () => window.clearTimeout(timer)
-  }, [active, paused, reduced, visible, tabVisible, cycle, isMobile])
+  }, [active, paused, reduced, visible, tabVisible, cycle, isMobile, campaigns.length])
 
   useEffect(() => () => {
     if (touchTimer.current) clearTimeout(touchTimer.current)

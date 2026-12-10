@@ -34,6 +34,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <a href="/admin/products" className="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors font-medium text-sm">
             <Package size={18} /> Catálogo
           </a>
+          <Link href="/admin/portada" className="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors font-medium text-sm">Portada</Link>
           <Link href="/admin/categories" className="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors font-medium text-sm">
             <Tag size={18} /> Categorías
           </Link>
