@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useId, useRef } from 'react'
+import { createPortal } from 'react-dom'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, X } from 'lucide-react'
@@ -99,9 +100,10 @@ export function DestacadoModal({ producto, onClose }: DestacadoModalProps) {
 
   const priceLabel = formatPrice(producto.precio)
 
-  return (
+  // Se dibuja en <body> para que ninguna sección de la página (con su propio z-index) quede por encima
+  return createPortal(
     <div
-      className="fixed inset-0 z-[70] flex items-end justify-center sm:items-center sm:p-6"
+      className="fixed inset-0 z-[200] flex items-end justify-center sm:items-center sm:p-6"
       role="presentation"
     >
       {/* Fondo oscurecido clicable para cerrar */}
@@ -201,7 +203,7 @@ export function DestacadoModal({ producto, onClose }: DestacadoModalProps) {
         {/* Pie fijo con CTA hacia la tienda */}
         <div className="shrink-0 border-t border-outline-variant/60 bg-[#fcf9f4] px-5 pt-3 pb-[max(0.9rem,env(safe-area-inset-bottom))] sm:px-6 sm:py-4">
           <Link
-            href={`/tienda/${producto.slug}`}
+            href={`/productos/${producto.slug}`}
             className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-container"
           >
             <span>Ver en la tienda</span>
@@ -209,6 +211,7 @@ export function DestacadoModal({ producto, onClose }: DestacadoModalProps) {
           </Link>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }

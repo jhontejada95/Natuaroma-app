@@ -49,7 +49,7 @@ export function ProductoGrid({ productos }: ProductoGridProps) {
               className="cat-card group flex h-full flex-col overflow-hidden rounded-xl border border-outline-variant/80 bg-surface"
             >
               <Link
-                href={`/tienda/${producto.slug}`}
+                href={`/productos/${producto.slug}`}
                 className="flex flex-1 flex-col"
               >
                 <div className="relative aspect-square w-full overflow-hidden bg-[#edf1ea]">
