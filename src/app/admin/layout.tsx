@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { createClient } from '@/lib/supabase/server'
-import { LayoutDashboard, Package, ShoppingCart, Leaf, LogOut, ShieldCheck, Newspaper, Tag } from 'lucide-react'
+import { LayoutDashboard, Package, ShoppingCart, Leaf, LogOut, ShieldCheck, Newspaper, Tag, KeyRound } from 'lucide-react'
 import Link from 'next/link'
 import { AdminSessionGuard } from '@/components/admin/AdminSessionGuard'
 
@@ -56,6 +56,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             <p className="text-[11px] uppercase tracking-wide text-outline">Sesión iniciada como</p>
             <p className="truncate text-sm font-medium text-primary">{user.email ?? 'Administrador'}</p>
           </div>
+          <Link href="/admin/cuenta" className="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors font-medium text-sm">
+            <KeyRound size={18} /> Mi cuenta · Contraseña
+          </Link>
           <form action="/auth/signout" method="POST">
             <button type="submit" className="flex items-center gap-3 px-4 py-3 w-full rounded-xl text-error hover:bg-error-container transition-colors font-medium text-left text-sm">
               <LogOut size={18} /> Cerrar sesión
@@ -66,6 +69,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       <main className="flex-1 overflow-auto bg-background">
         <div className="sticky top-0 z-30 flex items-center justify-end gap-3 border-b border-outline-variant bg-background/90 px-6 py-2 text-sm backdrop-blur">
           <span className="text-on-surface-variant">Administrador: <strong className="text-primary">{user.email ?? 'sin correo'}</strong></span>
+          <Link href="/admin/cuenta" className="inline-flex items-center gap-1.5 rounded-lg border border-outline-variant px-3 py-1.5 font-medium text-primary hover:bg-surface-container transition-colors">
+            <KeyRound size={14} /> Cambiar contraseña
+          </Link>
           <form action="/auth/signout" method="POST">
             <button type="submit" className="inline-flex items-center gap-1.5 rounded-lg border border-outline-variant px-3 py-1.5 font-medium text-error hover:bg-error-container transition-colors">
               <LogOut size={14} /> Cerrar sesión

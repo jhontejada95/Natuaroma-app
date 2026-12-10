@@ -65,8 +65,8 @@ export default async function LoginPage({
         </form>
 
         <div className="mt-6 text-center">
-          <a href="/admin/forgot-password" className="text-foreground/40 text-sm hover:text-foreground/60 transition-colors">
-            Olvidé mi contraseña
+          <a href="/admin/forgot-password" className="text-sm font-medium text-primary underline underline-offset-4 hover:text-primary-container transition-colors">
+            ¿Olvidaste tu contraseña? Recupérala aquí
           </a>
         </div>
       </div>
